@@ -3,7 +3,6 @@ using K681Studio.App.Services;
 using K681Studio.Core.Device;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.Win32;
 
 namespace K681Studio.App.Views;
 
@@ -22,7 +21,8 @@ public sealed partial class SettingsPage : Page
         _loading = true;
         LanguageBox.SelectedIndex = _settings.Language == "ar" ? 1 : 0;
         ThemeBox.SelectedIndex = _settings.Theme switch { "Dark" => 1, "Light" => 2, _ => 0 };
-        StartupToggle.IsOn = _settings.StartWithWindows;
+        StartupToggle.IsOn = StartupService.IsEnabled;
+        StartMinimizedToggle.IsOn = _settings.StartMinimized;
         TrayToggle.IsOn = _settings.CloseToTray;
         AutoConnectToggle.IsOn = _settings.AutoConnect;
         for (int i = 0; i < _device.Profile.SleepUiSeconds.Length; i++)
@@ -69,7 +69,8 @@ public sealed partial class SettingsPage : Page
         LanguageBox.Header = Loc.T("common.language");
         ThemeBox.Header = Loc.T("common.theme");
         StartupToggle.Header = Loc.T("common.startup");
-        TrayToggle.Header = Loc.T("common.tray");
+        StartMinimizedToggle.Header = Loc.IsArabic ? "البدء مصغراً في شريط المهام" : "Start minimized to tray";
+        TrayToggle.Header = Loc.IsArabic ? "زر الإغلاق يصغر إلى شريط المهام" : "Close button minimizes to tray";
         AutoConnectToggle.Header = Loc.IsArabic ? "الاتصال التلقائي" : "Auto-connect";
         SleepBox.Header = Loc.T("common.sleep");
         FlowDirection = Loc.FlowDirection;
@@ -102,16 +103,14 @@ public sealed partial class SettingsPage : Page
         if (_loading) return;
         _settings.StartWithWindows = StartupToggle.IsOn;
         _settings.Save();
-        try
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", writable: true);
-            if (key is null) return;
-            if (StartupToggle.IsOn)
-                key.SetValue("K681Studio", $"\"{Environment.ProcessPath}\"");
-            else
-                key.DeleteValue("K681Studio", throwOnMissingValue: false);
-        }
-        catch { }
+        StartupService.SetEnabled(StartupToggle.IsOn);
+    }
+
+    private void StartMinimizedToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        _settings.StartMinimized = StartMinimizedToggle.IsOn;
+        _settings.Save();
     }
 
     private void TrayToggle_Toggled(object sender, RoutedEventArgs e)

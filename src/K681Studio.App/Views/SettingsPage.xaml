@@ -45,7 +45,8 @@
                     <StackPanel Spacing="12">
                         <TextBlock x:Name="BehaviorTitle" Text="Behavior" Style="{StaticResource SectionTitleTextStyle}" />
                         <ToggleSwitch x:Name="StartupToggle" Header="Start with Windows" Toggled="StartupToggle_Toggled" />
-                        <ToggleSwitch x:Name="TrayToggle" Header="Close to tray" Toggled="TrayToggle_Toggled" />
+                        <ToggleSwitch x:Name="StartMinimizedToggle" Header="Start minimized to tray" IsOn="True" Toggled="StartMinimizedToggle_Toggled" />
+                        <ToggleSwitch x:Name="TrayToggle" Header="Close button minimizes to tray" Toggled="TrayToggle_Toggled" />
                         <ToggleSwitch x:Name="AutoConnectToggle" Header="Auto-connect" IsOn="True" Toggled="AutoConnectToggle_Toggled" />
                     </StackPanel>
                 </Border>
@@ -82,7 +83,7 @@
                                        Text="Unofficial, open-source control center for the Redragon K681MG-RGB-PRO / Cyrus Pro. Not affiliated with Redragon. No firmware is modified." />
                         </StackPanel>
                         <TextBlock x:Name="VersionText" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                   Style="{StaticResource CaptionTextStyle}" Text="v1.0.0" />
+                                   Style="{StaticResource CaptionTextStyle}" Text="v1.1.0" />
                     </Grid>
                 </Border>
             </Grid>

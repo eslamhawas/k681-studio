@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 — 2026-12-05
+
+### Added
+
+- App-level profiles containing lighting, keymaps, per-key colors, macros and sleep state.
+- Profiles manager with create-from-current, apply, rename, delete, import and export.
+- Tray menu with active profile switching, lighting quick actions, media mode, Settings and Exit.
+- Optional **Start with Windows** and **Start minimized to tray**.
+- Close-to-tray behavior with a first-close hint.
+- Single-instance guard so a second launch reveals the existing window instead of creating another tray icon.
+- Start-minimized and single-instance support for autostart.
+
+### Changed
+
+- Profiles apply lighting over 2.4G; keymap, per-key colors and macros are skipped on 2.4G and applied on USB.
+- Tray tooltip shows the connected device, link mode and active profile.
+- Settings now describe close-to-tray explicitly and include start-minimized.
+
 ## 1.0.0 — 2026-12-05
 
 First public release of K681 Studio, an unofficial Windows control center for

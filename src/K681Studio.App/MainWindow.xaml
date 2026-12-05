@@ -109,15 +109,6 @@
             <Frame x:Name="ContentFrame" />
         </NavigationView>
 
-        <tb:TaskbarIcon x:Name="TrayIcon" IconSource="ms-appx:///Assets/app.ico" ToolTipText="K681 Studio">
-            <tb:TaskbarIcon.ContextFlyout>
-                <MenuFlyout>
-                    <MenuFlyoutItem Text="Open K681 Studio" Click="TrayOpen_Click" />
-                    <MenuFlyoutItem Text="Toggle media mode" Click="TrayMedia_Click" />
-                    <MenuFlyoutSeparator />
-                    <MenuFlyoutItem Text="Exit" Click="TrayExit_Click" />
-                </MenuFlyout>
-            </tb:TaskbarIcon.ContextFlyout>
-        </tb:TaskbarIcon>
+        <tb:TaskbarIcon x:Name="TrayIcon" IconSource="ms-appx:///Assets/app.ico" ToolTipText="K681 Studio" />
     </Grid>
 </Window>

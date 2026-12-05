@@ -8,6 +8,8 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
+**Current release: v1.1.0 (Windows).** Linux support is planned via the Avalonia port.
+
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Every write is read back and checked. Nothing is flashed.
 
 ![K681 Studio dashboard](docs/screenshots/dashboard.png)
@@ -39,6 +41,12 @@ The rotary knob normally mutes and changes volume. Double-press it to enter medi
 
 A grey circular, icon-only OSD appears at the top of the screen when the mode changes. It is click-through and fades out on its own.
 
+**Profiles and tray**
+App-level profiles store lighting, keymap, per-key colors and macros. Switch profiles from the tray, along with lighting off / next effect / brightness, media mode, Settings and Exit. On 2.4G, profiles apply their lighting reliably; keymap, per-key colors and macros require USB.
+
+**Startup and window behavior**
+Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons.
+
 **Device and safety**
 Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, tray and close-to-tray.
 
@@ -60,7 +68,7 @@ Wired and 2.4G detection, battery state when the firmware exposes it, automatic 
 
 Requirements: **Windows 10 1809+ or Windows 11, x64**.
 
-Download `K681-Studio-1.0.0-win-x64.zip` from [Releases](https://github.com/eslamhawas/k681-studio/releases), extract it anywhere and run `K681Studio.App.exe`. The release is self-contained; you do not need to install .NET or the Windows App SDK.
+Download the latest portable zip from [Releases](https://github.com/eslamhawas/k681-studio/releases), extract it anywhere and run `K681Studio.App.exe`. The release is self-contained; you do not need to install .NET or the Windows App SDK.
 
 Keep the original Redragon software installed for firmware updates and as a fallback. Do not run both tools while changing settings on the same device.
 
@@ -97,7 +105,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.0.0-win-x64
+  -o dist\K681Studio-1.1.0-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -113,8 +121,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.0.1 -m "K681 Studio 1.0.1"
-git push origin v1.0.1
+git tag -a v1.1.1 -m "K681 Studio 1.1.1"
+git push origin v1.1.1
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.

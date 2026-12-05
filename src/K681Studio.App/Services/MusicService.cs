@@ -2,6 +2,8 @@ using K681Studio.Core.Device;
 using NAudio.Dsp;
 using NAudio.Wave;
 
+#pragma warning disable CS0618
+
 namespace K681Studio.App.Services;
 
 /// <summary>
