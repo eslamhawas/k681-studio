@@ -8,7 +8,7 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.2.0 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.2.1 (Windows).** Linux support is planned via the Avalonia port.
 
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
@@ -105,7 +105,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.2.0-win-x64
+  -o dist\K681Studio-1.2.1-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -121,8 +121,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.2.0 -m "K681 Studio 1.2.0"
-git push origin v1.2.0
+git tag -a v1.2.1 -m "K681 Studio 1.2.1"
+git push origin v1.2.1
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -153,7 +153,7 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.2.0. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.2.1. A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
 - The 2.4G firmware does not expose a battery percentage.
 - The knob's long-press lighting mode is firmware-controlled; there is no mode guard yet.
