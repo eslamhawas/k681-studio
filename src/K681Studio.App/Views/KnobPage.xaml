@@ -1,0 +1,70 @@
+<Page
+    x:Class="K681Studio.App.Views.KnobPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+    <ScrollViewer Padding="32,22,32,36">
+        <StackPanel Spacing="18">
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleTextStyle}" Text="Knob" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource PageSubtitleTextStyle}"
+                           Text="Press actions are remappable. Rotation is handled by the firmware." />
+            </StackPanel>
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="12" HorizontalAlignment="Center">
+                        <Border Width="120" Height="120" CornerRadius="60" Background="{ThemeResource AppSurface3Brush}"
+                                BorderBrush="{ThemeResource AppAccentBrush}" BorderThickness="3">
+                            <Border Width="70" Height="70" CornerRadius="35" Background="{ThemeResource AppSurfaceBrush}">
+                                <FontIcon Glyph="&#xE7AD;" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Border>
+                        <TextBlock Text="K681 rotary knob" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                        <TextBlock Text="Press = mute by default" HorizontalAlignment="Center" Opacity="0.6" FontSize="12" />
+                    </StackPanel>
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="14">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="12">
+                            <Grid>
+                                <TextBlock Text="Knob gestures" Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock x:Name="RouterStatus" HorizontalAlignment="Right" FontSize="11"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                            </Grid>
+                            <ToggleSwitch x:Name="DoublePressToggle" Header="Double-press = media mode"
+                                          Toggled="DoublePressToggle_Toggled" />
+                            <ToggleSwitch x:Name="SinglePressToggle" Header="Single press mutes in normal mode"
+                                          Toggled="SinglePressToggle_Toggled" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="MediaModeStatus" VerticalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" Text="Media mode: Off" />
+                                <Button x:Name="MediaModeButton" Grid.Column="1" Content="Enter media mode"
+                                        Style="{StaticResource SecondaryButtonStyle}" Click="MediaModeButton_Click" />
+                            </Grid>
+                            <TextBlock x:Name="GestureNote" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="Normal: click mutes, double-click enters media mode. Media mode: click plays/pauses, turn right = next, turn left = previous, double-click exits. The watcher runs only while the app is open." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="What works" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionTextStyle}"
+                                       Text="The knob press is matrix slot 90 and can be remapped like any other key. Rotation is executed inside the keyboard firmware and is not exposed as a remappable record on this revision." />
+                            <Button Content="Open keymap" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left"
+                                    Click="OpenKeymap_Click" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
