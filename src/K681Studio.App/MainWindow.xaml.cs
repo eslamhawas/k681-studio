@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.Input;
-using H.NotifyIcon.Core;
 using K681Studio.App.Services;
 using K681Studio.App.Views;
 using Microsoft.UI.Windowing;
@@ -116,19 +115,7 @@ public sealed partial class MainWindow : Window
         DispatcherQueue.TryEnqueue(() =>
         {
             MediaModePill.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-            try
-            {
-                if (TrayIcon.IsCreated)
-                {
-                    TrayIcon.ShowNotification(
-                        "K681 Studio",
-                        active
-                            ? "Media mode ON — click: play/pause · turn right: next · turn left: previous · double-click: exit."
-                            : "Media mode OFF — knob returned to mute/volume.",
-                        NotificationIcon.Info);
-                }
-            }
-            catch { }
+            OsdOverlay.ShowMediaMode(active);
         });
     }
 
