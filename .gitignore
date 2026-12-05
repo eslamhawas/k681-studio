@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Local captures and diagnostics (device-specific, not source)
+src/captures/
+captures/
+probe-*.txt
+knob-listen.txt
+*.log
+
+# UI test screenshots generated during development
+/ui-*.png
+/page-*.png
+/oem-*.png
+
+# OEM copy used only for local comparison; never commit vendor assets
+/oem-copy/
+
+# Backups and dumps
+*.dmp
+*.tmp
+backup/
+backups/

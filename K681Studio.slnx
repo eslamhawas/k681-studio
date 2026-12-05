@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/K681Studio.App/K681Studio.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/K681Studio.Core/K681Studio.Core.csproj" />
+    <Project Path="src/K681Studio.Probe/K681Studio.Probe.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/K681Studio.Tests/K681Studio.Tests.csproj" />
+  </Folder>
+</Solution>
