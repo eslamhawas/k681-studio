@@ -2,6 +2,8 @@
 
 An unofficial, modern control center for the **Redragon K681MG-RGB-PRO / Cyrus Pro** keyboard.
 
+**Current release: v1.0.0 (Windows).** Linux support is planned via the Avalonia port.
+
 K681 Studio is a from-scratch WinUI 3 desktop app that talks directly to the keyboard over USB HID and the 2.4G receiver. The OEM `OemDrv.exe` is a fixed-size MFC skin app; this project replaces the day-to-day UI while keeping the vendor tool only for firmware updates.
 
 ![Dashboard](docs/screenshots/dashboard.png)

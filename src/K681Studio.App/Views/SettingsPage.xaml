@@ -82,7 +82,7 @@
                                        Text="Unofficial, open-source control center for the Redragon K681MG-RGB-PRO / Cyrus Pro. Not affiliated with Redragon. No firmware is modified." />
                         </StackPanel>
                         <TextBlock x:Name="VersionText" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                   Style="{StaticResource CaptionTextStyle}" Text="v0.1.0" />
+                                   Style="{StaticResource CaptionTextStyle}" Text="v1.0.0" />
                     </Grid>
                 </Border>
             </Grid>
