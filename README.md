@@ -108,6 +108,19 @@ dotnet run --project src\K681Studio.Probe -c Release -- --write-matrix-test
 dotnet run --project src\K681Studio.Probe -c Release -- --macro
 ```
 
+## Releasing
+
+Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
+
+```powershell
+git tag -a v1.0.1 -m "K681 Studio 1.0.1"
+git push origin v1.0.1
+```
+
+The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
+
+A dry run is available from **Actions → Release → Run workflow** with `create_release` disabled.
+
 ## How it works
 
 The keyboard uses the BYCOMBO / "3632" HID protocol family:
