@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-06
+
+### Fixed
+
+- The portable 1.2.0 package was missing the compiled XAML files (`Controls\TrayFlyout.xbf`, page/theme XBFs) and the app resource index (`K681Studio.App.pri`), which could fail at startup with a XAML parse error. The publish step now copies them next to the app and CI verifies they are present.
+
 ## 1.2.0 — 2026-12-06
 
 ### Added

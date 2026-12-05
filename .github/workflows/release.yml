@@ -73,6 +73,22 @@ jobs:
             -p:InformationalVersion=$env:VERSION `
             -o dist\app
 
+      - name: Verify publish output
+        shell: pwsh
+        run: |
+          $required = @(
+            "App.xbf",
+            "MainWindow.xbf",
+            "Themes\Theme.xbf",
+            "Views\DashboardPage.xbf",
+            "Controls\TrayFlyout.xbf",
+            "K681Studio.App.pri"
+          )
+          $missing = $required | Where-Object { -not (Test-Path (Join-Path "dist\app" $_)) }
+          if ($missing) {
+            throw "Publish output is missing: $($missing -join ', ')"
+          }
+
       - name: Build portable zip
         shell: pwsh
         run: |
