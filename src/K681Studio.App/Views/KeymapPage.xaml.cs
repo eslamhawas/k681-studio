@@ -11,7 +11,6 @@ public sealed partial class KeymapPage : Page
     private readonly DeviceService _device = DeviceService.Current;
     private int _layer;
     private int _selectedKey = -1;
-    private bool _suppress;
 
     private sealed record Option(string Label, int Value, string Kind);
 

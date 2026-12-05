@@ -12,7 +12,6 @@ public sealed partial class MacrosPage : Page
     private readonly List<MacroDefinition> _macros = new();
     private int _selected = -1;
     private bool _loading;
-    private bool _nameDirty;
 
     public MacrosPage()
     {
@@ -131,7 +130,6 @@ public sealed partial class MacrosPage : Page
     {
         if (_loading || _selected < 0 || _selected >= _macros.Count) return;
         _macros[_selected].Name = NameBox.Text;
-        _nameDirty = true;
         RefreshList();
     }
 
@@ -192,7 +190,6 @@ public sealed partial class MacrosPage : Page
         {
             await _device.SaveMacrosAsync(_macros);
             StatusText.Text = Loc.IsArabic ? "تم الحفظ والتحقق من الجهاز." : "Saved and verified on the keyboard.";
-            _nameDirty = false;
             RefreshList();
             UpdateWriteState();
         }
