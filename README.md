@@ -1,91 +1,155 @@
 # K681 Studio
 
-An unofficial, modern control center for the **Redragon K681MG-RGB-PRO / Cyrus Pro** keyboard.
+Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **Cyrus Pro** 75% wireless keyboard).
 
-**Current release: v1.0.0 (Windows).** Linux support is planned via the Avalonia port.
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)](#install)
+[![Release](https://img.shields.io/github/v/release/eslamhawas/k681-studio?color=E10600)](https://github.com/eslamhawas/k681-studio/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-K681 Studio is a from-scratch WinUI 3 desktop app that talks directly to the keyboard over USB HID and the 2.4G receiver. The OEM `OemDrv.exe` is a fixed-size MFC skin app; this project replaces the day-to-day UI while keeping the vendor tool only for firmware updates.
+The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Every write is read back and checked. Nothing is flashed.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![K681 Studio dashboard](docs/screenshots/dashboard.png)
 
-## Features
+## What it does
 
-- **Lighting** — effects, brightness, speed, color, live keyboard preview.
-- **Per-key RGB** — paint individual keys with drag support, undo/redo, read-back verification.
-- **Keymap** — four layers (Default, FN1, FN2, Tap), searchable action catalog, mouse/media/command/built-in actions.
-- **Macros** — on-keyboard macro bank editor with a 4-byte step timeline (press/release, delay).
-- **Music reactive** — WASAPI loopback + FFT drives per-key frames over USB.
-- **Knob media mode** — double-press the knob to enter a media mode: click = play/pause, turn right = next, turn left = previous, double-press = exit. Single mute is still available in normal mode.
-- **Profiles** — automatic read-back snapshots before every write, JSON export, one-click backup folder.
-- **Device** — wired/2.4G detection, identity, config page, battery status when the firmware exposes it.
-- **UX** — English + Arabic RTL, dark/light theme, Mica, tray icon, close-to-tray, high-DPI vector keyboard.
-- **Safety** — every settings/matrix/RGB/macro write is verified; a rejected write is restored. No firmware commands are ever sent.
+**Lighting**
+19 firmware effects with brightness, speed and color, plus a live keyboard preview. Custom mode writes individual LED colors into the keyboard's 126-slot RGB table.
 
-## Requirements
+**Per-key editor**
+Click or drag across the keyboard to paint keys. Undo/redo, clear, and a single "send" action. Writes are verified and restored if the device rejects them.
 
-- Windows 10 1809+ or Windows 11, x64.
-- .NET 10 SDK with the Windows App SDK (restored by NuGet).
-- WebView2 is not required for the WinUI app; the Windows App SDK runtime is self-contained.
-- A USB cable for keymap, per-key RGB, macro and music-frame writes. Lighting and sleep settings also work over 2.4G.
+**Keymap**
+Four layers (Default, FN1, FN2, Tap) for keys, media, mouse, commands, combos and firmware functions. Requires the USB cable.
+
+**Macros**
+Edits the keyboard's 10 KB on-board macro bank: names, press/release steps and delays. Stored on the device, so it follows you between PCs.
+
+**Music reactive**
+Captures system audio with WASAPI loopback, runs an FFT and sends per-key frames over USB. Ten styles, adjustable gain and smoothing.
+
+**Knob media mode**
+The rotary knob normally mutes and changes volume. Double-press it to enter media mode:
+
+- single click: play/pause
+- turn right: next track
+- turn left: previous track
+- double-click again: exit
+
+A grey circular, icon-only OSD appears at the top of the screen when the mode changes. It is click-through and fades out on its own.
+
+**Device and safety**
+Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, tray and close-to-tray.
+
+## Screenshots
+
+| Lighting | Keymap |
+| --- | --- |
+| ![](docs/screenshots/lighting.png) | ![](docs/screenshots/keymap.png) |
+
+| Per-key painting | Macros |
+| --- | --- |
+| ![](docs/screenshots/perkey.png) | ![](docs/screenshots/macros.png) |
+
+| Music reactive | Knob |
+| --- | --- |
+| ![](docs/screenshots/music.png) | ![](docs/screenshots/knob.png) |
+
+## Install
+
+Requirements: **Windows 10 1809+ or Windows 11, x64**.
+
+Download `K681-Studio-1.0.0-win-x64.zip` from [Releases](https://github.com/eslamhawas/k681-studio/releases), extract it anywhere and run `K681Studio.App.exe`. The release is self-contained; you do not need to install .NET or the Windows App SDK.
+
+Keep the original Redragon software installed for firmware updates and as a fallback. Do not run both tools while changing settings on the same device.
+
+## 2.4G and USB
+
+| Action | USB | 2.4G |
+| --- | --- | --- |
+| Read device / lighting / sleep | yes | yes |
+| Change lighting or sleep | yes | yes |
+| Per-key RGB, keymap, macros | yes | read-only |
+| Music-reactive frames | yes | no |
+
+The 2.4G firmware exposes link state rather than a battery percentage. The UI leaves the battery blank instead of guessing.
 
 ## Build
 
+You need the .NET 10 SDK. From the repository root:
+
 ```powershell
 dotnet restore
+dotnet test -c Release
 dotnet build src\K681Studio.App\K681Studio.App.csproj -c Release -r win-x64 -p:Platform=x64
 ```
 
-Run the unpackaged build:
+Run the development build:
 
 ```powershell
 src\K681Studio.App\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\K681Studio.App.exe
 ```
 
-Debug page navigation is available with `--page=Lighting`, `--page=Keymap`, etc.
+Publish a portable, self-contained folder:
 
-## Protocol probe
+```powershell
+dotnet publish src\K681Studio.App\K681Studio.App.csproj `
+  -c Release -r win-x64 -p:Platform=x64 `
+  --self-contained true `
+  -o dist\K681Studio-1.0.0-win-x64
+```
 
-The probe is a read/write diagnostic tool. It is **not** needed for normal use.
+The protocol probe is a separate diagnostic tool:
 
 ```powershell
 dotnet run --project src\K681Studio.Probe -c Release -- --wired
 dotnet run --project src\K681Studio.Probe -c Release -- --write-matrix-test
-dotnet run --project src\K681Studio.Probe -c Release -- --write-rgb-test
 dotnet run --project src\K681Studio.Probe -c Release -- --macro
-dotnet run --project src\K681Studio.Probe -c Release -- --listen   # knob key logger, 25 s
 ```
 
-The probe saves raw snapshots under `src/captures/` (ignored by git).
+## How it works
 
-## Safety and compatibility
+The keyboard uses the BYCOMBO / "3632" HID protocol family:
 
-- **No firmware writes.** Firmware update remains the OEM tool's job. Keep `C:\Program Files (x86)\Redragon K681MG-RGB-PRO` installed as a fallback.
-- **Backups.** `K681Studio.Core.Device.BackupStore` stores a snapshot in `%LOCALAPPDATA%\K681Studio\backups` before writing settings, matrices, RGB or macros.
-- **2.4G limits.** The K681 2.4G channel accepts config-page writes (lighting/sleep) but matrix, per-key RGB and macro writes require USB. The app disables those controls over 2.4G.
-- **Battery.** The wired `0x87` reply currently reports a status byte rather than a trustworthy percentage, so the UI only shows a percentage when the firmware sets the battery/charging flags. Over 2.4G the K681 exposes link state only.
-- **Knob mode.** The knob's media keys are delivered as injected `VK_VOLUME_MUTE` / `VK_VOLUME_UP` / `VK_VOLUME_DOWN` events. The media-mode watcher runs only while K681 Studio is open and intercepts those injected events globally; normal mute is delayed by the 300 ms double-press window.
+- wired: HID feature report `6`, 520 bytes
+- 2.4G receiver: HID interrupt report `0x13`, 20 bytes
+- device IDs: wired `258A:010C`, 2.4G `3554:FA09`
 
-## Project layout
+The app sends the same configuration, matrix, RGB and macro commands as the original driver. The reverse-engineered details are in [docs/PROTOCOL-K681.md](docs/PROTOCOL-K681.md), including the config-page offsets, the three-plane RGB layout and the macro bank directory.
 
-```
-src/K681Studio.Core     HID transports, K681 profile, config page, RGB planes, key bindings, macros
-src/K681Studio.Probe    Hardware probe and protocol diagnostics
-src/K681Studio.App      WinUI 3 app (dashboard, lighting, per-key, keymap, macros, music, knob, profiles)
-tests/K681Studio.Tests  Protocol/codec tests
-tools/                  Profile and icon generators
-docs/                   Protocol notes and screenshots
-```
+Before any setting, matrix, RGB or macro write, K681 Studio reads the current state into `%LOCALAPPDATA%\K681Studio\backups`. After the write it reads the data back. If the device did not accept the change, the previous value is restored.
+
+No firmware commands are sent. Firmware updates remain the job of the OEM tool.
+
+## Tested on
+
+- Redragon K681MG-RGB-PRO, firmware 24
+- Wired `258A:010C` and 2.4G receiver `3554:FA09`
+- Windows 11 x64
+
+If you have another K681 revision, open an issue with the identity response and what works. The probe can dump that safely.
+
+## Known limitations
+
+- Windows only in 1.0.0. A Linux port is planned around Avalonia and the existing protocol core.
+- Keymap, per-key RGB, macros and music frames need the USB cable.
+- The 2.4G firmware does not expose a battery percentage.
+- The knob's long-press lighting mode is firmware-controlled; there is no mode guard yet.
+- Macro authoring is step-based; automatic recording is not implemented.
+- Firmware updates are intentionally not supported.
 
 ## Credits
 
-The BYCOMBO / "3632" framing and the AULA F99 Pro protocol notes were essential references:
+The protocol work stands on the shoulders of these projects:
 
-- [xx12ek/aula-f99-pro-hub](https://github.com/xx12ek/aula-f99-pro-hub) — MIT protocol notes and device profile data.
-- [YassineSawahi/omarchy-peripheral-battery](https://github.com/YassineSawahi/omarchy-peripheral-battery) — K681 2.4G receiver notes.
+- [AULA Hub](https://github.com/xx12ek/aula-f99-pro-hub) (MIT) — BYCOMBO/3632 protocol notes and device profile data for a sibling keyboard.
+- [omarchy-peripheral-battery](https://github.com/YassineSawahi/omarchy-peripheral-battery) (MIT) — K681 2.4G receiver notes.
 - [HidSharp](https://github.com/IntergatedCircuits/HidSharp), [NAudio](https://github.com/naudio/NAudio), [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet).
 
-K681 Studio is not affiliated with Redragon. Redragon and K681 are trademarks of their respective owners. The app ships no OEM binaries, skins or text assets.
+No Redragon/OEM binaries, skins or text assets are redistributed. The generated device profile contains only functional geometry, matrix indices and effect identifiers needed for interoperability.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
+
+K681 Studio is not affiliated with Redragon. Redragon and K681 are trademarks of their respective owners.
