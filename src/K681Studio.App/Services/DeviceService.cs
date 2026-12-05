@@ -342,6 +342,82 @@ public sealed class DeviceService : INotifyPropertyChanged
         Notify();
     }
 
+    public async Task WritePageAsync(ConfigPage page)
+    {
+        if (IsDemo)
+        {
+            Page = page;
+            Notify();
+            return;
+        }
+        if (Device is null) throw new InvalidOperationException("No device connected.");
+
+        await _gate.WaitAsync();
+        try
+        {
+            await Task.Run(() => Device.WritePage(page));
+            Page = page;
+            State.Error = "";
+        }
+        catch (Exception ex)
+        {
+            State.Error = ex.Message;
+            throw;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+        Notify();
+    }
+
+    public async Task WriteMatrixAsync(int layer, byte[] matrix)
+    {
+        if (IsDemo)
+        {
+            Matrices[layer] = matrix.ToArray();
+            Notify();
+            return;
+        }
+        if (Device is null) throw new InvalidOperationException("No device connected.");
+        if (Device.Link.Kind != "wired")
+            throw new InvalidOperationException("Keymap writes require the USB cable.");
+
+        await _gate.WaitAsync();
+        try
+        {
+            await Task.Run(() => Device.WriteMatrix(layer, matrix));
+            Matrices[layer] = await Task.Run(() => Device.ReadMatrix(layer));
+        }
+        finally
+        {
+            _gate.Release();
+        }
+        Notify();
+    }
+
+    public void ApplyDemoProfile(AppProfile profile)
+    {
+        if (!IsDemo) return;
+        if (!string.IsNullOrWhiteSpace(profile.Page))
+        {
+            try { Page = ConfigPage.From(Convert.FromBase64String(profile.Page)); } catch { }
+        }
+        if (!string.IsNullOrWhiteSpace(profile.Rgb))
+        {
+            try { Rgb = RgbPlanes.FromPlanes(Convert.FromBase64String(profile.Rgb), Profile.RgbSlots); } catch { }
+        }
+        if (profile.MatricesCaptured)
+        {
+            Matrices.Clear();
+            foreach (var (layer, encoded) in profile.Matrices)
+            {
+                try { Matrices[layer] = Convert.FromBase64String(encoded); } catch { }
+            }
+        }
+        Notify();
+    }
+
     public async Task WriteRgbFastAsync(IReadOnlyList<RgbColor> colors)
     {
         if (IsDemo)

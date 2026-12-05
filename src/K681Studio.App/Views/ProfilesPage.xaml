@@ -8,14 +8,16 @@
             <StackPanel Spacing="4">
                 <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleTextStyle}" Text="Profiles" />
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource PageSubtitleTextStyle}"
-                           Text="Back up, restore and share your setup." />
+                           Text="Save your lighting, keymap, per-key colors and macros, then switch from the tray." />
             </StackPanel>
 
-            <InfoBar x:Name="StatusBar" Severity="Success" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="WirelessBar" Severity="Informational" IsOpen="False" IsClosable="False"
+                     Title="Lighting applies over 2.4G" Message="Keymap, per-key colors and macros need the USB cable. The rest of the profile still applies." />
 
             <Grid ColumnSpacing="18">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="360" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
@@ -24,49 +26,72 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid Margin="8,6,8,8">
-                            <TextBlock x:Name="SnapshotsTitle" Text="Snapshots" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock x:Name="ListTitle" Text="Your profiles" Style="{StaticResource SectionTitleTextStyle}" />
                             <Button x:Name="RefreshButton" HorizontalAlignment="Right" Padding="8,4" Background="Transparent"
-                                    BorderThickness="0" Click="RefreshButton_Click" ToolTipService.ToolTip="Refresh">
+                                    BorderThickness="0" Click="RefreshButton_Click" ToolTipService.ToolTip="Reload profiles">
                                 <FontIcon Glyph="&#xE72C;" FontSize="12" />
                             </Button>
                         </Grid>
-                        <ListView x:Name="SnapshotList" Grid.Row="1" SelectionMode="None" HorizontalContentAlignment="Stretch">
+                        <ListView x:Name="ProfileList" Grid.Row="1" SelectionMode="Single"
+                                  SelectionChanged="ProfileList_SelectionChanged" HorizontalContentAlignment="Stretch">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Padding="10,8">
+                                    <Grid Padding="10,8" ColumnSpacing="8">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Spacing="2">
                                             <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding Detail}" FontSize="10" Opacity="0.6" />
+                                            <TextBlock Text="{Binding Summary}" FontSize="10" Opacity="0.6" TextWrapping="Wrap" />
                                         </StackPanel>
-                                        <TextBlock Grid.Column="1" Text="{Binding Kind}" FontSize="10" Opacity="0.6" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding ActiveText}" FontSize="10"
+                                                   Foreground="{ThemeResource AppAccentBrush}" VerticalAlignment="Center" />
                                     </Grid>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="4,8,4,0">
+                            <Button x:Name="NewButton" Content="New from current" Style="{StaticResource AccentButtonStyle}" Click="NewButton_Click" />
+                            <Button x:Name="DeleteButton" Content="Delete" Style="{StaticResource SecondaryButtonStyle}" Click="DeleteButton_Click" />
+                        </StackPanel>
                     </Grid>
                 </Border>
 
                 <StackPanel Grid.Column="1" Spacing="14">
                     <Border Style="{StaticResource CardBorderStyle}">
                         <StackPanel Spacing="12">
-                            <TextBlock x:Name="CurrentTitle" Text="Current state" Style="{StaticResource SectionTitleTextStyle}" />
-                            <TextBlock x:Name="CurrentDetail" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" />
-                            <Button x:Name="BackupButton" Content="Backup now" Style="{StaticResource AccentButtonStyle}" Click="BackupButton_Click" />
-                            <Button x:Name="ExportButton" Content="Export current state (JSON)" Style="{StaticResource SecondaryButtonStyle}" Click="ExportButton_Click" />
-                            <Button x:Name="OpenFolderButton" Content="Open backups folder" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderButton_Click" />
+                            <Grid>
+                                <TextBlock x:Name="SelectedTitle" Text="Select a profile" Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock x:Name="ActiveBadge" HorizontalAlignment="Right" FontSize="10"
+                                           Foreground="{ThemeResource AppAccentBrush}" />
+                            </Grid>
+                            <TextBlock x:Name="SelectedName" Text="—" FontSize="24" FontWeight="SemiBold" />
+                            <TextBlock x:Name="SelectedSummary" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="SelectedDates" Style="{StaticResource CaptionTextStyle}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                                <Button x:Name="ApplyButton" Content="Apply profile" Style="{StaticResource AccentButtonStyle}" Click="ApplyButton_Click" />
+                                <Button x:Name="RenameButton" Content="Rename" Style="{StaticResource SecondaryButtonStyle}" Click="RenameButton_Click" />
+                                <Button x:Name="ExportButton" Content="Export" Style="{StaticResource SecondaryButtonStyle}" Click="ExportButton_Click" />
+                                <Button x:Name="ImportButton" Content="Import" Style="{StaticResource SecondaryButtonStyle}" Click="ImportButton_Click" />
+                            </StackPanel>
+                            <InfoBar x:Name="ApplyBar" Severity="Informational" IsOpen="False" IsClosable="True" />
                         </StackPanel>
                     </Border>
+
                     <Border Style="{StaticResource CardBorderStyle}">
-                        <StackPanel Spacing="8">
-                            <TextBlock x:Name="NoteTitle" Text="Safe writes" Style="{StaticResource SectionTitleTextStyle}" />
-                            <TextBlock x:Name="NoteText" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
-                                       Text="Every settings write is preceded by a read-back snapshot and verified afterwards. If the device rejects a write, K681 Studio restores the previous value automatically." />
+                        <StackPanel Spacing="10">
+                            <TextBlock x:Name="BackupTitle" Text="Backups" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock x:Name="BackupHint" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="Every device or profile write snapshots the current state first. Backups are independent of profiles." />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="BackupButton" Content="Backup now" Style="{StaticResource SecondaryButtonStyle}" Click="BackupButton_Click" />
+                                <Button x:Name="OpenFolderButton" Content="Open backups folder" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderButton_Click" />
+                            </StackPanel>
+                            <TextBlock x:Name="BackupStatus" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

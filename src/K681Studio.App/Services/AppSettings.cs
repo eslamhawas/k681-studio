@@ -7,10 +7,13 @@ public sealed class AppSettings
     public string Language { get; set; } = "en";
     public string Theme { get; set; } = "Default";
     public bool StartWithWindows { get; set; }
+    public bool StartMinimized { get; set; } = true;
     public bool MinimizeToTray { get; set; } = true;
     public bool CloseToTray { get; set; } = true;
     public bool AutoConnect { get; set; } = true;
     public string LastPage { get; set; } = "Dashboard";
+    public string? ActiveProfileId { get; set; }
+    public bool TrayCloseHintShown { get; set; }
     public bool MusicEnabled { get; set; }
     public int MusicStyle { get; set; } = 1;
     public int MusicGain { get; set; } = 60;
