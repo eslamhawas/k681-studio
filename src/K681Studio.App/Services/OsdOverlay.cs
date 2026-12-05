@@ -144,8 +144,24 @@ public static class OsdOverlay
         g.Clear(Color.Transparent);
         g.ScaleTransform((float)scale, (float)scale);
 
+        // Grey translucent circular backdrop, Lenovo-style.
+        using (var shadow = new SolidBrush(Color.FromArgb(45, 0, 0, 0)))
+            g.FillEllipse(shadow, 30, 34, 128, 128);
+        using (var discPath = new GraphicsPath())
+        {
+            discPath.AddEllipse(26, 26, 128, 128);
+            using var disc = new PathGradientBrush(discPath)
+            {
+                CenterColor = Color.FromArgb(178, 106, 112, 124),
+                SurroundColors = new[] { Color.FromArgb(128, 64, 68, 78) },
+            };
+            g.FillPath(disc, discPath);
+        }
+        using (var ring = new Pen(Color.FromArgb(72, 255, 255, 255), 1.2f))
+            g.DrawEllipse(ring, 26, 26, 128, 128);
+
         string glyph = active ? "\uE8D6" : "\uE74F";
-        using var iconFont = new Font("Segoe Fluent Icons", 108, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var iconFont = new Font("Segoe Fluent Icons", 100, FontStyle.Regular, GraphicsUnit.Pixel);
         using var format = new StringFormat
         {
             Alignment = StringAlignment.Center,
