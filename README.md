@@ -8,9 +8,9 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.1.0 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.2.0 (Windows).** Linux support is planned via the Avalonia port.
 
-The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Every write is read back and checked. Nothing is flashed.
+The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
 ![K681 Studio dashboard](docs/screenshots/dashboard.png)
 
@@ -39,16 +39,16 @@ The rotary knob normally mutes and changes volume. Double-press it to enter medi
 - turn left: previous track
 - double-click again: exit
 
-A grey circular, icon-only OSD appears at the top of the screen when the mode changes. It is click-through and fades out on its own.
+A rounded rectangular, icon-only OSD appears at the bottom centre, above the taskbar, when the mode changes. It is click-through and fades out on its own.
 
-**Profiles and tray**
-App-level profiles store lighting, keymap, per-key colors and macros. Switch profiles from the tray, along with lighting off / next effect / brightness, media mode, Settings and Exit. On 2.4G, profiles apply their lighting reliably; keymap, per-key colors and macros require USB.
+**Profiles and tray flyout**
+App-level profiles store lighting, keymap, per-key colors and macros. The notification-area flyout gives you the active profile, lighting off / next effect / brightness, media mode, Open, Settings and Exit. Single left click toggles it, right click opens it, and double left click opens the app. Quick actions keep the flyout open. On 2.4G, profiles apply their lighting reliably; keymap, per-key colors and macros require USB.
 
 **Startup and window behavior**
 Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons.
 
 **Device and safety**
-Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, tray and close-to-tray.
+Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, the tray flyout and close-to-tray.
 
 ## Screenshots
 
@@ -105,7 +105,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.1.0-win-x64
+  -o dist\K681Studio-1.2.0-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -121,8 +121,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.1.1 -m "K681 Studio 1.1.1"
-git push origin v1.1.1
+git tag -a v1.2.0 -m "K681 Studio 1.2.0"
+git push origin v1.2.0
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -139,7 +139,7 @@ The keyboard uses the BYCOMBO / "3632" HID protocol family:
 
 The app sends the same configuration, matrix, RGB and macro commands as the original driver. The reverse-engineered details are in [docs/PROTOCOL-K681.md](docs/PROTOCOL-K681.md), including the config-page offsets, the three-plane RGB layout and the macro bank directory.
 
-Before any setting, matrix, RGB or macro write, K681 Studio reads the current state into `%LOCALAPPDATA%\K681Studio\backups`. After the write it reads the data back. If the device did not accept the change, the previous value is restored.
+For profile, matrix, RGB and macro writes, K681 Studio reads the current state into `%LOCALAPPDATA%\K681Studio\backups`. After the write it reads the data back. If the device did not accept the change, the previous value is restored. The flyout's lighting off / next / brightness actions are written optimistically for instant feedback and skip the read-back wait.
 
 No firmware commands are sent. Firmware updates remain the job of the OEM tool.
 
@@ -153,7 +153,7 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.0.0. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.2.0. A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
 - The 2.4G firmware does not expose a battery percentage.
 - The knob's long-press lighting mode is firmware-controlled; there is no mode guard yet.
