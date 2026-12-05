@@ -12,8 +12,8 @@ namespace K681Studio.App.Services;
 public static class OsdOverlay
 {
     private const string ClassName = "K681StudioOsd";
-    private const int Width = 560;
-    private const int Height = 132;
+    private const int Width = 180;
+    private const int Height = 180;
     private const int WM_CLOSE = 0x0010;
     private const int WM_TIMER = 0x0113;
     private const int WM_DESTROY = 0x0002;
@@ -30,9 +30,9 @@ public static class OsdOverlay
     private const uint WS_EX_TOOLWINDOW = 0x00000080;
     private const uint WS_EX_NOACTIVATE = 0x08000000;
     private const int TIMER_ID = 1;
-    private const int FADE_IN_MS = 140;
-    private const int HOLD_MS = 1500;
-    private const int FADE_OUT_MS = 300;
+    private const int FADE_IN_MS = 100;
+    private const int HOLD_MS = 1100;
+    private const int FADE_OUT_MS = 240;
 
     private sealed class OsdState
     {
@@ -88,7 +88,7 @@ public static class OsdOverlay
         var origin = new POINT
         {
             X = work.Left + (work.Right - work.Left - w) / 2,
-            Y = work.Top + (int)(24 * scale),
+            Y = work.Top + (int)(42 * scale),
         };
         var size = new SIZE { CX = w, CY = h };
 
@@ -141,57 +141,31 @@ public static class OsdOverlay
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
         g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        g.Clear(Color.Transparent);
         g.ScaleTransform((float)scale, (float)scale);
 
-        using var pill = RoundedRect(0, 0, Width, Height, 28);
-        using (var fill = new SolidBrush(Color.FromArgb(242, 12, 14, 20)))
-            g.FillPath(fill, pill);
-        using (var border = new Pen(Color.FromArgb(75, 255, 255, 255), 1.2f))
-            g.DrawPath(border, pill);
-
-        var accent = active ? Color.FromArgb(255, 225, 6, 0) : Color.FromArgb(255, 78, 84, 96);
-        using (var disc = new SolidBrush(accent))
-            g.FillEllipse(disc, 24, 30, 72, 72);
-        using (var ring = new Pen(Color.FromArgb(110, 255, 255, 255), 1.4f))
-            g.DrawEllipse(ring, 24, 30, 72, 72);
-
         string glyph = active ? "\uE8D6" : "\uE74F";
-        using (var iconFont = new Font("Segoe Fluent Icons", 40, FontStyle.Regular, GraphicsUnit.Pixel))
-        using (var iconBrush = new SolidBrush(Color.White))
-        using (var iconFormat = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-            g.DrawString(glyph, iconFont, iconBrush, new RectangleF(24, 30, 72, 72), iconFormat);
+        using var iconFont = new Font("Segoe Fluent Icons", 108, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var format = new StringFormat
+        {
+            Alignment = StringAlignment.Center,
+            LineAlignment = StringAlignment.Center,
+        };
 
-        string title = active ? "MEDIA MODE" : "NORMAL MODE";
-        string subtitle = active
-            ? "Click: play/pause   ·   Turn right: next   ·   Turn left: previous"
-            : "Click: mute   ·   Turn: volume";
+        // A soft black shadow keeps the white glyph readable on light content.
+        for (int i = 6; i >= 1; i--)
+        {
+            int offset = i * 2;
+            byte alpha = (byte)Math.Max(6, 34 - i * 4);
+            using var shadow = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0));
+            g.DrawString(glyph, iconFont, shadow,
+                new RectangleF(offset, offset + 1, Width, Height), format);
+        }
 
-        using (var titleFont = new Font("Segoe UI", 20, FontStyle.Bold, GraphicsUnit.Pixel))
-        using (var titleBrush = new SolidBrush(Color.FromArgb(245, 245, 248)))
-            g.DrawString(title, titleFont, titleBrush, 120, 27);
-
-        using (var bodyFont = new Font("Segoe UI", 12, FontStyle.Regular, GraphicsUnit.Pixel))
-        using (var bodyBrush = new SolidBrush(Color.FromArgb(232, 232, 236, 244)))
-            g.DrawString(subtitle, bodyFont, bodyBrush, 120, 62);
-
-        using (var hintFont = new Font("Segoe UI", 9.5f, FontStyle.Regular, GraphicsUnit.Pixel))
-        using (var hintBrush = new SolidBrush(Color.FromArgb(185, 185, 193, 207)))
-            g.DrawString(active ? "Double-click the knob to exit" : "Double-click to enter media mode",
-                hintFont, hintBrush, 120, 92);
+        using (var white = new SolidBrush(Color.FromArgb(250, 255, 255, 255)))
+            g.DrawString(glyph, iconFont, white, new RectangleF(0, 0, Width, Height), format);
 
         return bmp;
-    }
-
-    private static GraphicsPath RoundedRect(float x, float y, float w, float h, float r)
-    {
-        var path = new GraphicsPath();
-        float d = r * 2;
-        path.AddArc(x, y, d, d, 180, 90);
-        path.AddArc(x + w - d, y, d, d, 270, 90);
-        path.AddArc(x + w - d, y + h - d, d, d, 0, 90);
-        path.AddArc(x, y + h - d, d, d, 90, 90);
-        path.CloseFigure();
-        return path;
     }
 
     private static void UpdateLayered(IntPtr hwnd, Bitmap bitmap, POINT origin, SIZE size, byte alpha)
