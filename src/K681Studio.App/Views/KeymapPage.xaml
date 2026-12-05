@@ -1,0 +1,72 @@
+<Page
+    x:Class="K681Studio.App.Views.KeymapPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:K681Studio.App.Controls"
+    Background="Transparent">
+
+    <ScrollViewer Padding="32,22,32,36">
+        <StackPanel Spacing="18">
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleTextStyle}" Text="Keymap" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource PageSubtitleTextStyle}"
+                           Text="Remap keys on four layers. Writing requires the USB cable." />
+            </StackPanel>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="WirelessBar" Severity="Warning" IsOpen="False" IsClosable="False"
+                     Title="USB cable required" Message="2.4G can read layer 0 only. Connect the USB cable to remap keys." />
+
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="340" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="14,10,14,4">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock x:Name="LayoutTitle" Text="Keyboard" Style="{StaticResource SectionTitleTextStyle}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                <TextBlock x:Name="LayerLabel" Text="Layer" FontSize="12" VerticalAlignment="Center"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                <ComboBox x:Name="LayerBox" MinWidth="130" SelectionChanged="LayerBox_SelectionChanged">
+                                    <ComboBoxItem Content="Default" Tag="0" />
+                                    <ComboBoxItem Content="FN1" Tag="1" />
+                                    <ComboBoxItem Content="FN2" Tag="2" />
+                                    <ComboBoxItem Content="Tap" Tag="3" />
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                        <controls:KeyboardView x:Name="Keyboard" Height="340" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="14">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="6">
+                            <TextBlock x:Name="SelectedTitle" Text="Select a key" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock x:Name="SelectedKeyName" Text="—" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock x:Name="CurrentBindingText" Style="{StaticResource CaptionTextStyle}" Text="Current: —" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="10">
+                            <TextBlock x:Name="AssignTitle" Text="Assign action" Style="{StaticResource SectionTitleTextStyle}" />
+                            <ComboBox x:Name="CategoryBox" Header="Category" HorizontalAlignment="Stretch"
+                                      SelectionChanged="CategoryBox_SelectionChanged" />
+                            <ComboBox x:Name="ActionBox" Header="Action" HorizontalAlignment="Stretch" />
+                            <Button x:Name="AssignButton" Content="Assign" Style="{StaticResource AccentButtonStyle}"
+                                    HorizontalAlignment="Stretch" Click="AssignButton_Click" />
+                            <Button x:Name="ClearButton" Content="Clear key" Style="{StaticResource SecondaryButtonStyle}"
+                                    HorizontalAlignment="Stretch" Click="ClearButton_Click" />
+                            <TextBlock x:Name="WriteHint" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="Changes are written to the selected layer and verified by read-back." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
