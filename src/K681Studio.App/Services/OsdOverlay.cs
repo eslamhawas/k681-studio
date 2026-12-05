@@ -12,8 +12,14 @@ namespace K681Studio.App.Services;
 public static class OsdOverlay
 {
     private const string ClassName = "K681StudioOsd";
-    private const int Width = 180;
-    private const int Height = 180;
+    private const int Width = 176;
+    private const int Height = 104;
+    private const float CardLeft = 4f;
+    private const float CardTop = 2f;
+    private const float CardWidth = 168f;
+    private const float CardHeight = 92f;
+    private const float CardRadius = 14f;
+    private const int BottomMargin = 24;
     private const int WM_CLOSE = 0x0010;
     private const int WM_TIMER = 0x0113;
     private const int WM_DESTROY = 0x0002;
@@ -88,7 +94,7 @@ public static class OsdOverlay
         var origin = new POINT
         {
             X = work.Left + (work.Right - work.Left - w) / 2,
-            Y = work.Top + (int)(42 * scale),
+            Y = work.Bottom - h - (int)(BottomMargin * scale),
         };
         var size = new SIZE { CX = w, CY = h };
 
@@ -144,44 +150,64 @@ public static class OsdOverlay
         g.Clear(Color.Transparent);
         g.ScaleTransform((float)scale, (float)scale);
 
-        // Grey translucent circular backdrop, Lenovo-style.
-        using (var shadow = new SolidBrush(Color.FromArgb(45, 0, 0, 0)))
-            g.FillEllipse(shadow, 30, 34, 128, 128);
-        using (var discPath = new GraphicsPath())
+        // Soft drop shadow behind the rounded card.
+        using (var shadowPath = RoundedRect(CardLeft, CardTop + 6, CardWidth, CardHeight, CardRadius))
+        using (var shadow = new SolidBrush(Color.FromArgb(58, 0, 0, 0)))
         {
-            discPath.AddEllipse(26, 26, 128, 128);
-            using var disc = new PathGradientBrush(discPath)
-            {
-                CenterColor = Color.FromArgb(178, 106, 112, 124),
-                SurroundColors = new[] { Color.FromArgb(128, 64, 68, 78) },
-            };
-            g.FillPath(disc, discPath);
+            g.FillPath(shadow, shadowPath);
         }
-        using (var ring = new Pen(Color.FromArgb(72, 255, 255, 255), 1.2f))
-            g.DrawEllipse(ring, 26, 26, 128, 128);
+
+        // Translucent graphite card with a subtle top-to-bottom falloff.
+        using var card = RoundedRect(CardLeft, CardTop, CardWidth, CardHeight, CardRadius);
+        using (var fill = new LinearGradientBrush(
+            new PointF(0, CardTop),
+            new PointF(0, CardTop + CardHeight),
+            Color.FromArgb(224, 54, 58, 68),
+            Color.FromArgb(208, 26, 29, 36)))
+        {
+            g.FillPath(fill, card);
+        }
+        using (var border = new Pen(Color.FromArgb(52, 255, 255, 255), 1f))
+        {
+            g.DrawPath(border, card);
+        }
 
         string glyph = active ? "\uE8D6" : "\uE74F";
-        using var iconFont = new Font("Segoe Fluent Icons", 100, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var iconFont = new Font("Segoe Fluent Icons", 48, FontStyle.Regular, GraphicsUnit.Pixel);
         using var format = new StringFormat
         {
             Alignment = StringAlignment.Center,
             LineAlignment = StringAlignment.Center,
         };
+        var iconRect = new RectangleF(CardLeft, CardTop, CardWidth, CardHeight);
 
         // A soft black shadow keeps the white glyph readable on light content.
-        for (int i = 6; i >= 1; i--)
+        for (int i = 4; i >= 1; i--)
         {
-            int offset = i * 2;
-            byte alpha = (byte)Math.Max(6, 34 - i * 4);
-            using var shadow = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0));
-            g.DrawString(glyph, iconFont, shadow,
-                new RectangleF(offset, offset + 1, Width, Height), format);
+            byte alpha = (byte)Math.Max(8, 30 - i * 5);
+            using var glyphShadow = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0));
+            g.DrawString(glyph, iconFont, glyphShadow,
+                new RectangleF(iconRect.X + i, iconRect.Y + i + 1, iconRect.Width, iconRect.Height), format);
         }
 
         using (var white = new SolidBrush(Color.FromArgb(250, 255, 255, 255)))
-            g.DrawString(glyph, iconFont, white, new RectangleF(0, 0, Width, Height), format);
+        {
+            g.DrawString(glyph, iconFont, white, iconRect, format);
+        }
 
         return bmp;
+    }
+
+    private static GraphicsPath RoundedRect(float x, float y, float w, float h, float radius)
+    {
+        var path = new GraphicsPath();
+        float d = radius * 2;
+        path.AddArc(x, y, d, d, 180, 90);
+        path.AddArc(x + w - d, y, d, d, 270, 90);
+        path.AddArc(x + w - d, y + h - d, d, d, 0, 90);
+        path.AddArc(x, y + h - d, d, d, 90, 90);
+        path.CloseFigure();
+        return path;
     }
 
     private static void UpdateLayered(IntPtr hwnd, Bitmap bitmap, POINT origin, SIZE size, byte alpha)

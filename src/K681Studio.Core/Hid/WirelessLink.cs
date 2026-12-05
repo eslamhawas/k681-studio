@@ -58,23 +58,33 @@ public sealed class WirelessLink : IDisposable
     private void Drain()
     {
         var buffer = new byte[DeviceIds.WirelessReportLength];
-        for (int i = 0; i < 32; i++)
+        int originalTimeout = _stream.ReadTimeout;
+        try
         {
-            try
+            // Pending reports arrive immediately; don't block 350 ms when idle.
+            _stream.ReadTimeout = 10;
+            for (int i = 0; i < 32; i++)
             {
-                int n = _stream.Read(buffer);
-                if (n <= 0) return;
+                try
+                {
+                    int n = _stream.Read(buffer);
+                    if (n <= 0) return;
+                }
+                catch (TimeoutException) { return; }
+                catch (IOException) { return; }
             }
-            catch (TimeoutException) { return; }
-            catch (IOException) { return; }
+        }
+        finally
+        {
+            _stream.ReadTimeout = originalTimeout;
         }
     }
 
     /// <summary>Reads one logical command, reassembling 14-byte fragments (with retries).</summary>
-    public byte[] Read(byte cmd, int timeoutMs = 2000)
+    public byte[] Read(byte cmd, int timeoutMs = 2000, int attempts = 5)
     {
         Exception? last = null;
-        for (int attempt = 0; attempt < 5; attempt++)
+        for (int attempt = 0; attempt < attempts; attempt++)
         {
             try
             {
@@ -193,9 +203,9 @@ public sealed class WirelessLink : IDisposable
 
     public int LinkState(byte[] linkResponse) => linkResponse.Length > 0 ? linkResponse[0] : 0;
 
-    public byte[] ReadConfigPage(int timeoutMs = 4000)
+    public byte[] ReadConfigPage(int timeoutMs = 4000, int attempts = 5)
     {
-        var page = Read(0x44, timeoutMs);
+        var page = Read(0x44, timeoutMs, attempts);
         if (page.Length < DeviceIds.ConfigPageLength)
             throw new ProtocolException($"2.4G config page is too short: {page.Length} bytes.");
         return page.Take(DeviceIds.ConfigPageLength).ToArray();

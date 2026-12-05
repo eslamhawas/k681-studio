@@ -18,6 +18,7 @@
             <SolidColorBrush x:Key="AppKeyBrush" Color="#242833" />
             <SolidColorBrush x:Key="AppKeyBorderBrush" Color="#343A48" />
             <SolidColorBrush x:Key="AppKeyTextBrush" Color="#D7DCE5" />
+            <SolidColorBrush x:Key="AppFlyoutBackgroundBrush" Color="#F013151B" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F4F5F7" />
@@ -34,6 +35,7 @@
             <SolidColorBrush x:Key="AppKeyBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="AppKeyBorderBrush" Color="#C9CFDA" />
             <SolidColorBrush x:Key="AppKeyTextBrush" Color="#20242C" />
+            <SolidColorBrush x:Key="AppFlyoutBackgroundBrush" Color="#F7FFFFFF" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
@@ -105,7 +107,7 @@
 
     <Style x:Key="StatusPillBorderStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource AppSurface2Brush}" />
-        <Setter Property="CornerRadius" Value="99" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Padding" Value="10,5" />
         <Setter Property="BorderBrush" Value="{ThemeResource AppBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />

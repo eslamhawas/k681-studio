@@ -100,7 +100,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         Notify();
     }
 
-    public async Task RefreshAsync(bool loadRgb = false, bool loadMatrix = false)
+    public async Task RefreshAsync(bool loadRgb = false, bool loadMatrix = false, bool fast = false)
     {
         if (Device is null || IsDemo) return;
         await _gate.WaitAsync();
@@ -108,8 +108,18 @@ public sealed class DeviceService : INotifyPropertyChanged
         {
             await Task.Run(() =>
             {
+                if (fast && Device.Link.Kind == "wireless")
+                {
+                    // Background poll: skip identity/power chatter and use a short,
+                    // single-attempt read so a sleeping keyboard never blocks actions.
+                    Page = Device.ReadPageFast();
+                    State.Updated = DateTimeOffset.Now;
+                    State.Error = "";
+                    return;
+                }
+
                 Device.RefreshBasic();
-                Page = Device.ReadPage();
+                Page = fast ? Device.ReadPageFast() : Device.ReadPage();
                 if (loadRgb)
                 {
                     try { Rgb = Device.ReadRgb(); } catch { }
@@ -128,7 +138,10 @@ public sealed class DeviceService : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            State.Error = ex.Message;
+            // A background poll is best-effort. The keyboard sleeps after a few
+            // minutes, and a missed 2.4G read should not raise a UI error.
+            if (!fast)
+                State.Error = ex.Message;
         }
         finally
         {
@@ -181,7 +194,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         Notify();
     }
 
-    public async Task ApplyPageAsync(Action<ConfigPage> mutate)
+    public async Task ApplyPageAsync(Action<ConfigPage> mutate, bool verify = true)
     {
         if (Page is null) return;
         if (IsDemo)
@@ -199,7 +212,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         {
             var page = ConfigPage.From(Page.Raw);
             mutate(page);
-            await Task.Run(() => Device.WritePage(page));
+            await Task.Run(() => Device.WritePage(page, verify));
             Page = page;
             State.Error = "";
         }
@@ -215,7 +228,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         Notify();
     }
 
-    public Task SetEffectAsync(int ui) => ApplyPageAsync(page =>
+    private void MutateEffect(ConfigPage page, int ui)
     {
         var effect = Profile.EffectByUi(ui);
         if (effect is null) return;
@@ -234,9 +247,9 @@ public sealed class DeviceService : INotifyPropertyChanged
             page.SetCustomFlag(false);
             page.SetEffect(ui);
         }
-    });
+    }
 
-    public Task SetBrightnessAsync(int value) => ApplyPageAsync(page =>
+    private static void MutateBrightness(ConfigPage page, int value)
     {
         value = Math.Clamp(value, 0, 9);
         if (page.CustomFlag || page.Effect == 19)
@@ -248,7 +261,19 @@ public sealed class DeviceService : INotifyPropertyChanged
             int slot = Math.Clamp(page.Effect, 1, ConfigPage.SlotCount);
             page.SetSlot(slot, page.Slot(slot).WithLight((byte)value));
         }
-    });
+    }
+
+    public Task SetEffectAsync(int ui) => ApplyPageAsync(page => MutateEffect(page, ui));
+
+    /// <summary>Optimistic effect write used by the tray flyout (no read-back wait).</summary>
+    public Task SetEffectFastAsync(int ui) =>
+        ApplyPageAsync(page => MutateEffect(page, ui), verify: false);
+
+    public Task SetBrightnessAsync(int value) => ApplyPageAsync(page => MutateBrightness(page, value));
+
+    /// <summary>Optimistic brightness write used by the tray flyout (no read-back wait).</summary>
+    public Task SetBrightnessFastAsync(int value) =>
+        ApplyPageAsync(page => MutateBrightness(page, value), verify: false);
 
     public Task SetSpeedAsync(int value) => ApplyPageAsync(page =>
     {
@@ -463,7 +488,7 @@ public sealed class DeviceService : INotifyPropertyChanged
             try
             {
                 if (Device is not null && !IsDemo)
-                    await RefreshAsync();
+                    await RefreshAsync(fast: true);
             }
             catch { }
             finally
@@ -477,6 +502,12 @@ public sealed class DeviceService : INotifyPropertyChanged
     {
         _pollTimer?.Dispose();
         _pollTimer = null;
+    }
+
+    public void ResumePolling()
+    {
+        if (Device is not null && !IsDemo)
+            StartPolling();
     }
 
     private void Notify()

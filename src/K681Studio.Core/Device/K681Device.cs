@@ -86,6 +86,8 @@ public sealed class K681Device : IDisposable
 
     public ConfigPage ReadPage() => ConfigPage.From(Link.ReadConfigPage());
 
+    public ConfigPage ReadPageFast() => ConfigPage.From(Link.ReadConfigPageFast());
+
     public byte[] ReadMatrix(int layer) => Link.ReadMatrix(layer);
 
     public RgbColor[] ReadRgb()
@@ -123,10 +125,10 @@ public sealed class K681Device : IDisposable
         return BackupStore.Save(snapshot);
     }
 
-    /// <summary>Writes the config page and verifies the read-back. Restores on mismatch.</summary>
+    /// <summary>Writes the config page and optionally verifies the read-back. Restores on mismatch.</summary>
     public bool WritePage(ConfigPage page, bool verify = true)
     {
-        var before = Link.ReadConfigPage();
+        byte[]? before = verify ? Link.ReadConfigPage() : null;
         byte[] target = page.Raw;
         try
         {
@@ -143,7 +145,10 @@ public sealed class K681Device : IDisposable
         {
             // Verification can itself fail on a flaky 2.4G link. Always put the
             // old page back rather than leaving a half-applied setting.
-            try { Link.WriteConfigPage(before); } catch { }
+            if (before is not null)
+            {
+                try { Link.WriteConfigPage(before); } catch { }
+            }
             throw;
         }
     }

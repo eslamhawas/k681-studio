@@ -11,6 +11,9 @@ public interface IKbdLink : IDisposable
     byte[] ReadConfigPage();
     void WriteConfigPage(ReadOnlySpan<byte> page);
 
+    /// <summary>Short-timeout config read for periodic polling; links may override.</summary>
+    byte[] ReadConfigPageFast() => ReadConfigPage();
+
     byte[] ReadMatrix(int layer);
     void WriteMatrix(int layer, ReadOnlySpan<byte> matrix);
 
@@ -51,6 +54,7 @@ public sealed class WirelessKbdLink : IKbdLink
         return (pct, flags);
     }
     public byte[] ReadConfigPage() => _inner.ReadConfigPage();
+    public byte[] ReadConfigPageFast() => _inner.ReadConfigPage(700, 1);
     public void WriteConfigPage(ReadOnlySpan<byte> page) => _inner.WriteConfigPage(page);
     public byte[] ReadMatrix(int layer)
     {

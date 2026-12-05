@@ -86,6 +86,21 @@ public static class Loc
         ["settings.subtitle"] = ("Application, device and language preferences.", "تفضيلات التطبيق والجهاز واللغة."),
         ["about.title"] = ("About", "حول"),
         ["about.subtitle"] = ("An open, modern control center for the K681MG-RGB-PRO.", "مركز تحكم عصري ومفتوح لـ K681MG-RGB-PRO."),
+        ["flyout.manage"] = ("Manage", "إدارة"),
+        ["flyout.noProfiles"] = ("No profiles yet", "لا توجد ملفات بعد"),
+        ["flyout.media"] = ("Media mode", "وضع الوسائط"),
+        ["flyout.open"] = ("Open K681 Studio", "فتح استوديو K681"),
+        ["flyout.exit"] = ("Exit", "خروج"),
+        ["flyout.noDevice"] = ("No device", "لا يوجد جهاز"),
+        ["flyout.demo"] = ("Demo", "عرض"),
+        ["flyout.offline"] = ("Offline", "غير متصل"),
+        ["flyout.wirelessNote"] = (
+            "2.4G applies lighting only. Connect USB for keymap, per-key colors and macros.",
+            "‏2.4G يطبق الإضاءة فقط. وصّل USB لتخطيط المفاتيح والألوان والماكرو."),
+        ["lighting.off"] = ("Off", "إيقاف"),
+        ["lighting.next"] = ("Next", "التالي"),
+        ["lighting.selfdefine"] = ("Self-define", "مخصص"),
+        ["common.applied"] = ("Applied.", "تم التطبيق."),
     };
 
     public static string T(string key)

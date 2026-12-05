@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.2.0 — 2026-12-06
+
+### Added
+
+- Modern notification-area flyout replacing the tray menu: active profile, lighting off / next / brightness, media mode, Open, Settings and Exit. It is a compact frameless card with rounded corners and inline feedback in the header.
+- Single left click toggles the flyout after a short double-click guard; right click opens it; double left click opens the app.
+- Quick profile and lighting actions keep the flyout open; Open, Settings, Manage profiles and Exit close it.
+- The flyout reclaims focus after the tray click so the shell does not dismiss it.
+- New original geometric dragon mark and refreshed app/tray icon.
+- Rounded rectangular media OSD at the bottom centre, above the taskbar.
+
+### Changed
+
+- Connection status and MEDIA badges are now soft-cornered rectangles instead of pill shapes.
+- Lighting quick actions use optimistic config writes and no longer wait for read-back verification.
+- Background 2.4G polling is paused while the flyout is open, uses a short single-attempt read, and no longer surfaces sleep timeouts as UI errors.
+
+### Notes
+
+- Startup and close-to-tray options remain in Settings.
+- Windows-only in this release; the Avalonia port is still planned.
+
 ## 1.1.0 — 2026-12-05
 
 ### Added
