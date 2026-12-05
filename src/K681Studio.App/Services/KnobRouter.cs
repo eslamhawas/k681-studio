@@ -70,7 +70,20 @@ public sealed class KnobRouter : IDisposable
     [StructLayout(LayoutKind.Explicit)]
     private struct InputUnion
     {
+        [FieldOffset(0)] public MOUSEINPUT mi;
         [FieldOffset(0)] public KEYBDINPUT ki;
+        [FieldOffset(0)] public HARDWAREINPUT hi;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MOUSEINPUT
+    {
+        public int dx;
+        public int dy;
+        public uint mouseData;
+        public uint dwFlags;
+        public uint time;
+        public IntPtr dwExtraInfo;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -81,6 +94,14 @@ public sealed class KnobRouter : IDisposable
         public uint dwFlags;
         public uint time;
         public IntPtr dwExtraInfo;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct HARDWAREINPUT
+    {
+        public uint uMsg;
+        public ushort wParamL;
+        public ushort wParamH;
     }
 
     private static KnobRouter? _instance;
@@ -276,7 +297,9 @@ public sealed class KnobRouter : IDisposable
             dwFlags = KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP,
             dwExtraInfo = Marker,
         };
-        SendInput(2, inputs, Marshal.SizeOf<INPUT>());
+        uint sent = SendInput(2, inputs, Marshal.SizeOf<INPUT>());
+        if (sent != 2)
+            LogEvent($"SendInput vk=0x{vk:X2} failed (sent={sent}, error={Marshal.GetLastWin32Error()}, size={Marshal.SizeOf<INPUT>()})");
     }
 
     private static void LogEvent(string text)
