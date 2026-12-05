@@ -27,3 +27,4 @@ knob-listen.txt
 backup/
 backups/
 /osd-*.png
+/dist/
