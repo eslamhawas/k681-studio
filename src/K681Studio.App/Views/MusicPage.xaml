@@ -1,0 +1,89 @@
+<Page
+    x:Class="K681Studio.App.Views.MusicPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:K681Studio.App.Controls"
+    Background="Transparent">
+    <ScrollViewer Padding="32,22,32,36">
+        <StackPanel Spacing="18">
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleTextStyle}" Text="Music reactive" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource PageSubtitleTextStyle}"
+                           Text="The keyboard dances to the system audio. USB cable required." />
+            </StackPanel>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="WiredBar" Severity="Warning" IsOpen="False" IsClosable="False"
+                     Title="USB cable required" Message="Per-key frames are not writable over the 2.4G channel." />
+
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="340" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorderStyle}" Padding="14,10,14,4">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock x:Name="PreviewTitle" Text="Live frames" Style="{StaticResource SectionTitleTextStyle}" />
+                            <Border HorizontalAlignment="Right" Style="{StaticResource StatusPillBorderStyle}" Padding="8,3">
+                                <TextBlock x:Name="StatusText" FontSize="10" Text="Stopped"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                            </Border>
+                        </Grid>
+                        <controls:KeyboardView x:Name="Keyboard" Height="340" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="14">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="12">
+                            <ToggleSwitch x:Name="MusicToggle" Header="Music-reactive lighting" Toggled="MusicToggle_Toggled" />
+                            <ComboBox x:Name="StyleBox" Header="Style" HorizontalAlignment="Stretch"
+                                      SelectionChanged="StyleBox_SelectionChanged" />
+                            <Grid>
+                                <TextBlock x:Name="GainLabel" Text="Gain" Style="{StaticResource CaptionTextStyle}" />
+                                <TextBlock x:Name="GainValue" Text="1.0" HorizontalAlignment="Right" FontSize="11"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                            </Grid>
+                            <Slider x:Name="GainSlider" Minimum="0" Maximum="2" StepFrequency="0.05"
+                                    ValueChanged="GainSlider_ValueChanged" />
+                            <Grid>
+                                <TextBlock x:Name="SmoothLabel" Text="Smoothness" Style="{StaticResource CaptionTextStyle}" />
+                                <TextBlock x:Name="SmoothValue" Text="2" HorizontalAlignment="Right" FontSize="11"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                            </Grid>
+                            <Slider x:Name="SmoothSlider" Minimum="0" Maximum="4" StepFrequency="1"
+                                    ValueChanged="SmoothSlider_ValueChanged" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="10">
+                            <TextBlock x:Name="ColorTitle" Text="Accent color" Style="{StaticResource SectionTitleTextStyle}" />
+                            <Grid x:Name="Palette" RowSpacing="8" ColumnSpacing="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Tag="0" Click="Color_Click" Height="30" Background="#FF3B30" BorderThickness="0" CornerRadius="8" />
+                                <Button Grid.Column="1" Tag="120" Click="Color_Click" Height="30" Background="#34C759" BorderThickness="0" CornerRadius="8" />
+                                <Button Grid.Column="2" Tag="220" Click="Color_Click" Height="30" Background="#0A84FF" BorderThickness="0" CornerRadius="8" />
+                                <Button Grid.Row="1" Tag="40" Click="Color_Click" Height="30" Background="#FFD60A" BorderThickness="0" CornerRadius="8" />
+                                <Button Grid.Row="1" Grid.Column="1" Tag="300" Click="Color_Click" Height="30" Background="#FF2D92" BorderThickness="0" CornerRadius="8" />
+                                <Button Grid.Row="1" Grid.Column="2" Tag="180" Click="Color_Click" Height="30" Background="#32D5F5" BorderThickness="0" CornerRadius="8" />
+                            </Grid>
+                            <TextBlock x:Name="NoteText" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="WASAPI loopback + FFT. Frames are sent at roughly 20 fps. Keep K681 Studio open while music is playing." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
