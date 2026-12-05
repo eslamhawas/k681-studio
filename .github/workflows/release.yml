@@ -1,0 +1,126 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build (for example v1.0.1)"
+        required: true
+        default: "v1.0.0"
+      create_release:
+        description: "Create or update the GitHub release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Windows x64 package
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Resolve version
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag || github.ref_name }}"
+          $version = $tag.TrimStart("v")
+          if ($version -notmatch '^(\d+)\.(\d+)\.(\d+)') {
+            throw "Release tags must look like v1.0.0 or v1.0.1 (got '$tag')."
+          }
+          $assembly = "$($Matches[1]).$($Matches[2]).$($Matches[3]).0"
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ASSEMBLY_VERSION=$assembly" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Building K681 Studio $version ($assembly)"
+
+      - name: Test
+        shell: pwsh
+        run: dotnet test tests\K681Studio.Tests\K681Studio.Tests.csproj -c Release --nologo
+
+      - name: Publish self-contained app
+        shell: pwsh
+        run: |
+          dotnet publish src\K681Studio.App\K681Studio.App.csproj `
+            -c Release `
+            -r win-x64 `
+            -p:Platform=x64 `
+            --self-contained true `
+            -p:Version=$env:VERSION `
+            -p:AssemblyVersion=$env:ASSEMBLY_VERSION `
+            -p:FileVersion=$env:ASSEMBLY_VERSION `
+            -p:InformationalVersion=$env:VERSION `
+            -o dist\app
+
+      - name: Build portable zip
+        shell: pwsh
+        run: |
+          $staging = "dist\staging"
+          New-Item -ItemType Directory -Force -Path $staging | Out-Null
+          Copy-Item -Path "dist\app\*" -Destination $staging -Recurse -Force
+          Copy-Item README.md, LICENSE, CHANGELOG.md -Destination $staging -Force
+
+          $zipName = "K681-Studio-$env:VERSION-win-x64.zip"
+          $zipPath = Join-Path "dist" $zipName
+          $sevenZip = "C:\Program Files\7-Zip\7z.exe"
+          if (Test-Path $sevenZip) {
+            Push-Location "dist"
+            try {
+              & $sevenZip a -tzip -mx=9 $zipName ".\staging\*" | Out-Host
+            } finally {
+              Pop-Location
+            }
+          } else {
+            Compress-Archive -Path "dist\staging\*" -DestinationPath $zipPath -CompressionLevel Optimal
+          }
+
+          $hash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash
+          "$hash  $zipName" | Out-File -FilePath "$zipPath.sha256" -Encoding ascii
+          Get-Item $zipPath | Select-Object Name, Length
+          Get-Content "$zipPath.sha256"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: K681-Studio-${{ env.VERSION }}-win-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: github.event_name == 'push' || inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: K681 Studio ${{ env.VERSION }}
+          body_path: CHANGELOG.md
+          files: |
+            dist/*.zip
+            dist/*.sha256
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

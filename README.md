@@ -4,6 +4,7 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)](#install)
 [![Release](https://img.shields.io/github/v/release/eslamhawas/k681-studio?color=E10600)](https://github.com/eslamhawas/k681-studio/releases)
+[![Release build](https://github.com/eslamhawas/k681-studio/actions/workflows/release.yml/badge.svg)](https://github.com/eslamhawas/k681-studio/actions/workflows/release.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
