@@ -91,7 +91,7 @@ public sealed class ProfileService
         if (device.Page is null)
             throw new InvalidOperationException("The device state is not loaded yet.");
 
-        await device.RefreshAsync(loadRgb: true, loadMatrix: true);
+        await device.RefreshAsync(loadRgb: true, loadMatrix: true, force: true);
 
         bool wired = device.IsDemo || device.Device?.Link.Kind == "wired";
         var profile = new AppProfile

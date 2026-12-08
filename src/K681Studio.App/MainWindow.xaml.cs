@@ -26,6 +26,7 @@ public sealed partial class MainWindow : Window
     private DispatcherQueueTimer? _trayClickTimer;
     private System.Drawing.Point _trayClickPoint;
     private TrayFlyoutWindow? _flyoutWindow;
+    private KeyboardWakeWatcher? _wakeWatcher;
 
     public TrayFlyout TrayFlyout { get; } = new();
 
@@ -69,7 +70,11 @@ public sealed partial class MainWindow : Window
 
         AppWindow.Resize(new SizeInt32(1280, 820));
         RootGrid.SizeChanged += (_, _) => UpdateTitleBarInset();
-        Activated += (_, _) => UpdateTitleBarInset();
+        Activated += (_, _) =>
+        {
+            UpdateTitleBarInset();
+            _ = _device.TryReconnectIfIdleAsync();
+        };
         try
         {
             var display = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
@@ -85,6 +90,16 @@ public sealed partial class MainWindow : Window
         RootGrid.FlowDirection = Loc.FlowDirection;
         Loc.LanguageChanged += (_, _) => ApplyLanguage();
         ApplyLanguage();
+
+        try
+        {
+            _wakeWatcher = new KeyboardWakeWatcher(() => _ = _device.TryReconnectIfIdleAsync());
+            _wakeWatcher.Start();
+        }
+        catch (Exception ex)
+        {
+            App.LogCrash("WakeWatcher", ex);
+        }
 
         TrayIcon.LeftClickCommand = new RelayCommand(OnTrayLeftClick);
         TrayIcon.DoubleClickCommand = new RelayCommand(OnTrayDoubleClick);
@@ -121,8 +136,8 @@ public sealed partial class MainWindow : Window
         {
             SystemEvents.SessionEnding -= OnSessionEnding;
             _device.Changed -= OnDeviceChanged;
-            _device.StopPolling();
             KnobRouter.Current.Dispose();
+            _wakeWatcher?.Dispose();
             try { _flyoutWindow?.Close(); } catch { }
             try { TrayIcon.Dispose(); } catch { }
         };
@@ -250,8 +265,6 @@ public sealed partial class MainWindow : Window
         if (_flyoutWindow is null)
         {
             _flyoutWindow = new TrayFlyoutWindow(TrayFlyout);
-            _flyoutWindow.Opened += (_, _) => _device.StopPolling();
-            _flyoutWindow.Dismissed += (_, _) => _device.ResumePolling();
         }
         return _flyoutWindow;
     }
@@ -263,10 +276,25 @@ public sealed partial class MainWindow : Window
             EnsureFlyoutWindow();
             TrayFlyout.Refresh();
             _flyoutWindow!.ShowAt(point);
+            _ = RetryBluetoothWakeAsync();
         }
         catch (Exception ex)
         {
             App.LogCrash("TrayFlyout show", ex);
+        }
+    }
+
+    private async Task RetryBluetoothWakeAsync()
+    {
+        int[] delays = { 1200, 2300, 2400, 3000, 3000 };
+        foreach (int delay in delays)
+        {
+            await Task.Delay(delay);
+            if (_flyoutWindow?.IsOpen != true)
+                return;
+            if (_device.Device is not null && _device.Page is not null)
+                return;
+            await _device.TryReconnectIfIdleAsync();
         }
     }
 
@@ -328,7 +356,7 @@ public sealed partial class MainWindow : Window
         StatusText.Text = demo
             ? Loc.T("status.demo")
             : connected
-                ? (state.IsWireless ? Loc.T("status.wireless") : Loc.T("status.wired"))
+                ? LinkText(state)
                 : Loc.T("status.disconnected");
 
         StatusDot.Fill = (Brush)Application.Current.Resources[
@@ -337,10 +365,17 @@ public sealed partial class MainWindow : Window
         FooterModeText.Text = demo
             ? Loc.T("status.demo")
             : connected
-                ? (state.IsWireless ? Loc.T("status.wireless") : Loc.T("status.wired"))
+                ? LinkText(state)
                 : Loc.T("status.disconnected");
         FooterDeviceText.Text = service.Profile.DisplayName;
     }
+
+    private static string LinkText(DeviceState state) =>
+        state.IsBluetooth
+            ? Loc.T("status.bluetooth")
+            : state.IsWireless
+                ? Loc.T("status.wireless")
+                : Loc.T("status.wired");
 
     public void NavigateTo(string tag)
     {
@@ -407,11 +442,8 @@ public sealed partial class MainWindow : Window
         ReconnectButton.IsEnabled = false;
         try
         {
-            DeviceService.Current.StopPolling();
             if (!await DeviceService.Current.TryConnectAsync())
-                DeviceService.Current.EnterDemo();
-            else
-                await DeviceService.Current.RefreshAsync(loadRgb: true, loadMatrix: true);
+                DeviceService.Current.EnterFallback();
             UpdateStatus();
             Navigate(_currentTag);
         }

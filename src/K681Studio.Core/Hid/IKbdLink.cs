@@ -42,7 +42,7 @@ public sealed class WirelessKbdLink : IKbdLink
     private readonly WirelessLink _inner;
     public WirelessKbdLink(WirelessLink inner) => _inner = inner;
 
-    public string Kind => "wireless";
+    public string Kind => _inner.Kind;
     public string DevicePath => _inner.DevicePath;
     public string ProductName => _inner.ProductName;
     public bool SupportsWrites => false;
@@ -50,29 +50,34 @@ public sealed class WirelessKbdLink : IKbdLink
     public byte[] Identity() => _inner.Identity();
     public (int Percent, byte Flags) Power()
     {
+        if (_inner.IsBluetooth)
+            return (-1, 0);
         var (pct, flags, _) = _inner.Power();
         return (pct, flags);
     }
-    public byte[] ReadConfigPage() => _inner.ReadConfigPage();
-    public byte[] ReadConfigPageFast() => _inner.ReadConfigPage(700, 1);
+    public byte[] ReadConfigPage() =>
+        _inner.ReadConfigPage(_inner.IsBluetooth ? 2200 : 4000, _inner.IsBluetooth ? 8 : 5);
+    public byte[] ReadConfigPageFast() =>
+        _inner.ReadConfigPage(_inner.IsBluetooth ? 3000 : 700, _inner.IsBluetooth ? 5 : 1);
     public void WriteConfigPage(ReadOnlySpan<byte> page) => _inner.WriteConfigPage(page);
     public byte[] ReadMatrix(int layer)
     {
-        if (layer != 0) throw new ProtocolException("2.4G can only read layer 0; connect the USB cable.");
-        return _inner.ReadMatrixLayer0();
+        if (layer != 0)
+            throw new ProtocolException("This link can only read layer 0; connect the USB cable.");
+        return _inner.ReadMatrixLayer0(_inner.IsBluetooth ? 6000 : 3000);
     }
     public void WriteMatrix(int layer, ReadOnlySpan<byte> matrix)
-        => throw new ProtocolException("2.4G does not support matrix writes; connect the USB cable.");
-    public byte[] ReadRgbPlanes() => _inner.ReadRgbPlanes();
+        => throw new ProtocolException("Key remapping requires the USB cable.");
+    public byte[] ReadRgbPlanes() => _inner.ReadRgbPlanes(_inner.IsBluetooth ? 6000 : 2500);
     public void WriteRgbPlanes(ReadOnlySpan<byte> planes)
-        => throw new ProtocolException("2.4G does not support per-key color writes; connect the USB cable.");
+        => throw new ProtocolException("Per-key colors require the USB cable.");
     public void WriteRgbPlanesFast(ReadOnlySpan<byte> planes)
         => throw new ProtocolException("Music frames require the USB cable.");
     public byte[] ReadMacroBank()
         => throw new ProtocolException("Macro editing requires the USB cable.");
     public void WriteMacroBank(ReadOnlySpan<byte> bank)
         => throw new ProtocolException("Macro editing requires the USB cable.");
-    public byte[] DebugRead(byte command) => _inner.Read(command, 900);
+    public byte[] DebugRead(byte command) => _inner.Read(command, 900, 1);
     public byte[] DebugReadParam(byte command, byte param, int length) => DebugRead(command);
     public Action<string>? Trace
     {

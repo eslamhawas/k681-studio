@@ -58,7 +58,7 @@
                                   SelectionChanged="SleepBox_SelectionChanged" />
                         <TextBlock x:Name="ModelText" Style="{StaticResource CaptionTextStyle}" Text="Model: K681MG-RGB-PRO" />
                         <TextBlock x:Name="BatteryNote" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
-                                   Text="Battery percentage is reported over USB. The 2.4G firmware exposes link state only." />
+                                   Text="Battery percentage is reported over USB. The 2.4G and Bluetooth links expose connection state only." />
                     </StackPanel>
                 </Border>
 

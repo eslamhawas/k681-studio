@@ -73,7 +73,7 @@ public sealed partial class KeymapPage : Page
         AssignButton.IsEnabled = wired && _selectedKey >= 0;
         ClearButton.IsEnabled = wired && _selectedKey >= 0;
 
-        if (_layer > 0 && _device.State.LinkKind == "wireless" && !_device.IsDemo)
+        if (_layer > 0 && (_device.State.LinkKind == "wireless" || _device.State.LinkKind == "bluetooth") && !_device.IsDemo)
             WirelessBar.IsOpen = true;
 
         UpdateKeyboard();

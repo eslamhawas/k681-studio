@@ -19,13 +19,13 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Button x:Name="RefreshButton" Style="{StaticResource SecondaryButtonStyle}" Click="RefreshButton_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6" FlowDirection="LeftToRight">
                             <FontIcon Glyph="&#xE72C;" FontSize="12" />
                             <TextBlock x:Name="RefreshText" Text="Refresh" />
                         </StackPanel>
                     </Button>
                     <Button x:Name="BackupButton" Style="{StaticResource AccentButtonStyle}" Click="BackupButton_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6" FlowDirection="LeftToRight">
                             <FontIcon Glyph="&#xE74E;" FontSize="12" />
                             <TextBlock x:Name="BackupText" Text="Backup now" />
                         </StackPanel>
@@ -42,7 +42,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="14,10,14,4">
-                    <StackPanel Spacing="2">
+                    <StackPanel Spacing="2" FlowDirection="LeftToRight">
                         <Grid>
                             <TextBlock x:Name="PreviewTitle" Text="Live keyboard" Style="{StaticResource SectionTitleTextStyle}" />
                             <Border HorizontalAlignment="Right" Style="{StaticResource StatusPillBorderStyle}" Padding="8,3">
@@ -56,7 +56,7 @@
 
                 <StackPanel Grid.Column="1" Spacing="14">
                     <Border Style="{StaticResource CardBorderStyle}">
-                        <Grid>
+                        <Grid FlowDirection="LeftToRight">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -84,7 +84,7 @@
                     </Border>
 
                     <Border Style="{StaticResource CardBorderStyle}">
-                        <StackPanel Spacing="12">
+                        <StackPanel Spacing="12" FlowDirection="LeftToRight">
                             <Grid>
                                 <TextBlock x:Name="QuickTitle" Text="Quick lighting" Style="{StaticResource SectionTitleTextStyle}" />
                                 <TextBlock x:Name="EffectText" HorizontalAlignment="Right" FontSize="11"
@@ -132,7 +132,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
-                    <StackPanel Spacing="8">
+                    <StackPanel Spacing="8" FlowDirection="LeftToRight">
                         <TextBlock x:Name="ConnectionTitle" Text="Connection" Style="{StaticResource SectionTitleTextStyle}" />
                         <Grid>
                             <TextBlock x:Name="ConnectionLabel" Text="Mode" Style="{StaticResource CaptionTextStyle}" />
@@ -154,7 +154,7 @@
                 </Border>
 
                 <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
-                    <StackPanel Spacing="8">
+                    <StackPanel Spacing="8" FlowDirection="LeftToRight">
                         <TextBlock x:Name="DeviceTitle" Text="Device details" Style="{StaticResource SectionTitleTextStyle}" />
                         <Grid>
                             <TextBlock x:Name="ModelLabel" Text="Model" Style="{StaticResource CaptionTextStyle}" />
@@ -176,7 +176,7 @@
                 </Border>
 
                 <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
-                    <StackPanel Spacing="8">
+                    <StackPanel Spacing="8" FlowDirection="LeftToRight">
                         <TextBlock x:Name="AboutTitle" Text="K681 Studio" Style="{StaticResource SectionTitleTextStyle}" />
                         <TextBlock x:Name="AboutText" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
                                    Text="A modern, open control center. Lighting and battery over 2.4G; remapping and per-key colors over USB." />

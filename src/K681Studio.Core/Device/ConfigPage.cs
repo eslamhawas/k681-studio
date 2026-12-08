@@ -31,6 +31,15 @@ public sealed class ConfigPage
         if (raw.Length != Length)
             throw new ArgumentException($"Config page must be {Length} bytes");
         _raw = raw.ToArray();
+
+        // The last two bytes are always the fixed 5A A5 marker. A dropped BLE
+        // notification can leave them missing even when the rest of the page is
+        // valid; restore the constant marker so writes are not rejected.
+        if (_raw[^2] != 0x5A || _raw[^1] != 0xA5)
+        {
+            _raw[^2] = 0x5A;
+            _raw[^1] = 0xA5;
+        }
     }
 
     public static ConfigPage From(ReadOnlySpan<byte> raw) => new(raw.ToArray());

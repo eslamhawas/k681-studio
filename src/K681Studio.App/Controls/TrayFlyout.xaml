@@ -5,11 +5,57 @@
     IsTabStop="True"
     UseSystemFocusVisuals="False">
 
-    <Border Background="{ThemeResource AppFlyoutBackgroundBrush}"
-            CornerRadius="16" Padding="14">
-        <ScrollViewer x:Name="RootScroll" MaxHeight="560" VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Spacing="10">
+    <UserControl.Resources>
+        <Style x:Key="FlyoutPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource AppSurface2Brush}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <Style x:Key="FlyoutMicroTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="9" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CharacterSpacing" Value="80" />
+            <Setter Property="Foreground" Value="{ThemeResource AppTextSecondaryBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="FlyoutStepButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Background" Value="{ThemeResource AppSurface3Brush}" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="MinWidth" Value="26" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="FlyoutSmallButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Background" Value="{ThemeResource AppSurface3Brush}" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="FontSize" Value="10" />
+        </Style>
+
+        <!-- Keep the flyout switches on-brand instead of the Windows accent. -->
+        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#E10600" />
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF2A1F" />
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#B80500" />
+        <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#E10600" />
+        <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver" Color="#FF2A1F" />
+        <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed" Color="#B80500" />
+    </UserControl.Resources>
+
+    <Grid Background="{ThemeResource AppFlyoutBackgroundBrush}">
+        <Border Background="{ThemeResource AppFlyoutBackgroundBrush}" CornerRadius="18" Padding="16">
+            <ScrollViewer x:Name="RootScroll" MaxHeight="560" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12">
 
                 <Grid ColumnSpacing="10">
                     <Grid.ColumnDefinitions>
@@ -17,91 +63,131 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Border Width="34" Height="34" CornerRadius="9" Background="{ThemeResource AppAccentBrush}">
-                        <Image Source="ms-appx:///Assets/dragon-mark.png" Width="28" Height="28"
+                    <Border Width="36" Height="36" CornerRadius="10" Background="{ThemeResource AppAccentBrush}">
+                        <Image Source="ms-appx:///Assets/dragon-mark.png" Width="29" Height="29"
                                Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
                         <TextBlock x:Name="BrandText" FontSize="13" FontWeight="SemiBold" />
                         <TextBlock x:Name="DeviceText" FontSize="10" Opacity="0.62"
-                                   TextTrimming="CharacterEllipsis" />
+                                   FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                     <Border Grid.Column="2" Style="{StaticResource StatusPillBorderStyle}" Padding="8,3"
                             VerticalAlignment="Center">
-                        <TextBlock x:Name="LinkText" FontSize="10"
-                                   Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <Ellipse x:Name="LinkDot" Width="6" Height="6" VerticalAlignment="Center"
+                                     Fill="{ThemeResource AppSuccessBrush}" />
+                            <TextBlock x:Name="LinkText" FontSize="10" FlowDirection="LeftToRight"
+                                       Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                        </StackPanel>
                     </Border>
                 </Grid>
 
-                <Border Height="1" Background="{ThemeResource AppBorderBrush}" Opacity="0.7" />
-
-                <Grid ColumnSpacing="8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="ProfilesTitleText" Style="{StaticResource SectionTitleTextStyle}" FontSize="12"
-                               VerticalAlignment="Center" />
-                    <Button x:Name="ManageButton" Grid.Column="1" Content="Manage" FontSize="10"
-                            Padding="8,4" Background="Transparent" BorderThickness="0"
-                            HorizontalAlignment="Right" Click="ManageButton_Click" />
-                </Grid>
-                <ComboBox x:Name="ProfileBox" HorizontalAlignment="Stretch" DisplayMemberPath="Name"
-                          PlaceholderText="No profiles yet" SelectionChanged="ProfileBox_SelectionChanged" />
-
-                <Border Height="1" Background="{ThemeResource AppBorderBrush}" Opacity="0.7" />
-
-                <Grid>
-                    <TextBlock x:Name="LightingTitleText" Style="{StaticResource SectionTitleTextStyle}" FontSize="12" />
-                    <TextBlock x:Name="EffectText" HorizontalAlignment="Right" FontSize="10"
-                               Foreground="{ThemeResource AppTextSecondaryBrush}" VerticalAlignment="Center" />
-                </Grid>
-                <Grid ColumnSpacing="8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Button x:Name="OffButton" Content="Off" FontSize="11" Padding="10,5"
-                                Style="{StaticResource SecondaryButtonStyle}" Click="OffButton_Click" />
-                        <Button x:Name="NextButton" Content="Next" FontSize="11" Padding="10,5"
-                                Style="{StaticResource SecondaryButtonStyle}" Click="NextButton_Click" />
-                        <Button x:Name="DimButton" Content="−" FontSize="14" Padding="10,3"
-                                Style="{StaticResource SecondaryButtonStyle}" Click="DimButton_Click" />
-                        <Button x:Name="BrightButton" Content="+" FontSize="14" Padding="10,3"
-                                Style="{StaticResource SecondaryButtonStyle}" Click="BrightButton_Click" />
+                <Border Style="{StaticResource FlyoutPanelStyle}">
+                    <StackPanel Spacing="8">
+                        <Grid>
+                            <TextBlock x:Name="ProfilesTitleText" Style="{StaticResource FlyoutMicroTextStyle}" />
+                            <Button x:Name="ManageButton" Content="Manage" FontSize="10" Height="22"
+                                    Padding="6,2" Background="Transparent" BorderThickness="0"
+                                    HorizontalAlignment="Right" Click="ManageButton_Click" />
+                        </Grid>
+                        <ComboBox x:Name="ProfileBox" MinHeight="34" HorizontalAlignment="Stretch"
+                                  DisplayMemberPath="Name" PlaceholderText="No profiles yet"
+                                  SelectionChanged="ProfileBox_SelectionChanged" />
+                        <TextBlock x:Name="NoProfilesText" FontSize="10" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                   Text="No profiles saved yet. Use Manage to create one." />
                     </StackPanel>
-                    <TextBlock x:Name="BrightnessText" Grid.Column="1" FontSize="11" VerticalAlignment="Center"
-                               Foreground="{ThemeResource AppTextSecondaryBrush}" />
-                </Grid>
+                </Border>
 
-                <Grid ColumnSpacing="8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="MediaTitleText" FontSize="12" FontWeight="SemiBold"
-                               VerticalAlignment="Center" />
-                    <ToggleSwitch x:Name="MediaToggle" Grid.Column="1" HorizontalAlignment="Right"
-                                  MinWidth="0" OnContent="" OffContent="" Toggled="MediaToggle_Toggled" />
-                </Grid>
+                <Border Style="{StaticResource FlyoutPanelStyle}" Padding="12,10">
+                    <StackPanel Spacing="8">
+                        <Grid>
+                            <TextBlock x:Name="LightingTitleText" Style="{StaticResource FlyoutMicroTextStyle}" />
+                            <ToggleSwitch x:Name="LightingToggle" MinWidth="0" OnContent="" OffContent=""
+                                          HorizontalAlignment="Right" VerticalAlignment="Center"
+                                          Toggled="LightingToggle_Toggled"
+                                          AutomationProperties.Name="Lighting on/off"
+                                          ToolTipService.ToolTip="Lighting on/off" />
+                        </Grid>
 
-                <Border Height="1" Background="{ThemeResource AppBorderBrush}" Opacity="0.7" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="EffectText" FontSize="13" FontWeight="SemiBold"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <Button x:Name="NextButton" Grid.Column="1" Content="Next"
+                                    Style="{StaticResource FlyoutSmallButtonStyle}" Click="NextButton_Click" />
+                        </Grid>
 
-                <Grid ColumnSpacing="8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock x:Name="BrightnessLabel" Style="{StaticResource FlyoutMicroTextStyle}" />
+                                <Button x:Name="DimButton" Content="−" Style="{StaticResource FlyoutStepButtonStyle}"
+                                        Click="DimButton_Click" />
+                                <TextBlock x:Name="BrightnessValueText" Width="14" FontSize="12"
+                                           FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Center"
+                                           FlowDirection="LeftToRight" />
+                                <Button x:Name="BrightButton" Content="+" Style="{StaticResource FlyoutStepButtonStyle}"
+                                        Click="BrightButton_Click" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock x:Name="SpeedLabel" Style="{StaticResource FlyoutMicroTextStyle}" />
+                                <Button x:Name="SpeedDownButton" Content="−"
+                                        Style="{StaticResource FlyoutStepButtonStyle}" Click="SpeedDownButton_Click" />
+                                <TextBlock x:Name="SpeedValueText" Width="14" FontSize="12"
+                                           FontWeight="SemiBold" TextAlignment="Center" VerticalAlignment="Center"
+                                           FlowDirection="LeftToRight" />
+                                <Button x:Name="SpeedUpButton" Content="+"
+                                        Style="{StaticResource FlyoutStepButtonStyle}" Click="SpeedUpButton_Click" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource FlyoutPanelStyle}" Padding="12,8">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" CornerRadius="8" Background="#1FE10600">
+                            <FontIcon Glyph="&#xE8D6;" FontSize="14"
+                                      Foreground="{ThemeResource AppAccentBrush}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock x:Name="MediaTitleText" Grid.Column="1" FontSize="12" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <ToggleSwitch x:Name="MediaToggle" Grid.Column="2" HorizontalAlignment="Right"
+                                      MinWidth="0" OnContent="" OffContent="" Toggled="MediaToggle_Toggled" />
+                    </Grid>
+                </Border>
+
+                <Grid ColumnSpacing="8" Margin="0,2,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Button x:Name="OpenButton" Content="Open K681 Studio" Style="{StaticResource AccentButtonStyle}"
-                            HorizontalAlignment="Stretch" Click="OpenButton_Click" />
+                            Height="38" HorizontalAlignment="Stretch" Click="OpenButton_Click" />
                     <Button x:Name="SettingsButton" Grid.Column="1" Content="Settings" FontSize="11"
-                            Style="{StaticResource SecondaryButtonStyle}" Click="SettingsButton_Click" />
+                            Height="38" Padding="12,0" Style="{StaticResource SecondaryButtonStyle}"
+                            Click="SettingsButton_Click" />
                     <Button x:Name="ExitButton" Grid.Column="2" Content="Exit" FontSize="11"
-                            Style="{StaticResource SecondaryButtonStyle}" Click="ExitButton_Click" />
+                            Height="38" Padding="12,0" Style="{StaticResource SecondaryButtonStyle}"
+                            Click="ExitButton_Click" />
                 </Grid>
             </StackPanel>
         </ScrollViewer>
     </Border>
+    </Grid>
 </UserControl>
