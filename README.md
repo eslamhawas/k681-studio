@@ -8,7 +8,7 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.2.1 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.3.0 (Windows).** Linux support is planned via the Avalonia port.
 
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
@@ -42,10 +42,10 @@ The rotary knob normally mutes and changes volume. Double-press it to enter medi
 A rounded rectangular, icon-only OSD appears at the bottom centre, above the taskbar, when the mode changes. It is click-through and fades out on its own.
 
 **Profiles and tray flyout**
-App-level profiles store lighting, keymap, per-key colors and macros. The notification-area flyout gives you the active profile, lighting off / next effect / brightness, media mode, Open, Settings and Exit. Single left click toggles it, right click opens it, and double left click opens the app. Quick actions keep the flyout open. On 2.4G, profiles apply their lighting reliably; keymap, per-key colors and macros require USB.
+App-level profiles store lighting, keymap, per-key colors and macros. The notification-area flyout gives you the active profile, lighting on/off and next effect, brightness and speed, media mode, Open, Settings and Exit. Single left click toggles it, right click opens it, and double left click opens the app. Quick actions keep the flyout open. It works over USB, 2.4G and Bluetooth; Bluetooth supports lighting and sleep, while keymap, per-key colors, macros and music frames require USB.
 
 **Startup and window behavior**
-Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons.
+Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons. The app does not poll or read the keyboard in the background, so the keyboard's own sleep timer can take effect.
 
 **Device and safety**
 Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, the tray flyout and close-to-tray.
@@ -72,16 +72,16 @@ Download the latest portable zip from [Releases](https://github.com/eslamhawas/k
 
 Keep the original Redragon software installed for firmware updates and as a fallback. Do not run both tools while changing settings on the same device.
 
-## 2.4G and USB
+## USB, 2.4G and Bluetooth
 
-| Action | USB | 2.4G |
-| --- | --- | --- |
-| Read device / lighting / sleep | yes | yes |
-| Change lighting or sleep | yes | yes |
-| Per-key RGB, keymap, macros | yes | read-only |
-| Music-reactive frames | yes | no |
+| Action | USB | 2.4G | Bluetooth |
+| --- | --- | --- | --- |
+| Read device / lighting / sleep | yes | yes | cached; manual refresh |
+| Change lighting or sleep | yes | yes | yes |
+| Per-key RGB, keymap, macros | yes | read-only | no |
+| Music-reactive frames | yes | no | no |
 
-The 2.4G firmware exposes link state rather than a battery percentage. The UI leaves the battery blank instead of guessing.
+The 2.4G and Bluetooth firmware expose link state rather than a battery percentage. The UI leaves the battery blank instead of guessing. Bluetooth keeps the last read config page cached; if it shows "Configuration not loaded", press Refresh once.
 
 ## Build
 
@@ -105,7 +105,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.2.1-win-x64
+  -o dist\K681Studio-1.3.0-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -121,8 +121,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.2.1 -m "K681 Studio 1.2.1"
-git push origin v1.2.1
+git tag -a v1.3.0 -m "K681 Studio 1.3.0"
+git push origin v1.3.0
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -153,9 +153,10 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.2.1. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.3.0. A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
-- The 2.4G firmware does not expose a battery percentage.
+- Bluetooth lighting/sleep uses a cached config page; if it is missing, press Refresh once.
+- The 2.4G and Bluetooth firmware do not expose a battery percentage.
 - The knob's long-press lighting mode is firmware-controlled; there is no mode guard yet.
 - Macro authoring is step-based; automatic recording is not implemented.
 - Firmware updates are intentionally not supported.

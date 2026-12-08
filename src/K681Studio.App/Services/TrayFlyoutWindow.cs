@@ -248,7 +248,7 @@ public sealed class TrayFlyoutWindow : Window
     {
         try
         {
-            int radius = (int)Math.Round(16 * scale);
+            int radius = (int)Math.Round(18 * scale);
             var region = CreateRoundRectRgn(0, 0, width + 1, height + 1, radius * 2, radius * 2);
             if (region == IntPtr.Zero) return;
             if (SetWindowRgn(_hwnd, region, true) == 0)

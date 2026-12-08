@@ -81,9 +81,11 @@ public sealed partial class PerKeyPage : Page
             : (Loc.IsArabic ? "لا يوجد مفتاح محدد" : "No key selected");
         StatusText.Text = _device.IsDemo
             ? (Loc.IsArabic ? "وضع العرض: لن تُكتب الألوان إلى الجهاز." : "Demo mode: colors stay local.")
-            : _device.State.LinkKind == "wireless"
-                ? (Loc.IsArabic ? "وضع 2.4G: العرض فقط. وصّل USB للإرسال." : "2.4G mode: preview only. Connect USB to send.")
-                : (Loc.IsArabic ? "جاهز للإرسال عبر USB." : "Ready to write over USB.");
+            : _device.State.LinkKind == "bluetooth"
+                ? (Loc.IsArabic ? "وضع البلوتوث: العرض فقط. وصّل USB للإرسال." : "Bluetooth mode: preview only. Connect USB to send.")
+                : _device.State.LinkKind == "wireless"
+                    ? (Loc.IsArabic ? "وضع 2.4G: العرض فقط. وصّل USB للإرسال." : "2.4G mode: preview only. Connect USB to send.")
+                    : (Loc.IsArabic ? "جاهز للإرسال عبر USB." : "Ready to write over USB.");
     }
 
     private void Keyboard_KeyClicked(object? sender, KeyDef key)

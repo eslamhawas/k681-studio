@@ -12,6 +12,10 @@ public static class DeviceIds
     public const int WirelessVendorId = 0x3554;
     public const int WirelessProductId = 0xFA09;
 
+    /// <summary>Bluetooth LE HID vendor collection (same 20-byte protocol).</summary>
+    public const int BluetoothVendorId = 0x3554;
+    public const int BluetoothProductId = 0xFA07;
+
     /// <summary>Wired HID feature report id (520-byte report).</summary>
     public const byte WiredReportId = 6;
 

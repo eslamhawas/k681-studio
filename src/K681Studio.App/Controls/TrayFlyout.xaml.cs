@@ -12,6 +12,8 @@ public sealed partial class TrayFlyout : UserControl
     private readonly DeviceService _device = DeviceService.Current;
     private readonly ProfileService _profiles = ProfileService.Current;
     private bool _suppress;
+    private bool _lightingToggleSuppress;
+    private int _lastEffectUi;
     private DispatcherQueueTimer? _statusTimer;
     private bool _statusActive;
     private string _statusMessage = "";
@@ -42,7 +44,8 @@ public sealed partial class TrayFlyout : UserControl
         ManageButton.Content = Loc.T("flyout.manage");
         ProfileBox.PlaceholderText = Loc.T("flyout.noProfiles");
         LightingTitleText.Text = Loc.T("lighting.title");
-        OffButton.Content = Loc.T("lighting.off");
+        BrightnessLabel.Text = Loc.T("common.brightness");
+        SpeedLabel.Text = Loc.T("common.speed");
         NextButton.Content = Loc.T("lighting.next");
         MediaTitleText.Text = Loc.T("flyout.media");
         OpenButton.Content = Loc.T("flyout.open");
@@ -54,36 +57,75 @@ public sealed partial class TrayFlyout : UserControl
         LinkText.Text = demo
             ? Loc.T("flyout.demo")
             : connected
-                ? (state.IsWireless ? "2.4G" : "USB")
+                ? (state.IsBluetooth ? Loc.T("status.bluetoothShort") : state.IsWireless ? "2.4G" : "USB")
                 : Loc.T("flyout.offline");
+        LinkDot.Fill = (Brush)Application.Current.Resources[
+            demo ? "AppWarningBrush" : connected ? "AppSuccessBrush" : "AppTextSecondaryBrush"];
+        NoProfilesText.Text = Loc.T("flyout.noProfilesHint");
 
         var page = _device.Page;
-        bool ready = page is not null || demo;
-        OffButton.IsEnabled = ready;
+        bool ready = demo || (_device.Device is not null && page is not null);
+        bool idle = connected && state.IsBluetooth && _device.Device is null;
+        bool lightingOn = page is not null && page.Effect != 0;
+        bool custom = page is not null && (page.CustomFlag || page.Effect == 19);
+        bool hasSpeed = lightingOn && !custom;
+
+        _lightingToggleSuppress = true;
+        LightingToggle.IsEnabled = ready;
+        LightingToggle.IsOn = lightingOn;
+        _lightingToggleSuppress = false;
+
         NextButton.IsEnabled = ready;
-        DimButton.IsEnabled = ready;
-        BrightButton.IsEnabled = ready;
+        DimButton.IsEnabled = ready && lightingOn;
+        BrightButton.IsEnabled = ready && lightingOn;
+        SpeedDownButton.IsEnabled = ready && hasSpeed;
+        SpeedUpButton.IsEnabled = ready && hasSpeed;
 
         if (page is not null)
         {
-            var effect = page.CustomFlag || page.Effect == 19
+            int currentUi = custom ? 19 : page.Effect;
+            if (currentUi != 0)
+                _lastEffectUi = currentUi;
+
+            var effect = custom
                 ? Loc.T("lighting.selfdefine")
                 : page.Effect == 0
                     ? Loc.T("lighting.off")
                     : _device.Profile.EffectByUi(page.Effect)?.Name.Replace('_', ' ') ?? "—";
-            EffectText.Text = effect;
-            BrightnessText.Text = $"{Loc.T("common.brightness")} {page.CurrentLighting().Light}";
+            EffectText.Text = idle
+                ? $"{effect} · {Loc.T("status.sleeping")}"
+                : effect;
+            EffectText.FlowDirection = HasArabic(EffectText.Text)
+                ? FlowDirection.RightToLeft
+                : FlowDirection.LeftToRight;
+
+            var (light, speed, _) = page.CurrentLighting();
+            BrightnessValueText.Text = light.ToString();
+            SpeedValueText.Text = custom ? "—" : speed.ToString();
         }
         else
         {
-            EffectText.Text = Loc.T("flyout.noDevice");
-            BrightnessText.Text = "";
+            EffectText.Text = _device.IsReading
+                ? Loc.T("status.reading")
+                : _device.Device is not null
+                    ? Loc.T("status.notLoaded")
+                    : connected && state.IsBluetooth
+                        ? Loc.T("status.sleeping")
+                        : Loc.T("flyout.noDevice");
+            EffectText.FlowDirection = HasArabic(EffectText.Text)
+                ? FlowDirection.RightToLeft
+                : FlowDirection.LeftToRight;
+            BrightnessValueText.Text = "—";
+            SpeedValueText.Text = "—";
         }
 
         _suppress = true;
         var items = _profiles.Profiles.ToList();
+        bool hasProfiles = items.Count > 0;
         ProfileBox.ItemsSource = items;
-        ProfileBox.IsEnabled = items.Count > 0;
+        ProfileBox.IsEnabled = hasProfiles;
+        ProfileBox.Visibility = hasProfiles ? Visibility.Visible : Visibility.Collapsed;
+        NoProfilesText.Visibility = hasProfiles ? Visibility.Collapsed : Visibility.Visible;
         ProfileBox.SelectedItem = items.FirstOrDefault(p => p.Id == _profiles.ActiveProfileId);
         MediaToggle.IsOn = KnobRouter.Current.IsMediaMode;
         _suppress = false;
@@ -119,8 +161,23 @@ public sealed partial class TrayFlyout : UserControl
         catch (Exception ex) { ShowStatus(ex.Message, InfoBarSeverity.Error); }
     }
 
-    private async void OffButton_Click(object sender, RoutedEventArgs e) =>
-        await RunAsync(() => _device.SetEffectFastAsync(20));
+    private async void LightingToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_suppress || _lightingToggleSuppress) return;
+        if (_device.Page is null) return;
+
+        if (LightingToggle.IsOn)
+        {
+            int ui = _lastEffectUi != 0
+                ? _lastEffectUi
+                : _device.Profile.Effects.FirstOrDefault(x => !x.IsOff)?.Ui ?? 1;
+            await RunAsync(() => _device.SetEffectFastAsync(ui));
+        }
+        else
+        {
+            await RunAsync(() => _device.SetEffectFastAsync(20));
+        }
+    }
 
     private async void NextButton_Click(object sender, RoutedEventArgs e)
     {
@@ -144,6 +201,17 @@ public sealed partial class TrayFlyout : UserControl
         if (page is null) return;
         int value = Math.Clamp(page.CurrentLighting().Light + delta, 0, 9);
         await RunAsync(() => _device.SetBrightnessFastAsync(value));
+    }
+
+    private async void SpeedDownButton_Click(object sender, RoutedEventArgs e) => await ChangeSpeedAsync(-1);
+    private async void SpeedUpButton_Click(object sender, RoutedEventArgs e) => await ChangeSpeedAsync(+1);
+
+    private async Task ChangeSpeedAsync(int delta)
+    {
+        var page = _device.Page;
+        if (page is null) return;
+        int value = Math.Clamp(page.CurrentLighting().Speed + delta, 0, 4);
+        await RunAsync(() => _device.SetSpeedAsync(value));
     }
 
     private async Task RunAsync(Func<Task> action)
@@ -202,14 +270,21 @@ public sealed partial class TrayFlyout : UserControl
             DeviceText.Opacity = 1;
             DeviceText.Foreground = StatusBrush(_statusSeverity);
             ToolTipService.SetToolTip(DeviceText, _statusMessage);
+            DeviceText.FlowDirection = HasArabic(_statusMessage)
+                ? FlowDirection.RightToLeft
+                : FlowDirection.LeftToRight;
         }
         else
         {
             DeviceText.Opacity = 0.62;
             DeviceText.Foreground = (Brush)Application.Current.Resources["AppTextBrush"];
             ToolTipService.SetToolTip(DeviceText, null);
+            DeviceText.FlowDirection = FlowDirection.LeftToRight;
         }
     }
+
+    private static bool HasArabic(string? text) =>
+        text is not null && text.Any(c => c >= 0x0600 && c <= 0x06FF);
 
     private static Brush StatusBrush(InfoBarSeverity severity)
     {

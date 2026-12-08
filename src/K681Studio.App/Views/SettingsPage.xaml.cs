@@ -37,7 +37,8 @@ public sealed partial class SettingsPage : Page
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         _device.Changed += (_, _) => DispatcherQueue.TryEnqueue(UpdateDeviceState);
-        await _device.RefreshAsync();
+        if (_device.Device is not null)
+            await _device.RefreshAsync();
         UpdateDeviceState();
     }
 
@@ -46,15 +47,22 @@ public sealed partial class SettingsPage : Page
     private void UpdateDeviceState()
     {
         var page = _device.Page;
+        bool canEdit = !_device.IsDemo && _device.Device is not null && page is not null;
+        SleepBox.IsEnabled = canEdit;
+        ModelText.Text = $"Model: {_device.Profile.DisplayName}";
+        BatteryNote.Text = _device.State.BatteryPercent >= 0
+            ? $"Battery: {_device.State.BatteryPercent}% (flags 0x{_device.State.BatteryFlags:X2})"
+            : _device.IsDemo
+                ? "Battery: demo mode."
+                : _device.State.IsBluetooth && page is null
+                    ? "Battery: not exposed over Bluetooth. Press a key on the keyboard, then reconnect."
+                    : "Battery: not exposed over the current link.";
         if (page is null) return;
+
         int idx = Array.IndexOf(_device.Profile.SleepHwValues, page.SleepHw);
         _loading = true;
         SleepBox.SelectedIndex = idx >= 0 ? idx : 0;
         _loading = false;
-        ModelText.Text = $"Model: {_device.Profile.DisplayName}";
-        BatteryNote.Text = _device.State.BatteryPercent >= 0
-            ? $"Battery: {_device.State.BatteryPercent}% (flags 0x{_device.State.BatteryFlags:X2})"
-            : "Battery: not exposed over the current link.";
     }
 
     private void ApplyLanguage()

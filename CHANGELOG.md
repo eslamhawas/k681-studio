@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.3.0 — 2026-12-08
+
+### Added
+
+- Bluetooth LE keyboard support: detects the paired BT HID keyboard, shows Bluetooth status, reconnects automatically on the first key press, and applies lighting and sleep settings over the same vendor config channel.
+- Modern grouped-panel tray flyout with a profile empty state, lighting on/off switch, effect next, brightness and speed steppers, and media mode.
+- Per-link cached config page, so Bluetooth reconnects are immediate and lighting/sleep values survive sleep.
+- Passive raw-input wake watcher; no background device polling.
+
+### Changed
+
+- Removed the 6-second background polling that kept the keyboard awake. Sleep timer settings now persist, and the keyboard can sleep normally.
+- Reconnect is link-first and does not re-read RGB or matrix data; quick actions are optimistic and no longer wait for read-back verification.
+- The keyboard preview and Latin values stay left-to-right in the Arabic RTL layout.
+- Removed the faint K681 watermark under the keyboard preview.
+
+### Fixed
+
+- Bluetooth config reads no longer run automatically in the background. A cached page is used, and one gentle manual Refresh reads it when needed. This avoids the repeated BT traffic that could drop the keyboard.
+- Config-page marker normalization; a dropped final BLE chunk no longer rejects lighting/sleep writes.
+- Media OSD sits above the taskbar as a rounded rectangle.
+- Packaging fix from 1.2.1 (compiled XAML and PRI included) remains in place.
+
+### Notes
+
+- Bluetooth supports lighting, brightness, speed and sleep. Keymap, per-key colors, macros and music frames still require USB.
+- The first Bluetooth run without a cached page may show "Configuration not loaded"; press Refresh once.
+- Windows-only in this release.
+
 ## 1.2.1 — 2026-12-06
 
 ### Fixed

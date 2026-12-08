@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using K681Studio.Core.Device;
+using K681Studio.Core.Hid;
 using Microsoft.UI.Dispatching;
 
 namespace K681Studio.App.Services;
@@ -20,7 +21,8 @@ public sealed class DeviceService : INotifyPropertyChanged
     public RgbColor[]? Rgb { get; private set; }
     public Dictionary<int, byte[]> Matrices { get; } = new();
     public bool IsDemo { get; private set; }
-    public bool IsConnected => Device?.State.Connected == true;
+    public bool IsReading { get; private set; }
+    public bool IsConnected => State.Connected;
     public bool SupportsWrites => !IsDemo && Device?.Link.Kind == "wired";
 
     public event EventHandler? Changed;
@@ -28,8 +30,8 @@ public sealed class DeviceService : INotifyPropertyChanged
 
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly DispatcherQueue? _dispatcher = DispatcherQueue.GetForCurrentThread();
-    private Timer? _pollTimer;
-    private int _polling;
+    private int _reconnecting;
+    private long _lastReconnectAttempt;
 
     private DeviceService()
     {
@@ -38,15 +40,18 @@ public sealed class DeviceService : INotifyPropertyChanged
 
     public async Task InitializeAsync()
     {
-        if (await TryConnectAsync())
-        {
-            StartPolling();
-        }
-        else
-        {
-            EnterDemo();
-        }
+        if (!await TryConnectAsync())
+            EnterFallback();
         Notify();
+    }
+
+    /// <summary>Bluetooth idle when paired but asleep, otherwise demo mode.</summary>
+    public void EnterFallback()
+    {
+        if (DeviceDiscovery.HasBluetoothHid())
+            EnterBluetoothIdle();
+        else
+            EnterDemo();
     }
 
     public async Task<bool> TryConnectAsync()
@@ -54,6 +59,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         await _gate.WaitAsync();
         try
         {
+            bool wasDemo = IsDemo;
             var device = await Task.Run(() => K681Device.Connect(Profile));
             if (device is null)
                 return false;
@@ -61,11 +67,32 @@ public sealed class DeviceService : INotifyPropertyChanged
             Device = device;
             IsDemo = false;
             State = device.State;
-            await Task.Run(() =>
+            if (wasDemo)
             {
-                device.RefreshBasic();
-                try { Page = device.ReadPage(); } catch { }
-            });
+                Page = null;
+                Rgb = null;
+                Matrices.Clear();
+            }
+
+            // Bluetooth config reads are fragile and must never be automatic.
+            // Reuse the last successfully read page instead.
+            if (Page is null)
+                Page = LoadCachedPage(device.Link.Kind);
+
+            if (device.Link.Kind == "bluetooth")
+            {
+                // Discovery already verified identity; don't block the
+                // reconnect on link-state chatter.
+                State.PowerSource = "bluetooth";
+                State.BatteryPercent = -1;
+                State.BatteryFlags = 0;
+            }
+            else
+            {
+                await Task.Run(() => device.RefreshBasic());
+            }
+
+            State.Error = "";
             Notify();
             return true;
         }
@@ -80,8 +107,58 @@ public sealed class DeviceService : INotifyPropertyChanged
         }
     }
 
+    private static string PageCachePath(string kind) => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "K681Studio", $"page-{kind}.bin");
+
+    private static ConfigPage? LoadCachedPage(string kind)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(kind) || kind == "demo") return null;
+            var path = PageCachePath(kind);
+            if (!File.Exists(path)) return null;
+            var bytes = File.ReadAllBytes(path);
+            return bytes.Length == ConfigPage.Length ? ConfigPage.From(bytes) : null;
+        }
+        catch { return null; }
+    }
+
+    private static void SaveCachedPage(string kind, ConfigPage page)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(kind) || kind == "demo") return;
+            var path = PageCachePath(kind);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllBytes(path, page.Raw);
+        }
+        catch { }
+    }
+
+    /// <summary>Wake reconnect only; never read the fragile BT config page automatically.</summary>
+    public async Task TryReconnectIfIdleAsync()
+    {
+        if (IsDemo || Device is not null || !State.IsBluetooth)
+            return;
+        if (Environment.TickCount64 - _lastReconnectAttempt < 3000)
+            return;
+        if (Interlocked.Exchange(ref _reconnecting, 1) == 1)
+            return;
+        _lastReconnectAttempt = Environment.TickCount64;
+        try
+        {
+            await TryConnectAsync();
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _reconnecting, 0);
+        }
+    }
+
     public void EnterDemo()
     {
+        Device = null;
         IsDemo = true;
         State = new DeviceState
         {
@@ -100,31 +177,61 @@ public sealed class DeviceService : INotifyPropertyChanged
         Notify();
     }
 
-    public async Task RefreshAsync(bool loadRgb = false, bool loadMatrix = false, bool fast = false)
+    /// <summary>The paired keyboard is present over BLE but its vendor channel is idle/asleep.</summary>
+    public void EnterBluetoothIdle()
+    {
+        bool keepLastValues = Device is not null && !IsDemo && Page is not null;
+        Device = null;
+        IsDemo = false;
+        if (!keepLastValues)
+        {
+            Page = LoadCachedPage("bluetooth");
+            Rgb = null;
+            Matrices.Clear();
+        }
+        State = new DeviceState
+        {
+            Connected = true,
+            LinkKind = "bluetooth",
+            BatteryPercent = -1,
+            BatteryFlags = 0,
+            PowerSource = "bluetooth",
+            IdentityHex = "",
+            Updated = DateTimeOffset.Now,
+        };
+        Notify();
+    }
+
+    public async Task RefreshAsync(bool loadRgb = false, bool loadMatrix = false, bool fast = false, bool force = false)
     {
         if (Device is null || IsDemo) return;
+
+        bool bluetooth = Device.Link.Kind == "bluetooth";
+        bool readPage = force || (!bluetooth && (fast || Page is null));
+        bool readRgb = !bluetooth && loadRgb && (force || Rgb is null);
+        bool readMatrix = !bluetooth && loadMatrix && (force || !Matrices.ContainsKey(0));
+
+        if (!readPage && !readRgb && !readMatrix)
+        {
+            Notify();
+            return;
+        }
+
+        IsReading = true;
+        Notify();
         await _gate.WaitAsync();
         try
         {
             await Task.Run(() =>
             {
-                if (fast && Device.Link.Kind == "wireless")
-                {
-                    // Background poll: skip identity/power chatter and use a short,
-                    // single-attempt read so a sleeping keyboard never blocks actions.
-                    Page = Device.ReadPageFast();
-                    State.Updated = DateTimeOffset.Now;
-                    State.Error = "";
-                    return;
-                }
+                if (readPage)
+                    Page = fast ? Device.ReadPageFast() : Device.ReadPage();
 
-                Device.RefreshBasic();
-                Page = fast ? Device.ReadPageFast() : Device.ReadPage();
-                if (loadRgb)
+                if (readRgb)
                 {
                     try { Rgb = Device.ReadRgb(); } catch { }
                 }
-                if (loadMatrix)
+                if (readMatrix)
                 {
                     Matrices.Clear();
                     int layers = Device.Link.Kind == "wired" ? Profile.LayerCount : 1;
@@ -133,21 +240,31 @@ public sealed class DeviceService : INotifyPropertyChanged
                         try { Matrices[i] = Device.ReadMatrix(i); } catch { }
                     }
                 }
+
+                if (force)
+                {
+                    State.Updated = DateTimeOffset.Now;
+                    State.Error = "";
+                }
             });
+
             State.Error = "";
+            if (Page is not null)
+                SaveCachedPage(Device.Link.Kind, Page);
         }
         catch (Exception ex)
         {
-            // A background poll is best-effort. The keyboard sleeps after a few
-            // minutes, and a missed 2.4G read should not raise a UI error.
-            if (!fast)
+            // Never surface automatic read failures; explicit Refresh reports
+            // a clean message in the UI instead.
+            if (!fast && force)
                 State.Error = ex.Message;
         }
         finally
         {
             _gate.Release();
+            IsReading = false;
+            Notify();
         }
-        Notify();
     }
 
     public async Task<byte[]> ReadMatrixAsync(int layer)
@@ -214,6 +331,7 @@ public sealed class DeviceService : INotifyPropertyChanged
             mutate(page);
             await Task.Run(() => Device.WritePage(page, verify));
             Page = page;
+            SaveCachedPage(Device.Link.Kind, page);
             State.Error = "";
         }
         catch (Exception ex)
@@ -263,36 +381,34 @@ public sealed class DeviceService : INotifyPropertyChanged
         }
     }
 
-    public Task SetEffectAsync(int ui) => ApplyPageAsync(page => MutateEffect(page, ui));
+    public Task SetEffectAsync(int ui) => ApplyPageAsync(page => MutateEffect(page, ui), verify: false);
 
-    /// <summary>Optimistic effect write used by the tray flyout (no read-back wait).</summary>
-    public Task SetEffectFastAsync(int ui) =>
-        ApplyPageAsync(page => MutateEffect(page, ui), verify: false);
+    /// <summary>Optimistic effect write used by the tray flyout.</summary>
+    public Task SetEffectFastAsync(int ui) => SetEffectAsync(ui);
 
-    public Task SetBrightnessAsync(int value) => ApplyPageAsync(page => MutateBrightness(page, value));
+    public Task SetBrightnessAsync(int value) => ApplyPageAsync(page => MutateBrightness(page, value), verify: false);
 
-    /// <summary>Optimistic brightness write used by the tray flyout (no read-back wait).</summary>
-    public Task SetBrightnessFastAsync(int value) =>
-        ApplyPageAsync(page => MutateBrightness(page, value), verify: false);
+    /// <summary>Optimistic brightness write used by the tray flyout.</summary>
+    public Task SetBrightnessFastAsync(int value) => SetBrightnessAsync(value);
 
     public Task SetSpeedAsync(int value) => ApplyPageAsync(page =>
     {
         value = Math.Clamp(value, 0, 4);
         int slot = Math.Clamp(page.Effect, 1, ConfigPage.SlotCount);
         page.SetSlot(slot, page.Slot(slot).WithSpeed(value));
-    });
+    }, verify: false);
 
     public Task SetColorAsync(int color) => ApplyPageAsync(page =>
     {
         int slot = Math.Clamp(page.Effect, 1, ConfigPage.SlotCount);
         page.SetSlot(slot, page.Slot(slot).WithColor(color & 0x0F));
-    });
+    }, verify: false);
 
     public Task SetSleepAsync(int uiIndex) => ApplyPageAsync(page =>
     {
         int idx = Math.Clamp(uiIndex, 0, Profile.SleepHwValues.Length - 1);
         page.SetSleepHw(Profile.SleepHwValues[idx]);
-    });
+    }, verify: false);
 
     public async Task WriteRgbAsync(IReadOnlyList<RgbColor> colors)
     {
@@ -382,6 +498,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         {
             await Task.Run(() => Device.WritePage(page));
             Page = page;
+            SaveCachedPage(Device.Link.Kind, page);
             State.Error = "";
         }
         catch (Exception ex)
@@ -477,37 +594,6 @@ public sealed class DeviceService : INotifyPropertyChanged
         {
             _gate.Release();
         }
-    }
-
-    private void StartPolling()
-    {
-        _pollTimer?.Dispose();
-        _pollTimer = new Timer(async _ =>
-        {
-            if (Interlocked.Exchange(ref _polling, 1) == 1) return;
-            try
-            {
-                if (Device is not null && !IsDemo)
-                    await RefreshAsync(fast: true);
-            }
-            catch { }
-            finally
-            {
-                Interlocked.Exchange(ref _polling, 0);
-            }
-        }, null, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(6));
-    }
-
-    public void StopPolling()
-    {
-        _pollTimer?.Dispose();
-        _pollTimer = null;
-    }
-
-    public void ResumePolling()
-    {
-        if (Device is not null && !IsDemo)
-            StartPolling();
     }
 
     private void Notify()

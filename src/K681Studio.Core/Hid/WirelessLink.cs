@@ -3,7 +3,8 @@ using HidSharp;
 namespace K681Studio.Core.Hid;
 
 /// <summary>
-/// 2.4G receiver transport: 20-byte HID interrupt reports, report id 0x13.
+/// 20-byte HID vendor transport used by both the 2.4G receiver and the
+/// Bluetooth LE keyboard. Report id 0x13, 14-byte payload fragments.
 /// Frame: [0]=0x13 [1]=cmd [2]=packets [3]=index [4]=(op&lt;&lt;4)|len
 /// [5..18]=payload [19]=sum(first 19 bytes)&amp;0xFF.
 /// </summary>
@@ -12,26 +13,49 @@ public sealed class WirelessLink : IDisposable
     private readonly HidDevice _device;
     private readonly HidStream _stream;
     private readonly object _gate = new();
+    private readonly string _kind;
+    private readonly string _label;
+    private readonly int _preCommandDelayMs;
+    private readonly int _readStartDelayMs;
+    private readonly int _writePacketDelayMs;
 
-    public WirelessLink(HidDevice device)
+    public WirelessLink(
+        HidDevice device,
+        string kind = "wireless",
+        int readStartDelayMs = 40,
+        int writePacketDelayMs = 20)
     {
         _device = device;
+        _kind = kind;
+        _label = kind == "bluetooth" ? "Bluetooth" : "2.4G";
+        _preCommandDelayMs = kind == "bluetooth" ? 5 : 30;
+        _readStartDelayMs = readStartDelayMs;
+        _writePacketDelayMs = writePacketDelayMs;
+
         if (!device.TryOpen(out _stream!))
-            throw new ProtocolException("Cannot open the 2.4G receiver HID interface (it may be in use).");
-        _stream.ReadTimeout = 350;
-        _stream.WriteTimeout = 2000;
+            throw new ProtocolException($"Cannot open the {_label} HID interface (it may be in use).");
+        _stream.ReadTimeout = IsBluetooth ? 200 : 350;
+        _stream.WriteTimeout = 3000;
     }
 
-    public string Kind => "wireless";
+    public string Kind => _kind;
+    public bool IsBluetooth => _kind == "bluetooth";
     public string DevicePath => _device.DevicePath;
 
     /// <summary>Optional packet-level trace used by the probe tool.</summary>
     public Action<string>? Trace { get; set; }
+
     public string ProductName
     {
         get
         {
-            try { return _device.GetProductName(); } catch { return "2.4G Wireless Receiver"; }
+            try
+            {
+                var name = _device.GetProductName();
+                if (!string.IsNullOrWhiteSpace(name)) return name;
+            }
+            catch { }
+            return IsBluetooth ? "Bluetooth Keyboard" : "2.4G Wireless Receiver";
         }
     }
 
@@ -61,7 +85,7 @@ public sealed class WirelessLink : IDisposable
         int originalTimeout = _stream.ReadTimeout;
         try
         {
-            // Pending reports arrive immediately; don't block 350 ms when idle.
+            // Pending reports arrive immediately; don't block when idle.
             _stream.ReadTimeout = 10;
             for (int i = 0; i < 32; i++)
             {
@@ -80,41 +104,79 @@ public sealed class WirelessLink : IDisposable
         }
     }
 
-    /// <summary>Reads one logical command, reassembling 14-byte fragments (with retries).</summary>
+    /// <summary>
+    /// Reads one logical command. BLE HID can drop individual notifications,
+    /// so complete chunks are accumulated across retry attempts.
+    /// </summary>
     public byte[] Read(byte cmd, int timeoutMs = 2000, int attempts = 5)
     {
+        var chunks = new Dictionary<int, byte[]>();
+        int total = 0;
         Exception? last = null;
+        attempts = Math.Max(1, attempts);
+
         for (int attempt = 0; attempt < attempts; attempt++)
         {
             try
             {
-                var data = ReadOnce(cmd, timeoutMs);
-                Thread.Sleep(80);
-                return data;
+                if (ReadOnce(cmd, timeoutMs, chunks, ref total, drain: attempt == 0))
+                {
+                    Thread.Sleep(20);
+                    return Assemble(chunks, total);
+                }
+
+                // The config page's final fragment is only the fixed 5A A5
+                // marker. If BLE dropped just that last fragment, reconstruct
+                // it instead of failing the whole page read.
+                if (cmd == 0x44 && total >= 10 && chunks.Count == total - 1 &&
+                    !chunks.ContainsKey(total - 1))
+                {
+                    chunks[total - 1] = new[] { DeviceIds.PageMarker0, DeviceIds.PageMarker1 };
+                    Trace?.Invoke("filled config page marker chunk");
+                    return Assemble(chunks, total);
+                }
+
+                var missing = total > 0
+                    ? string.Join(",", Enumerable.Range(0, total).Where(i => !chunks.ContainsKey(i)))
+                    : "?";
+                last = new ProtocolException(
+                    $"{_label} command 0x{cmd:X2} returned an incomplete packet set " +
+                    $"({chunks.Count}/{total}; missing {missing}).");
             }
             catch (Exception ex)
             {
                 last = ex;
-                Trace?.Invoke($"retry cmd=0x{cmd:X2} attempt={attempt + 1} reason={ex.Message}");
-                Thread.Sleep(180);
             }
+
+            Trace?.Invoke($"retry cmd=0x{cmd:X2} attempt={attempt + 1} reason={last.Message}");
+            if (attempt + 1 < attempts)
+                Thread.Sleep(IsBluetooth ? 60 : 120);
         }
+
         throw last as ProtocolException
-              ?? new ProtocolException($"2.4G command 0x{cmd:X2} failed.", last!);
+              ?? new ProtocolException(
+                  $"{_label} command 0x{cmd:X2} timed out (the keyboard may be asleep or disconnected).",
+                  last!);
     }
 
-    private byte[] ReadOnce(byte cmd, int timeoutMs)
+    private bool ReadOnce(byte cmd, int timeoutMs, Dictionary<int, byte[]> chunks, ref int total,
+        bool drain, int requestTotal = 1, int requestIndex = 0)
     {
         lock (_gate)
         {
-            Drain();
-            Thread.Sleep(30);
-            _stream.Write(Build(cmd, 0, ReadOnlySpan<byte>.Empty, 1, 0));
-            Thread.Sleep(40);
+            if (drain)
+                Drain();
+            if (_preCommandDelayMs > 0)
+                Thread.Sleep(_preCommandDelayMs);
 
-            var chunks = new Dictionary<int, byte[]>();
-            int total = 0;
+            _stream.Write(Build(cmd, 0, ReadOnlySpan<byte>.Empty, requestTotal, requestIndex));
+            if (_readStartDelayMs > 0)
+                Thread.Sleep(_readStartDelayMs);
+
             var deadline = Environment.TickCount64 + timeoutMs;
+            long firstPacketDeadline = Environment.TickCount64 + (IsBluetooth ? 1000 : 700);
+            int quietTimeoutMs = IsBluetooth ? 1000 : 220;
+            long lastPacket = 0;
             var buffer = new byte[DeviceIds.WirelessReportLength];
 
             while (Environment.TickCount64 < deadline)
@@ -124,10 +186,22 @@ public sealed class WirelessLink : IDisposable
                 {
                     n = _stream.Read(buffer);
                 }
-                catch (TimeoutException) { continue; }
+                catch (TimeoutException)
+                {
+                    long now = Environment.TickCount64;
+                    if (lastPacket == 0)
+                    {
+                        if (now >= firstPacketDeadline) break;
+                    }
+                    else if (now - lastPacket >= quietTimeoutMs)
+                    {
+                        break;
+                    }
+                    continue;
+                }
                 catch (IOException ex)
                 {
-                    throw new ProtocolException("2.4G read failed (the keyboard may be asleep).", ex);
+                    throw new ProtocolException($"{_label} read failed (the keyboard may be asleep).", ex);
                 }
 
                 if (n < 6) continue;
@@ -141,33 +215,37 @@ public sealed class WirelessLink : IDisposable
                 int index = buffer[3];
                 int length = buffer[4] & 0x0F;
                 if (length > DeviceIds.WirelessPayloadLength) length = DeviceIds.WirelessPayloadLength;
-                Trace?.Invoke($"rx cmd=0x{cmd:X2} total={total} idx={index} len={length} data={Convert.ToHexString(buffer, 5, length)}");
-                chunks[index] = buffer.AsSpan(5, length).ToArray();
+                Trace?.Invoke(
+                    $"rx cmd=0x{cmd:X2} total={total} idx={index} len={length} data={Convert.ToHexString(buffer, 5, length)}");
 
-                if (total > 0 && chunks.Count >= total)
-                {
-                    bool complete = true;
-                    for (int i = 0; i < total; i++)
-                    {
-                        if (!chunks.ContainsKey(i)) { complete = false; break; }
-                    }
-                    if (complete)
-                    {
-                        return Enumerable.Range(0, total)
-                            .SelectMany(i => chunks[i])
-                            .ToArray();
-                    }
-                }
+                chunks[index] = buffer.AsSpan(5, length).ToArray();
+                lastPacket = Environment.TickCount64;
+
+                if (total > 0 && chunks.Count >= total && AllChunksPresent(chunks, total))
+                    return true;
             }
 
-            if (total > 0 && chunks.Count < total)
-                throw new ProtocolException($"2.4G command 0x{cmd:X2} returned an incomplete packet set ({chunks.Count}/{total}).");
-
-            if (chunks.Count > 0)
-                return chunks.OrderBy(kv => kv.Key).SelectMany(kv => kv.Value).ToArray();
-
-            throw new ProtocolException($"2.4G command 0x{cmd:X2} timed out (the keyboard may be asleep or disconnected).");
+            return false;
         }
+    }
+
+    private static bool AllChunksPresent(IReadOnlyDictionary<int, byte[]> chunks, int total)
+    {
+        for (int i = 0; i < total; i++)
+            if (!chunks.ContainsKey(i)) return false;
+        return true;
+    }
+
+    private static byte[] Assemble(IReadOnlyDictionary<int, byte[]> chunks, int total)
+    {
+        var output = new List<byte>(total * DeviceIds.WirelessPayloadLength);
+        for (int i = 0; i < total; i++)
+        {
+            if (!chunks.TryGetValue(i, out var chunk))
+                throw new ProtocolException($"Missing {i + 1}/{total} response packet.");
+            output.AddRange(chunk);
+        }
+        return output.ToArray();
     }
 
     public void Write(byte cmd, ReadOnlySpan<byte> data)
@@ -182,20 +260,22 @@ public sealed class WirelessLink : IDisposable
                 int count = Math.Min(DeviceIds.WirelessPayloadLength, data.Length - offset);
                 var packet = Build(cmd, 1, data.Slice(offset, count), total, index);
                 _stream.Write(packet);
-                Thread.Sleep(20);
+                Thread.Sleep(_writePacketDelayMs);
             }
-            Thread.Sleep(50);
+            Thread.Sleep(IsBluetooth ? 250 : 50);
         }
     }
 
-    public byte[] Identity() => Read(0x05);
+    public byte[] Identity() => Read(0x05, IsBluetooth ? 1500 : 2000, IsBluetooth ? 3 : 5);
 
     /// <summary>
-    /// The K681 2.4G firmware exposes link state (0x07) but no verified battery
-    /// percentage. Returns -1 for percent rather than inventing a value.
+    /// The K681 wireless firmware exposes link state (0x07) but no verified
+    /// battery percentage. Bluetooth has no equivalent link-state read.
     /// </summary>
     public (int Percent, byte Flags, string Source) Power()
     {
+        if (IsBluetooth)
+            return (-1, 0, "bluetooth");
         var link = Read(0x07, 900);
         byte state = link.Length > 0 ? link[0] : (byte)0;
         return (-1, state, "0x07-link");
@@ -205,10 +285,82 @@ public sealed class WirelessLink : IDisposable
 
     public byte[] ReadConfigPage(int timeoutMs = 4000, int attempts = 5)
     {
-        var page = Read(0x44, timeoutMs, attempts);
+        var chunks = new Dictionary<int, byte[]>();
+        int total = 0;
+        int rounds = Math.Clamp(attempts, 2, 4);
+        Exception? last = null;
+
+        for (int round = 0; round < rounds; round++)
+        {
+            if (round > 0 && IsBluetooth)
+                Thread.Sleep(150);
+            int requestTotal = 1;
+            int requestIndex = 0;
+            if (round > 0 && total > 0)
+            {
+                var missing = MissingChunks(chunks, total);
+                if (missing.Count == 0) break;
+                requestTotal = total;
+                requestIndex = missing[round % missing.Count];
+            }
+
+            try
+            {
+                bool complete = ReadOnce(0x44, timeoutMs, chunks, ref total,
+                    drain: round == 0, requestTotal, requestIndex);
+                if (complete)
+                    return NormalizePage(Assemble(chunks, total));
+
+                if (total >= 10 && chunks.Count == total - 1 && !chunks.ContainsKey(total - 1))
+                {
+                    chunks[total - 1] = new[] { DeviceIds.PageMarker0, DeviceIds.PageMarker1 };
+                    Trace?.Invoke("filled config page marker chunk");
+                    return NormalizePage(Assemble(chunks, total));
+                }
+            }
+            catch (Exception ex)
+            {
+                last = ex;
+            }
+        }
+
+        if (total >= 10 && chunks.Count == total - 1 && !chunks.ContainsKey(total - 1))
+        {
+            chunks[total - 1] = new[] { DeviceIds.PageMarker0, DeviceIds.PageMarker1 };
+            return NormalizePage(Assemble(chunks, total));
+        }
+
+        if (total > 0 && chunks.Count >= total)
+            return NormalizePage(Assemble(chunks, total));
+
+        var missingText = total > 0
+            ? string.Join(",", Enumerable.Range(0, total).Where(i => !chunks.ContainsKey(i)))
+            : "?";
+        throw last as ProtocolException
+              ?? new ProtocolException(
+                  $"{_label} config page read failed ({chunks.Count}/{total}; missing {missingText}).", last!);
+    }
+
+    private static List<int> MissingChunks(IReadOnlyDictionary<int, byte[]> chunks, int total)
+    {
+        var missing = new List<int>();
+        for (int i = 0; i < total; i++)
+            if (!chunks.ContainsKey(i)) missing.Add(i);
+        return missing;
+    }
+
+    private byte[] NormalizePage(byte[] page)
+    {
         if (page.Length < DeviceIds.ConfigPageLength)
-            throw new ProtocolException($"2.4G config page is too short: {page.Length} bytes.");
-        return page.Take(DeviceIds.ConfigPageLength).ToArray();
+            throw new ProtocolException($"{_label} config page is too short: {page.Length} bytes.");
+        var result = page.Take(DeviceIds.ConfigPageLength).ToArray();
+        if (result[^2] != DeviceIds.PageMarker0 || result[^1] != DeviceIds.PageMarker1)
+        {
+            Trace?.Invoke($"filled config page marker {result[^2]:X2}{result[^1]:X2}");
+            result[^2] = DeviceIds.PageMarker0;
+            result[^1] = DeviceIds.PageMarker1;
+        }
+        return result;
     }
 
     public void WriteConfigPage(ReadOnlySpan<byte> page)
@@ -220,17 +372,18 @@ public sealed class WirelessLink : IDisposable
         Write(0x04, page);
     }
 
-    /// <summary>Wireless matrix reads always return layer 0 (504 bytes on the sibling device).</summary>
+    /// <summary>Wireless/BT matrix reads return layer 0 only.</summary>
     public byte[] ReadMatrixLayer0(int timeoutMs = 3000)
     {
-        var data = Read(0x41, timeoutMs);
+        var data = Read(0x41, timeoutMs, IsBluetooth ? 3 : 5);
         if (data.Length < 4)
-            throw new ProtocolException($"2.4G matrix length is invalid: {data.Length} bytes.");
+            throw new ProtocolException($"{_label} matrix length is invalid: {data.Length} bytes.");
         return data;
     }
 
     /// <summary>Reads the per-key RGB plane table. Length is firmware-defined (288 or 378).</summary>
-    public byte[] ReadRgbPlanes(int timeoutMs = 2500) => Read(0x42, timeoutMs);
+    public byte[] ReadRgbPlanes(int timeoutMs = 2500) =>
+        Read(0x42, timeoutMs, IsBluetooth ? 3 : 5);
 
     public void Dispose() => _stream.Dispose();
 }

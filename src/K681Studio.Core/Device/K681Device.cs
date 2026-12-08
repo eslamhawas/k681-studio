@@ -14,6 +14,7 @@ public sealed class DeviceState
     public DateTimeOffset Updated { get; set; } = DateTimeOffset.Now;
 
     public bool IsWireless => LinkKind == "wireless";
+    public bool IsBluetooth => LinkKind == "bluetooth";
     public bool IsCharging => (BatteryFlags & 0x10) != 0;
 }
 
@@ -39,7 +40,9 @@ public sealed class K681Device : IDisposable
     {
         var found = DeviceDiscovery.Find();
         if (found is null) return null;
-        return new K681Device(found.Link, profile ?? K681Profile.Load());
+        var device = new K681Device(found.Link, profile ?? K681Profile.Load());
+        device.State.IdentityHex = Convert.ToHexString(found.Identity);
+        return device;
     }
 
     public void RefreshBasic()
@@ -68,6 +71,11 @@ public sealed class K681Device : IDisposable
                     State.BatteryPercent = -1;
                     State.PowerSource = "usb";
                 }
+            }
+            else if (Link.Kind == "bluetooth")
+            {
+                State.BatteryPercent = -1;
+                State.PowerSource = "bluetooth";
             }
             else
             {

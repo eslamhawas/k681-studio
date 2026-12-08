@@ -28,7 +28,12 @@ public sealed partial class DashboardPage : Page
         _device.Changed += OnDeviceChanged;
         ApplyLanguage();
         UpdateUi();
-        try { await _device.RefreshAsync(loadRgb: true); } catch { }
+        try { await _device.RefreshAsync(loadRgb: false); } catch { }
+        var page = _device.Page;
+        if (page is not null && (page.CustomFlag || page.Effect == 19) && _device.Rgb is null)
+        {
+            try { await _device.RefreshAsync(loadRgb: true); } catch { }
+        }
         UpdateUi();
     }
 
@@ -72,7 +77,7 @@ public sealed partial class DashboardPage : Page
         PreviewModeText.Text = demo
             ? Loc.T("status.demo")
             : connected
-                ? (state.IsWireless ? Loc.T("status.wireless") : Loc.T("status.wired"))
+                ? LinkText(state)
                 : Loc.T("status.disconnected");
 
         if (page is not null)
@@ -89,6 +94,9 @@ public sealed partial class DashboardPage : Page
             string effect = EffectName(page).Replace('_', ' ');
             EffectText.Text = effect;
             EffectValue.Text = effect;
+            var effectDirection = HasArabic(effect) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            EffectText.FlowDirection = effectDirection;
+            EffectValue.FlowDirection = effectDirection;
 
             int sleepIndex = Array.IndexOf(_device.Profile.SleepHwValues, page.SleepHw);
             SleepValue.Text = sleepIndex >= 0
@@ -116,6 +124,7 @@ public sealed partial class DashboardPage : Page
             "charging" => Loc.IsArabic ? "قيد الشحن" : "Charging",
             "battery" => Loc.IsArabic ? "بطارية" : "Battery",
             "usb" => Loc.IsArabic ? "USB" : "USB powered",
+            "bluetooth" => Loc.IsArabic ? "بلوتوث (البطارية غير متاحة)" : "Bluetooth (battery hidden by firmware)",
             "wireless-link" => Loc.IsArabic ? "وصلة لاسلكية" : "2.4G link (battery hidden by firmware)",
             "demo" => Loc.IsArabic ? "وضع العرض" : "Demo mode",
             _ => "—",
@@ -126,7 +135,7 @@ public sealed partial class DashboardPage : Page
         ConnectionValue.Text = demo
             ? Loc.T("status.demo")
             : connected
-                ? (state.IsWireless ? Loc.T("status.wireless") : Loc.T("status.wired"))
+                ? LinkText(state)
                 : Loc.T("status.disconnected");
         FirmwareValue.Text = _device.Profile.Model == "K681MG-RGB-PRO" ? "24" : "—";
 
@@ -142,6 +151,19 @@ public sealed partial class DashboardPage : Page
                 : "Keyboard not found. Connect the USB cable or the 2.4G receiver.";
             ErrorBar.IsOpen = true;
         }
+        else if (connected && page is null)
+        {
+            ErrorBar.Message = _device.IsReading
+                ? (Loc.IsArabic ? "جارٍ قراءة إعدادات لوحة المفاتيح…" : "Reading the keyboard configuration…")
+                : _device.Device is not null
+                    ? (Loc.IsArabic
+                        ? "لم يتم تحميل الإعدادات. اضغط تحديث لقراءتها."
+                        : "Configuration not loaded. Click Refresh to read it.")
+                    : Loc.IsArabic
+                        ? "لوحة المفاتيح متصلة عبر البلوتوث ولكنها نائمة. اضغط أي مفتاح أو أعد الاتصال."
+                        : "Keyboard is connected over Bluetooth but idle. Press a key on it, or use Reconnect.";
+            ErrorBar.IsOpen = true;
+        }
         else
         {
             ErrorBar.IsOpen = false;
@@ -155,6 +177,16 @@ public sealed partial class DashboardPage : Page
         var effect = _device.Profile.EffectByUi(page.Effect);
         return effect?.Name ?? $"Effect {page.Effect}";
     }
+
+    private static string LinkText(DeviceState state) =>
+        state.IsBluetooth
+            ? Loc.T("status.bluetooth")
+            : state.IsWireless
+                ? Loc.T("status.wireless")
+                : Loc.T("status.wired");
+
+    private static bool HasArabic(string? text) =>
+        text is not null && text.Any(c => c >= 0x0600 && c <= 0x06FF);
 
     private async void EffectButton_Click(object sender, RoutedEventArgs e)
     {
@@ -195,13 +227,22 @@ public sealed partial class DashboardPage : Page
         RefreshButton.IsEnabled = false;
         try
         {
-            await _device.RefreshAsync(loadRgb: true, loadMatrix: false);
+            await _device.RefreshAsync(force: true, fast: true);
             UpdateUi();
+            var page = _device.Page;
+            if (page is not null && (page.CustomFlag || page.Effect == 19) && _device.Rgb is null)
+                _ = LoadRgbAfterRefreshAsync();
         }
         finally
         {
             RefreshButton.IsEnabled = true;
         }
+    }
+
+    private async Task LoadRgbAfterRefreshAsync()
+    {
+        try { await _device.RefreshAsync(loadRgb: true); } catch { }
+        UpdateUi();
     }
 
     private async void BackupButton_Click(object sender, RoutedEventArgs e)
