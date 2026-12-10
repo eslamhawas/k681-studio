@@ -19,6 +19,9 @@ public sealed class AppSettings
     public int MusicGain { get; set; } = 60;
     public bool KnobDoublePress { get; set; } = true;
     public bool KnobSinglePressMutes { get; set; } = true;
+    public bool KnobMediaAutoExit { get; set; } = true;
+    public int KnobMediaTimeoutSeconds { get; set; } = 45;
+    public int KnobDoublePressWindowMs { get; set; } = 300;
 
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

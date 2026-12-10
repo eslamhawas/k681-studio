@@ -141,11 +141,13 @@ public sealed partial class DashboardPage : Page
 
         if (!string.IsNullOrEmpty(state.Error))
         {
+            ErrorBar.Severity = InfoBarSeverity.Error;
             ErrorBar.Message = state.Error;
             ErrorBar.IsOpen = true;
         }
         else if (!connected && !demo)
         {
+            ErrorBar.Severity = InfoBarSeverity.Error;
             ErrorBar.Message = Loc.IsArabic
                 ? "لم يتم العثور على لوحة المفاتيح. وصّل كابل USB أو مستقبل 2.4G."
                 : "Keyboard not found. Connect the USB cable or the 2.4G receiver.";
@@ -153,6 +155,7 @@ public sealed partial class DashboardPage : Page
         }
         else if (connected && page is null)
         {
+            ErrorBar.Severity = InfoBarSeverity.Error;
             ErrorBar.Message = _device.IsReading
                 ? (Loc.IsArabic ? "جارٍ قراءة إعدادات لوحة المفاتيح…" : "Reading the keyboard configuration…")
                 : _device.Device is not null
@@ -162,6 +165,20 @@ public sealed partial class DashboardPage : Page
                     : Loc.IsArabic
                         ? "لوحة المفاتيح متصلة عبر البلوتوث ولكنها نائمة. اضغط أي مفتاح أو أعد الاتصال."
                         : "Keyboard is connected over Bluetooth but idle. Press a key on it, or use Reconnect.";
+            ErrorBar.IsOpen = true;
+        }
+        else if (connected && _device.Device is null)
+        {
+            ErrorBar.Severity = InfoBarSeverity.Warning;
+            ErrorBar.Message = Loc.IsArabic
+                ? "لوحة المفاتيح متصلة عبر البلوتوث ولكنها نائمة. اضغط أي مفتاح أو أعد الاتصال."
+                : "Keyboard is connected over Bluetooth but idle. Press a key on it, or use Reconnect.";
+            ErrorBar.IsOpen = true;
+        }
+        else if (connected && page is not null && !_device.PageIsFresh)
+        {
+            ErrorBar.Severity = InfoBarSeverity.Warning;
+            ErrorBar.Message = Loc.T("status.cachedSettings");
             ErrorBar.IsOpen = true;
         }
         else

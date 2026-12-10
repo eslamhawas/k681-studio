@@ -109,6 +109,33 @@ public static class Loc
         ["lighting.next"] = ("Next", "التالي"),
         ["lighting.selfdefine"] = ("Self-define", "مخصص"),
         ["common.applied"] = ("Applied.", "تم التطبيق."),
+        ["status.cachedSettings"] = (
+            "Using cached keyboard settings. Click Refresh to sync before changing them.",
+            "تُستخدم إعدادات مخزنة مؤقتاً. اضغط تحديث للمزامنة قبل تغييرها."),
+        ["knob.autoExit"] = ("Auto-exit media mode", "الخروج التلقائي من وضع الوسائط"),
+        ["knob.autoExitHint"] = (
+            "When off, media mode stays active until you exit it.",
+            "عند الإيقاف، يبقى وضع الوسائط مفعلاً حتى تخرج منه."),
+        ["knob.timeout"] = ("Auto-exit after (seconds)", "الخروج التلقائي بعد (ثوانٍ)"),
+        ["knob.doubleWindow"] = ("Double-press window (ms)", "نافذة النقر المزدوج (مللي ثانية)"),
+        ["knob.doubleWindowHint"] = (
+            "Increase this if double-presses are sometimes treated as two single presses.",
+            "زد هذه القيمة إذا كان النقر المزدوج يُعامل أحياناً كنقرتين منفصلتين."),
+        ["knob.restart"] = ("Restart watcher", "إعادة تشغيل المراقب"),
+        ["knob.gestures"] = ("Knob gestures", "إيماءات المقبض"),
+        ["knob.rotary"] = ("K681 rotary knob", "مقبض K681 الدوار"),
+        ["knob.pressMute"] = ("Press = mute by default", "الضغط = كتم الصوت افتراضياً"),
+        ["knob.whatWorks"] = ("What works", "ما يعمل"),
+        ["knob.whatWorksText"] = (
+            "The knob press is matrix slot 90 and can be remapped like any other key. Rotation is executed inside the keyboard firmware and is not exposed as a remappable record on this revision.",
+            "ضغطة المقبض هي الخانة 90 في المصفوفة ويمكن إعادة تعيينها مثل أي مفتاح آخر. الدوران ينفذه البرنامج الثابت للوحة المفاتيح ولا يظهر كسجل قابل لإعادة التعيين في هذا الإصدار."),
+        ["knob.openKeymap"] = ("Open keymap", "فتح تخطيط المفاتيح"),
+        ["knob.gestureNote"] = (
+            "Normal: click mutes, double-click enters media mode. Media mode: click plays/pauses, turn right = next, turn left = previous, double-click exits. The watcher runs only while the app is open.",
+            "الوضع العادي: النقر يكتم الصوت، والنقر المزدوج يدخل وضع الوسائط. في وضع الوسائط: النقر يشغل/يوقف، تدوير يمين = التالي، تدوير يسار = السابق، النقر المزدوج للخروج. يعمل المراقب فقط أثناء فتح التطبيق."),
+        ["knob.elevatedNote"] = (
+            "Windows blocks media mode while an app running as administrator is in the foreground.",
+            "يمنع ويندوز وضع الوسائط عندما يكون تطبيق يعمل كمسؤول في المقدمة."),
     };
 
     public static string T(string key)

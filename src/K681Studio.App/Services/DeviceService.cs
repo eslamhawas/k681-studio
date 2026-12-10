@@ -18,6 +18,7 @@ public sealed class DeviceService : INotifyPropertyChanged
     public K681Device? Device { get; private set; }
     public DeviceState State { get; private set; } = new();
     public ConfigPage? Page { get; private set; }
+    public bool PageIsFresh { get; private set; }
     public RgbColor[]? Rgb { get; private set; }
     public Dictionary<int, byte[]> Matrices { get; } = new();
     public bool IsDemo { get; private set; }
@@ -32,14 +33,17 @@ public sealed class DeviceService : INotifyPropertyChanged
     private readonly DispatcherQueue? _dispatcher = DispatcherQueue.GetForCurrentThread();
     private int _reconnecting;
     private long _lastReconnectAttempt;
+    private bool _startupSyncPending;
+    private bool _startupSyncAttempted;
 
     private DeviceService()
     {
         EnterDemo();
     }
 
-    public async Task InitializeAsync()
+    public async Task InitializeAsync(bool adoptKeyboardConfig = false)
     {
+        _startupSyncPending = adoptKeyboardConfig;
         if (!await TryConnectAsync())
             EnterFallback();
         Notify();
@@ -54,11 +58,14 @@ public sealed class DeviceService : INotifyPropertyChanged
             EnterDemo();
     }
 
-    public async Task<bool> TryConnectAsync()
+    public async Task<bool> TryConnectAsync(bool onlyIfDisconnected = false)
     {
         await _gate.WaitAsync();
         try
         {
+            if (onlyIfDisconnected && Device is not null && !IsDemo)
+                return true;
+
             bool wasDemo = IsDemo;
             var device = await Task.Run(() => K681Device.Connect(Profile));
             if (device is null)
@@ -70,14 +77,19 @@ public sealed class DeviceService : INotifyPropertyChanged
             if (wasDemo)
             {
                 Page = null;
+                PageIsFresh = false;
                 Rgb = null;
                 Matrices.Clear();
             }
 
-            // Bluetooth config reads are fragile and must never be automatic.
-            // Reuse the last successfully read page instead.
+            // Reuse the last successfully read page until a fresh read is
+            // requested. Bluetooth config reads are fragile, so they only run
+            // once at startup when no profile is active.
             if (Page is null)
+            {
                 Page = LoadCachedPage(device.Link.Kind);
+                PageIsFresh = false;
+            }
 
             if (device.Link.Kind == "bluetooth")
             {
@@ -90,6 +102,28 @@ public sealed class DeviceService : INotifyPropertyChanged
             else
             {
                 await Task.Run(() => device.RefreshBasic());
+            }
+
+            if (_startupSyncPending && !_startupSyncAttempted)
+            {
+                _startupSyncAttempted = true;
+                IsReading = true;
+                Notify();
+                try
+                {
+                    await ReadPageLockedAsync(startup: true);
+                }
+                catch (Exception ex)
+                {
+                    // Keep the cached page, but mark it stale so the first
+                    // write reads the keyboard before changing anything.
+                    PageIsFresh = false;
+                    System.Diagnostics.Debug.WriteLine($"Startup config sync failed: {ex.Message}");
+                }
+                finally
+                {
+                    IsReading = false;
+                }
             }
 
             State.Error = "";
@@ -136,10 +170,33 @@ public sealed class DeviceService : INotifyPropertyChanged
         catch { }
     }
 
-    /// <summary>Wake reconnect only; never read the fragile BT config page automatically.</summary>
+    /// <summary>
+    /// Reads a fresh config page. The caller must hold <see cref="_gate"/>.
+    /// Bluetooth gets one gentle read with the same retry policy as the
+    /// explicit Refresh action; nothing here runs in the background.
+    /// </summary>
+    private async Task ReadPageLockedAsync(bool startup = false)
+    {
+        var device = Device ?? throw new InvalidOperationException("No device connected.");
+        if (startup && device.Link.Kind == "bluetooth")
+            await Task.Delay(350);
+
+        Page = await Task.Run(() =>
+            device.Link.Kind == "bluetooth" ? device.ReadPageFast() : device.ReadPage());
+        PageIsFresh = true;
+        SaveCachedPage(device.Link.Kind, Page);
+    }
+
+    /// <summary>
+    /// Reconnects after the keyboard wakes. Demo mode is included so a
+    /// keyboard that was asleep at launch connects on its first key press.
+    /// Never reads the fragile BT config page automatically.
+    /// </summary>
     public async Task TryReconnectIfIdleAsync()
     {
-        if (IsDemo || Device is not null || !State.IsBluetooth)
+        if (Device is not null)
+            return;
+        if (!State.IsBluetooth && !IsDemo)
             return;
         if (Environment.TickCount64 - _lastReconnectAttempt < 3000)
             return;
@@ -148,7 +205,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         _lastReconnectAttempt = Environment.TickCount64;
         try
         {
-            await TryConnectAsync();
+            await TryConnectAsync(onlyIfDisconnected: true);
         }
         finally
         {
@@ -170,6 +227,7 @@ public sealed class DeviceService : INotifyPropertyChanged
             IdentityHex = "DEMO",
         };
         Page = DemoData.CreatePage();
+        PageIsFresh = true;
         Rgb = DemoData.CreateRgb();
         Matrices.Clear();
         for (int i = 0; i < 4; i++)
@@ -189,6 +247,9 @@ public sealed class DeviceService : INotifyPropertyChanged
             Rgb = null;
             Matrices.Clear();
         }
+        // A sleeping keyboard may have changed settings with its own
+        // shortcuts. Force a read before the next write after wake.
+        PageIsFresh = false;
         State = new DeviceState
         {
             Connected = true,
@@ -248,12 +309,16 @@ public sealed class DeviceService : INotifyPropertyChanged
                 }
             });
 
+            if (readPage)
+                PageIsFresh = true;
             State.Error = "";
             if (Page is not null)
                 SaveCachedPage(Device.Link.Kind, Page);
         }
         catch (Exception ex)
         {
+            if (readPage)
+                PageIsFresh = false;
             // Never surface automatic read failures; explicit Refresh reports
             // a clean message in the UI instead.
             if (!fast && force)
@@ -319,6 +384,7 @@ public sealed class DeviceService : INotifyPropertyChanged
             var demo = ConfigPage.From(Page.Raw);
             mutate(demo);
             Page = demo;
+            PageIsFresh = true;
             Notify();
             return;
         }
@@ -327,10 +393,31 @@ public sealed class DeviceService : INotifyPropertyChanged
         await _gate.WaitAsync();
         try
         {
+            // Never write a stale cached page over changes made with the
+            // keyboard's own shortcuts. Read once, then apply the edit.
+            if (!PageIsFresh)
+            {
+                IsReading = true;
+                Notify();
+                try
+                {
+                    await ReadPageLockedAsync();
+                }
+                finally
+                {
+                    IsReading = false;
+                    Notify();
+                }
+            }
+
+            if (Page is null)
+                throw new InvalidOperationException("The keyboard configuration is not loaded.");
+
             var page = ConfigPage.From(Page.Raw);
             mutate(page);
             await Task.Run(() => Device.WritePage(page, verify));
             Page = page;
+            PageIsFresh = true;
             SaveCachedPage(Device.Link.Kind, page);
             State.Error = "";
         }
@@ -488,6 +575,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         if (IsDemo)
         {
             Page = page;
+            PageIsFresh = true;
             Notify();
             return;
         }
@@ -498,6 +586,7 @@ public sealed class DeviceService : INotifyPropertyChanged
         {
             await Task.Run(() => Device.WritePage(page));
             Page = page;
+            PageIsFresh = true;
             SaveCachedPage(Device.Link.Kind, page);
             State.Error = "";
         }

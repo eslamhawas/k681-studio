@@ -113,23 +113,25 @@ public sealed partial class MainWindow : Window
         _device.Changed += OnDeviceChanged;
         SystemEvents.SessionEnding += OnSessionEnding;
 
+        KnobRouter.Current.SinglePressMutes = _settings.KnobSinglePressMutes;
+        KnobRouter.Current.AutoExitEnabled = _settings.KnobMediaAutoExit;
+        KnobRouter.Current.ModeTimeoutSeconds = _settings.KnobMediaTimeoutSeconds;
+        KnobRouter.Current.DoublePressWindowMs = _settings.KnobDoublePressWindowMs;
         if (_settings.KnobDoublePress)
-        {
-            KnobRouter.Current.SinglePressMutes = _settings.KnobSinglePressMutes;
             KnobRouter.Current.Start();
-        }
 
         RootGrid.Loaded += async (_, _) =>
         {
             try { TrayIcon.ForceCreate(); } catch (Exception ex) { App.LogCrash("Tray", ex); }
             try { EnsureFlyoutWindow(); } catch (Exception ex) { App.LogCrash("TrayFlyout prewarm", ex); }
+            if (_startMinimized && TrayIcon.IsCreated)
+                AppWindow.Hide();
             UpdateStatus();
-            await _device.InitializeAsync();
+            await _device.InitializeAsync(
+                adoptKeyboardConfig: ProfileService.Current.ActiveProfile is null);
             UpdateStatus();
             Navigate(_initialPage ?? "Dashboard");
             TrayFlyout.Refresh();
-            if (_startMinimized && TrayIcon.IsCreated)
-                AppWindow.Hide();
         };
 
         Closed += (_, _) =>

@@ -17,6 +17,7 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
         Loaded += OnLoaded;
         Loc.LanguageChanged += OnLanguageChanged;
+        VersionText.Text = $"v{typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.4.0"}";
         ApplyLanguage();
         _loading = true;
         LanguageBox.SelectedIndex = _settings.Language == "ar" ? 1 : 0;

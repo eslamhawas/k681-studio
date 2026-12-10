@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.4.0 — 2026-12-10
+
+### Added
+
+- Startup sync: when no profile is active, the app reads the keyboard's config page once at launch and adopts its lighting, effect and sleep settings. Over Bluetooth this happens after the first wake reconnect.
+- Stale-cache protection: if the startup read fails, the app shows a cached-settings warning and reads the keyboard once more before the first write. If that read also fails, the write is aborted instead of overwriting keyboard-side changes.
+- Media mode settings on the Knob page: an auto-exit switch, a configurable timeout (5–3600 seconds), and a configurable double-press window (150–600 ms).
+- A Restart watcher button for the knob hook.
+
+### Changed
+
+- The knob's low-level hook now runs on a dedicated above-normal thread with its own message loop. The callback no longer performs synchronous file I/O; logging is queued to the thread pool.
+- Media mode no longer has a hard-coded 45-second timeout unless auto-exit is enabled.
+- The Settings page version label is read from the assembly instead of a hard-coded value.
+
+### Fixed
+
+- Knob media mode is more reliable in normal fullscreen apps because a busy UI thread can no longer stall the hook callback and cause Windows to drop it.
+- Double-presses that are slightly slower than 300 ms can now be tuned with the double-press window setting.
+
+### Notes
+
+- Windows blocks low-level hooks and `SendInput` from a non-elevated app while an app running as administrator is in the foreground. Media mode therefore cannot run over elevated games; the Knob page documents this limitation.
+- Bluetooth config reads still run only once at startup when no profile is active, or on an explicit Refresh. There is no background polling.
+- Keymap, per-key colors, macros and music frames still require USB.
+- Windows-only in this release.
+
 ## 1.3.0 — 2026-12-08
 
 ### Added
