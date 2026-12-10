@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2 — 2026-12-10
+
+### Fixed
+
+- Brightness now uses the keyboard's real 0–4 range (five levels) instead of 0–9. This applies to the dashboard slider, the Lighting page, the tray brightness steppers and custom-mode brightness.
+- Config-page writes clamp brightness and slot light values to 0–4, so profiles or old cached pages cannot send an out-of-range level.
+- Battery status is now honest: the K681 PRO firmware does not expose a percentage to the host over USB, 2.4G or Bluetooth. The dashboard shows "Battery (Fn+Alt)" instead of a misleading value; Fn+Alt on the keyboard shows the level on the number row. The wired 0x87 reply (`03 00` on the test unit) is a status byte, not a percentage.
+
 ## 1.4.1 — 2026-12-10
 
 ### Fixed

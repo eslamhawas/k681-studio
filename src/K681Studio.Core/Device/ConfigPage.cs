@@ -4,7 +4,8 @@ public readonly record struct EffectSlot(byte Light, byte Packed)
 {
     public int Speed => (Packed >> 4) & 0x0F;
     public int Color => Packed & 0x0F;
-    public EffectSlot WithLight(byte light) => new(light, Packed);
+    public EffectSlot WithLight(byte light) => new(
+        (byte)Math.Clamp((int)light, ConfigPage.MinBrightness, ConfigPage.MaxBrightness), Packed);
     public EffectSlot WithSpeed(int speed) => new(Light, (byte)(((speed & 0x0F) << 4) | (Packed & 0x0F)));
     public EffectSlot WithColor(int color) => new(Light, (byte)((Packed & 0xF0) | (color & 0x0F)));
 }
@@ -23,6 +24,8 @@ public sealed class ConfigPage
     public const int OffsetTable = 0x3A;
     public const int OffsetCustomBrightness = 0x75;
     public const int SlotCount = 19;
+    public const int MinBrightness = 0;
+    public const int MaxBrightness = 4;
 
     private readonly byte[] _raw;
 
@@ -40,6 +43,17 @@ public sealed class ConfigPage
             _raw[^2] = 0x5A;
             _raw[^1] = 0xA5;
         }
+
+        // Normalize brightness from older profiles and cached pages. The
+        // firmware exposes five levels (0..4).
+        for (int i = 0; i < SlotCount; i++)
+        {
+            int off = OffsetTable + i * 2;
+            if (off + 1 < Length - 2 && _raw[off] > MaxBrightness)
+                _raw[off] = MaxBrightness;
+        }
+        if (_raw[OffsetCustomBrightness] > MaxBrightness)
+            _raw[OffsetCustomBrightness] = MaxBrightness;
     }
 
     public static ConfigPage From(ReadOnlySpan<byte> raw) => new(raw.ToArray());
@@ -51,7 +65,8 @@ public sealed class ConfigPage
     public bool CustomFlag => _raw[OffsetCustom] != 0;
     public int Effect => _raw[OffsetEffect];
     public int SleepHw => _raw[OffsetSleep];
-    public int CustomBrightness => _raw[OffsetCustomBrightness];
+    public int CustomBrightness =>
+        Math.Clamp((int)_raw[OffsetCustomBrightness], MinBrightness, MaxBrightness);
 
     public EffectSlot Slot(int oneBasedIndex)
     {
@@ -66,14 +81,15 @@ public sealed class ConfigPage
         int off = OffsetTable + (oneBasedIndex - 1) * 2;
         if (oneBasedIndex < 1 || off + 1 >= Length - 2)
             throw new ArgumentOutOfRangeException(nameof(oneBasedIndex));
-        _raw[off] = slot.Light;
+        _raw[off] = (byte)Math.Clamp((int)slot.Light, MinBrightness, MaxBrightness);
         _raw[off + 1] = slot.Packed;
     }
 
     public void SetEffect(int effect) => _raw[OffsetEffect] = (byte)effect;
     public void SetCustomFlag(bool value) => _raw[OffsetCustom] = (byte)(value ? 1 : 0);
     public void SetSleepHw(int value) => _raw[OffsetSleep] = (byte)value;
-    public void SetCustomBrightness(int value) => _raw[OffsetCustomBrightness] = (byte)Math.Clamp(value, 0, 255);
+    public void SetCustomBrightness(int value) =>
+        _raw[OffsetCustomBrightness] = (byte)Math.Clamp(value, MinBrightness, MaxBrightness);
 
     public (int Light, int Speed, int Color) CurrentLighting()
     {

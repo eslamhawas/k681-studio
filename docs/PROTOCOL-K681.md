@@ -60,6 +60,12 @@ does not answer while the keyboard is wired. ✅
 Wired identity: `03 00 00 00 00 BA` (6 bytes).
 2.4G identity: `03 00 00 00 00 BA 00 00 10 00` (10 bytes).
 
+Battery: the K681 PRO does not expose a host-readable percentage on this
+firmware. The wired `0x87` parameter `0x02` reply was `03 00` on the test
+unit while Fn+Alt showed 40-60%, and `0x4A` does not answer over 2.4G.
+Use Fn+Alt on the keyboard: the number row shows the level in 10% steps.
+The OEM `KB.ini` also ships with `ShowPower=0`.
+
 ## Config page (128 bytes)
 
 | Offset | Meaning |
@@ -71,8 +77,8 @@ Wired identity: `03 00 00 00 00 BA` (6 bytes).
 | `0x75` | custom-mode brightness |
 | `0x7E..0x7F` | `5A A5` marker |
 
-Each effect slot is `[light, (speed << 4) | color]`. The current effect uses
-slot `effect - 1`. `color` 0..6 = red/green/blue/yellow/magenta/cyan/white,
+Each effect slot is `[light, (speed << 4) | color]`. `light` is 0..4 (five
+brightness levels). The current effect uses slot `effect - 1`. `color` 0..6 = red/green/blue/yellow/magenta/cyan/white,
 7 = random.
 
 Sleep mapping measured from `KB.ini`:

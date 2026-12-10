@@ -96,7 +96,31 @@ public class ConfigPageTests
         page.SetCustomFlag(true);
         page.SetEffect(19);
         page.SetCustomBrightness(9);
-        Assert.Equal((9, 4, 7), page.CurrentLighting());
+        Assert.Equal(ConfigPage.MaxBrightness, page.CustomBrightness);
+        Assert.Equal((4, 4, 7), page.CurrentLighting());
+    }
+
+    [Fact]
+    public void Brightness_Clamps_To_Four()
+    {
+        var page = MakePage();
+        page.SetCustomBrightness(9);
+        Assert.Equal(4, page.CustomBrightness);
+
+        page.SetSlot(3, page.Slot(3).WithLight(9));
+        Assert.Equal(4, page.Slot(3).Light);
+
+        page.SetSlot(3, new EffectSlot(9, 0x47));
+        Assert.Equal(4, page.Slot(3).Light);
+
+        var raw = new byte[128];
+        raw[0x3A] = 9;
+        raw[0x75] = 9;
+        raw[0x7E] = 0x5A;
+        raw[0x7F] = 0xA5;
+        var normalized = ConfigPage.From(raw);
+        Assert.Equal(4, normalized.Slot(1).Light);
+        Assert.Equal(4, normalized.CustomBrightness);
     }
 
     [Fact]

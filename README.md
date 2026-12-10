@@ -8,7 +8,7 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.4.1 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.4.2 (Windows).** Linux support is planned via the Avalonia port.
 
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
@@ -80,10 +80,11 @@ Keep the original Redragon software installed for firmware updates and as a fall
 | --- | --- | --- | --- |
 | Read device / lighting / sleep | yes | yes | once at startup; manual refresh |
 | Change lighting or sleep | yes | yes | yes |
+| Battery percentage | not exposed | not exposed | not exposed |
 | Per-key RGB, keymap, macros | yes | read-only | no |
 | Music-reactive frames | yes | no | no |
 
-The 2.4G and Bluetooth firmware expose link state rather than a battery percentage. The UI leaves the battery blank instead of guessing. Bluetooth reads its config page once at startup when no profile is active, then keeps it cached. If it shows "Configuration not loaded" or a cached-settings warning, press Refresh once; if the keyboard is asleep, press a key first.
+The K681 PRO firmware does not report a battery percentage to the host over USB, 2.4G or Bluetooth. Use **Fn+Alt** on the keyboard: the number row shows the level in 10% steps. The UI leaves the battery blank and says "Battery (Fn+Alt)" instead of guessing; the wired 0x87 reply is a status byte, not a percentage. Bluetooth reads its config page once at startup when no profile is active, then keeps it cached. If it shows "Configuration not loaded" or a cached-settings warning, press Refresh once; if the keyboard is asleep, press a key first.
 
 ## Build
 
@@ -107,7 +108,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.4.1-win-x64
+  -o dist\K681Studio-1.4.2-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -123,8 +124,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.4.1 -m "K681 Studio 1.4.1"
-git push origin v1.4.1
+git tag -a v1.4.2 -m "K681 Studio 1.4.2"
+git push origin v1.4.2
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -155,11 +156,11 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.4.1. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.4.2. A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
 - Bluetooth reads its config page once at startup when no profile is active; a failed read leaves cached values until Refresh. If the page is missing, press Refresh once.
 - Media mode cannot run over apps that run as administrator because Windows UIPI blocks hooks and injected media keys from a non-elevated app.
-- The 2.4G and Bluetooth firmware do not expose a battery percentage.
+- The K681 PRO does not expose battery to the host over USB, 2.4G or Bluetooth. Use **Fn+Alt** on the keyboard to show the level on the number row.
 - The knob's long-press lighting mode is firmware-controlled; there is no mode guard yet.
 - Macro authoring is step-based; automatic recording is not implemented.
 - Firmware updates are intentionally not supported.

@@ -129,7 +129,7 @@ public sealed partial class LightingPage : Page
 
         var (light, speed, color) = page.CurrentLighting();
         _suppress = true;
-        BrightnessSlider.Value = Math.Clamp(light, 0, 9);
+        BrightnessSlider.Value = Math.Clamp(light, ConfigPage.MinBrightness, ConfigPage.MaxBrightness);
         SpeedSlider.Value = Math.Clamp(speed, 0, 4);
         BrightnessValue.Text = light.ToString();
         SpeedValue.Text = speed.ToString();

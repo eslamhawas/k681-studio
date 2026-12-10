@@ -199,7 +199,10 @@ public sealed partial class TrayFlyout : UserControl
     {
         var page = _device.Page;
         if (page is null) return;
-        int value = Math.Clamp(page.CurrentLighting().Light + delta, 0, 9);
+        int value = Math.Clamp(
+            page.CurrentLighting().Light + delta,
+            ConfigPage.MinBrightness,
+            ConfigPage.MaxBrightness);
         await RunAsync(() => _device.SetBrightnessFastAsync(value));
     }
 

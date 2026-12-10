@@ -54,8 +54,9 @@ public sealed class K681Device : IDisposable
             State.BatteryFlags = flags;
             if (Link.Kind == "wired")
             {
-                // The K681 wired power reply carries a status byte but only the
-                // documented flag bits make the percentage trustworthy.
+                // The K681 wired 0x87 reply is not a reliable percentage on
+                // this firmware (0x03 00 was observed while Fn+Alt showed
+                // 40-60%). Only trust the documented status bits.
                 if ((flags & 0x10) != 0)
                 {
                     State.BatteryPercent = pct;
@@ -282,7 +283,7 @@ public sealed class K681Device : IDisposable
     public void SetBrightness(int value)
     {
         var page = ReadPage();
-        value = Math.Clamp(value, 0, 9);
+        value = Math.Clamp(value, ConfigPage.MinBrightness, ConfigPage.MaxBrightness);
         if (page.CustomFlag || page.Effect == 19)
         {
             page.SetCustomBrightness(value);

@@ -85,7 +85,7 @@
                                     <TextBlock x:Name="BrightnessValue" HorizontalAlignment="Right" FontSize="12"
                                                Foreground="{ThemeResource AppTextSecondaryBrush}" />
                                 </Grid>
-                                <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="9" StepFrequency="1"
+                                <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="4" StepFrequency="1"
                                         ValueChanged="BrightnessSlider_ValueChanged" />
                                 <Grid>
                                     <TextBlock x:Name="SpeedLabel" Text="Speed" Style="{StaticResource SectionTitleTextStyle}" FontSize="14" />
