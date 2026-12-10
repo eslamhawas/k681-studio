@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.1 — 2026-12-10
+
+### Fixed
+
+- Reopening the main window from the notification area now reads the keyboard config once when no profile is active, so settings changed with the keyboard's own shortcuts are reflected immediately.
+- Focus changes and closing to the tray mark the cached page stale. The next app action reads the keyboard before writing, so it cannot overwrite changes made while the app was in the background.
+- The tray flyout's first quick action after the window is hidden also reads the keyboard first.
+
+### Notes
+
+- Same device and Bluetooth limitations as 1.4.0.
+- The focus guard adds one page read before the first write after a focus change; it is not background polling.
+
 ## 1.4.0 — 2026-12-10
 
 ### Added

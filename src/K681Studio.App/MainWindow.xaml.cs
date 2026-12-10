@@ -23,6 +23,7 @@ public sealed partial class MainWindow : Window
     private readonly bool _startMinimized;
     private string _currentTag = "Dashboard";
     private bool _forceExit;
+    private bool _hiddenToTray;
     private DispatcherQueueTimer? _trayClickTimer;
     private System.Drawing.Point _trayClickPoint;
     private TrayFlyoutWindow? _flyoutWindow;
@@ -70,8 +71,10 @@ public sealed partial class MainWindow : Window
 
         AppWindow.Resize(new SizeInt32(1280, 820));
         RootGrid.SizeChanged += (_, _) => UpdateTitleBarInset();
-        Activated += (_, _) =>
+        Activated += (_, e) =>
         {
+            if (e.WindowActivationState == WindowActivationState.Deactivated)
+                _device.MarkPageStale();
             UpdateTitleBarInset();
             _ = _device.TryReconnectIfIdleAsync();
         };
@@ -125,7 +128,10 @@ public sealed partial class MainWindow : Window
             try { TrayIcon.ForceCreate(); } catch (Exception ex) { App.LogCrash("Tray", ex); }
             try { EnsureFlyoutWindow(); } catch (Exception ex) { App.LogCrash("TrayFlyout prewarm", ex); }
             if (_startMinimized && TrayIcon.IsCreated)
+            {
+                _hiddenToTray = true;
                 AppWindow.Hide();
+            }
             UpdateStatus();
             await _device.InitializeAsync(
                 adoptKeyboardConfig: ProfileService.Current.ActiveProfile is null);
@@ -157,6 +163,8 @@ public sealed partial class MainWindow : Window
         if (_settings.CloseToTray && TrayIcon.IsCreated)
         {
             args.Cancel = true;
+            _hiddenToTray = true;
+            _device.MarkPageStale();
             AppWindow.Hide();
             if (!_settings.TrayCloseHintShown)
             {
@@ -171,12 +179,19 @@ public sealed partial class MainWindow : Window
 
     private void ShowFromTray()
     {
+        bool wasHidden = _hiddenToTray;
+        _hiddenToTray = false;
         try
         {
             AppWindow.Show();
             Activate();
         }
         catch { }
+
+        // Reopening the window is an explicit sync point: the keyboard may
+        // have changed while the app was in the tray. Only one page read.
+        if (wasHidden && !_device.IsReading && ProfileService.Current.ActiveProfile is null)
+            _ = _device.RefreshAsync(force: true, fast: true);
     }
 
     private void OnMediaModeChanged(bool active)
@@ -276,6 +291,8 @@ public sealed partial class MainWindow : Window
         try
         {
             EnsureFlyoutWindow();
+            if (_hiddenToTray)
+                _device.MarkPageStale();
             TrayFlyout.Refresh();
             _flyoutWindow!.ShowAt(point);
             _ = RetryBluetoothWakeAsync();
