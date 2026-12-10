@@ -8,7 +8,7 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.4.0 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.4.1 (Windows).** Linux support is planned via the Avalonia port.
 
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
@@ -47,7 +47,7 @@ Windows blocks low-level hooks and injected media keys from a non-elevated app w
 App-level profiles store lighting, keymap, per-key colors and macros. The notification-area flyout gives you the active profile, lighting on/off and next effect, brightness and speed, media mode, Open, Settings and Exit. Single left click toggles it, right click opens it, and double left click opens the app. Quick actions keep the flyout open. It works over USB, 2.4G and Bluetooth; Bluetooth supports lighting and sleep, while keymap, per-key colors, macros and music frames require USB.
 
 **Startup and window behavior**
-Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons. When no profile is active, the app reads the keyboard's current lighting and sleep settings once at startup, so changes made with the keyboard's own shortcuts are not overwritten. If that read fails, the app warns and reads again before the first write. The app does not poll or read the keyboard in the background, so the keyboard's own sleep timer can take effect.
+Optional Start with Windows, optional Start minimized to tray, and a close button that minimizes to the notification area instead of quitting. A single-instance guard prevents duplicate tray icons. When no profile is active, the app reads the keyboard's current lighting and sleep settings once at startup, so changes made with the keyboard's own shortcuts are not overwritten. Reopening the window from the tray also reads once, and losing focus marks the cached page stale so the next app action reads before writing. If a read fails, the app warns and reads again before the first write. The app does not poll or read the keyboard in the background, so the keyboard's own sleep timer can take effect.
 
 **Device and safety**
 Wired and 2.4G detection, battery state when the firmware exposes it, automatic snapshots before writes, read-back verification, and automatic restore on a rejected write. English and Arabic RTL interfaces, light/dark themes, the tray flyout and close-to-tray.
@@ -107,7 +107,7 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.4.0-win-x64
+  -o dist\K681Studio-1.4.1-win-x64
 ```
 
 The protocol probe is a separate diagnostic tool:
@@ -123,8 +123,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.4.0 -m "K681 Studio 1.4.0"
-git push origin v1.4.0
+git tag -a v1.4.1 -m "K681 Studio 1.4.1"
+git push origin v1.4.1
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -155,7 +155,7 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.4.0. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.4.1. A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
 - Bluetooth reads its config page once at startup when no profile is active; a failed read leaves cached values until Refresh. If the page is missing, press Refresh once.
 - Media mode cannot run over apps that run as administrator because Windows UIPI blocks hooks and injected media keys from a non-elevated app.

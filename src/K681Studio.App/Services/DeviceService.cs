@@ -58,6 +58,17 @@ public sealed class DeviceService : INotifyPropertyChanged
             EnterDemo();
     }
 
+    /// <summary>
+    /// Marks the cached page as possibly stale after the window loses focus
+    /// or is hidden. The next write reads the keyboard first, so app actions
+    /// cannot overwrite changes made with the keyboard's own shortcuts.
+    /// </summary>
+    public void MarkPageStale()
+    {
+        if (!IsDemo && Device is not null)
+            PageIsFresh = false;
+    }
+
     public async Task<bool> TryConnectAsync(bool onlyIfDisconnected = false)
     {
         await _gate.WaitAsync();
