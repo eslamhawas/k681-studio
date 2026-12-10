@@ -23,15 +23,15 @@
                                 <FontIcon Glyph="&#xE7AD;" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </Border>
-                        <TextBlock Text="K681 rotary knob" HorizontalAlignment="Center" FontWeight="SemiBold" />
-                        <TextBlock Text="Press = mute by default" HorizontalAlignment="Center" Opacity="0.6" FontSize="12" />
+                        <TextBlock x:Name="RotaryTitle" Text="K681 rotary knob" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                        <TextBlock x:Name="PressMuteText" Text="Press = mute by default" HorizontalAlignment="Center" Opacity="0.6" FontSize="12" />
                     </StackPanel>
                 </Border>
                 <StackPanel Grid.Column="1" Spacing="14">
                     <Border Style="{StaticResource CardBorderStyle}">
                         <StackPanel Spacing="12">
                             <Grid>
-                                <TextBlock Text="Knob gestures" Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock x:Name="GesturesTitle" Text="Knob gestures" Style="{StaticResource SectionTitleTextStyle}" />
                                 <TextBlock x:Name="RouterStatus" HorizontalAlignment="Right" FontSize="11"
                                            Foreground="{ThemeResource AppTextSecondaryBrush}" />
                             </Grid>
@@ -39,6 +39,32 @@
                                           Toggled="DoublePressToggle_Toggled" />
                             <ToggleSwitch x:Name="SinglePressToggle" Header="Single press mutes in normal mode"
                                           Toggled="SinglePressToggle_Toggled" />
+                            <ToggleSwitch x:Name="AutoExitToggle" Header="Auto-exit media mode"
+                                          Toggled="AutoExitToggle_Toggled" />
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TimeoutLabel" VerticalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" Text="Auto-exit after (seconds)" />
+                                <NumberBox x:Name="TimeoutBox" Grid.Column="1" Width="132" Minimum="5" Maximum="3600"
+                                           SmallChange="5" LargeChange="30" SpinButtonPlacementMode="Compact"
+                                           FlowDirection="LeftToRight" ValueChanged="TimeoutBox_ValueChanged" />
+                            </Grid>
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="DoubleWindowLabel" VerticalAlignment="Center"
+                                           Style="{StaticResource CaptionTextStyle}" Text="Double-press window (ms)" />
+                                <NumberBox x:Name="DoubleWindowBox" Grid.Column="1" Width="132" Minimum="150" Maximum="600"
+                                           SmallChange="25" LargeChange="50" SpinButtonPlacementMode="Compact"
+                                           FlowDirection="LeftToRight" ValueChanged="DoubleWindowBox_ValueChanged" />
+                            </Grid>
+                            <TextBlock x:Name="AutoExitHint" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="When auto-exit is off, media mode stays active until you exit it." />
                             <Grid ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -49,17 +75,22 @@
                                 <Button x:Name="MediaModeButton" Grid.Column="1" Content="Enter media mode"
                                         Style="{StaticResource SecondaryButtonStyle}" Click="MediaModeButton_Click" />
                             </Grid>
+                            <Button x:Name="RestartButton" Content="Restart watcher"
+                                    Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"
+                                    Click="RestartButton_Click" />
                             <TextBlock x:Name="GestureNote" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
                                        Text="Normal: click mutes, double-click enters media mode. Media mode: click plays/pauses, turn right = next, turn left = previous, double-click exits. The watcher runs only while the app is open." />
+                            <TextBlock x:Name="ElevatedNote" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap"
+                                       Text="Windows blocks media mode while an app running as administrator is in the foreground." />
                         </StackPanel>
                     </Border>
 
                     <Border Style="{StaticResource CardBorderStyle}">
                         <StackPanel Spacing="10">
-                            <TextBlock Text="What works" Style="{StaticResource SectionTitleTextStyle}" />
-                            <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionTextStyle}"
+                            <TextBlock x:Name="WhatWorksTitle" Text="What works" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock x:Name="WhatWorksText" TextWrapping="Wrap" Style="{StaticResource CaptionTextStyle}"
                                        Text="The knob press is matrix slot 90 and can be remapped like any other key. Rotation is executed inside the keyboard firmware and is not exposed as a remappable record on this revision." />
-                            <Button Content="Open keymap" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left"
+                            <Button x:Name="OpenKeymapButton" Content="Open keymap" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left"
                                     Click="OpenKeymap_Click" />
                         </StackPanel>
                     </Border>
