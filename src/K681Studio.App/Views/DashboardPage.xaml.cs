@@ -87,7 +87,7 @@ public sealed partial class DashboardPage : Page
 
             var (light, speed, color) = page.CurrentLighting();
             _suppressBrightness = true;
-            BrightnessSlider.Value = Math.Clamp(light, 0, 9);
+            BrightnessSlider.Value = Math.Clamp(light, ConfigPage.MinBrightness, ConfigPage.MaxBrightness);
             _suppressBrightness = false;
             BrightnessText.Text = light.ToString();
 
@@ -116,16 +116,29 @@ public sealed partial class DashboardPage : Page
         {
             BatteryRing.IsActive = false;
             BatteryPercentText.Text = "—";
-            BatteryCaptionText.Text = Loc.T("common.battery");
+            BatteryCaptionText.Text = connected
+                ? (Loc.IsArabic ? "البطارية · Fn+Alt" : "Battery · Fn+Alt")
+                : Loc.T("common.battery");
         }
+
+        ToolTipService.SetToolTip(BatteryRing,
+            connected && state.BatteryPercent < 0
+                ? (Loc.IsArabic
+                    ? "لوحة المفاتيح لا ترسل نسبة البطارية. اضغط Fn+Alt لعرضها على الصف الرقمي."
+                    : "This keyboard does not report battery to the PC. Press Fn+Alt to show it on the number row.")
+                : null);
 
         PowerStateText.Text = state.PowerSource switch
         {
             "charging" => Loc.IsArabic ? "قيد الشحن" : "Charging",
             "battery" => Loc.IsArabic ? "بطارية" : "Battery",
             "usb" => Loc.IsArabic ? "USB" : "USB powered",
-            "bluetooth" => Loc.IsArabic ? "بلوتوث (البطارية غير متاحة)" : "Bluetooth (battery hidden by firmware)",
-            "wireless-link" => Loc.IsArabic ? "وصلة لاسلكية" : "2.4G link (battery hidden by firmware)",
+            "bluetooth" => Loc.IsArabic
+                ? "بلوتوث (البطارية غير متاحة؛ استخدم Fn+Alt)"
+                : "Bluetooth (battery not reported; use Fn+Alt)",
+            "wireless-link" => Loc.IsArabic
+                ? "وصلة 2.4G (البطارية غير متاحة؛ استخدم Fn+Alt)"
+                : "2.4G link (battery not reported; use Fn+Alt)",
             "demo" => Loc.IsArabic ? "وضع العرض" : "Demo mode",
             _ => "—",
         };

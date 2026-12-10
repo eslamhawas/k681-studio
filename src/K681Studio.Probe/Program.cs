@@ -118,7 +118,7 @@ if (scan && link.Kind == "wireless")
 {
     Console.WriteLine();
     Console.WriteLine("wireless diagnostic reads:");
-    foreach (byte cmd in new byte[] { 0x43, 0x49, 0x48, 0x45, 0x46, 0x47, 0x40 })
+    foreach (byte cmd in new byte[] { 0x43, 0x49, 0x48, 0x45, 0x46, 0x47, 0x40, 0x4A })
     {
         var data = TryRead(link, cmd);
         Console.WriteLine($"  cmd 0x{cmd:X2}: {data.Length} bytes{(data.Length > 0 ? " — " + Convert.ToHexString(data.AsSpan(0, Math.Min(32, data.Length))) : "")}");

@@ -56,8 +56,8 @@ public sealed partial class SettingsPage : Page
             : _device.IsDemo
                 ? "Battery: demo mode."
                 : _device.State.IsBluetooth && page is null
-                    ? "Battery: not exposed over Bluetooth. Press a key on the keyboard, then reconnect."
-                    : "Battery: not exposed over the current link.";
+                    ? "Battery: not reported over Bluetooth. Press a key, reconnect, or use Fn+Alt on the keyboard."
+                    : "Battery: not reported over the current link. Use Fn+Alt on the keyboard to see the level.";
         if (page is null) return;
 
         int idx = Array.IndexOf(_device.Profile.SleepHwValues, page.SleepHw);

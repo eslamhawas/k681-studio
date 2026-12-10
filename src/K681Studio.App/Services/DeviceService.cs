@@ -467,7 +467,7 @@ public sealed class DeviceService : INotifyPropertyChanged
 
     private static void MutateBrightness(ConfigPage page, int value)
     {
-        value = Math.Clamp(value, 0, 9);
+        value = Math.Clamp(value, ConfigPage.MinBrightness, ConfigPage.MaxBrightness);
         if (page.CustomFlag || page.Effect == 19)
         {
             page.SetCustomBrightness(value);
