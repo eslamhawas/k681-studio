@@ -148,6 +148,11 @@ public sealed class ProfileService
         if (!string.IsNullOrWhiteSpace(profile.Page))
         {
             var page = ConfigPage.From(Convert.FromBase64String(profile.Page));
+            // Effects 6 (Rainbow_wheel), 14 (Retinue scanning) and 18 (Rotating
+            // storm) are absent from the OEM effect list and leave the K681 PRO
+            // dark. Fall back to a nearby supported effect for older profiles.
+            if (!page.CustomFlag && page.Effect is 6 or 14 or 18)
+                page.SetEffect(page.Effect == 6 ? 3 : page.Effect == 14 ? 13 : 17);
             await device.WritePageAsync(page);
             lighting = true;
         }

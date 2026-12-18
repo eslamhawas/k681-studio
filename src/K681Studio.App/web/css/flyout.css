@@ -21,9 +21,7 @@ body.flyout-body {
   gap: 9px;
   color: var(--text);
   font-family: var(--font-ui);
-  background:
-    repeating-linear-gradient(45deg, rgba(238, 232, 216, .02) 0 1px, transparent 1px 8px),
-    linear-gradient(180deg, var(--bg-2), var(--bg));
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
   border: 1px solid var(--line);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
 }
@@ -38,11 +36,11 @@ body.flyout-body {
 }
 .fl-mark {
   width: 34px; height: 34px; flex: none; border-radius: 10px;
-  background: var(--accent); color: var(--accent-contrast);
-  display: grid; place-items: center;
-  box-shadow: 0 8px 18px -10px rgba(232, 106, 51, .65);
+  background: var(--brand); color: var(--accent-contrast);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 8px 18px -10px rgba(225, 6, 0, .45);
 }
-.fl-mark svg { width: 26px; height: 26px; }
+.fl-mark svg, .fl-mark .brand-dragon { width: 30px; height: 30px; }
 .fl-head-main { flex: 1 1 auto; min-width: 0; }
 .fl-title { font-size: var(--fs-13); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
 .fl-device {
@@ -117,7 +115,7 @@ body.flyout-body {
 .fl-notice {
   display: flex; align-items: flex-start; gap: 7px;
   padding: 8px 10px; border-radius: 8px; font-size: 11px; line-height: 1.45;
-  border: 1px solid rgba(227, 178, 60, .4); background: rgba(227, 178, 60, .08); color: var(--text-2);
+  border: 1px solid rgba(227, 179, 65, .4); background: rgba(227, 179, 65, .08); color: var(--text-2);
 }
 .fl-notice .icon { width: 14px; height: 14px; flex: none; color: var(--warning); margin-top: 1px; }
 .fl-notice:empty { display: none; }

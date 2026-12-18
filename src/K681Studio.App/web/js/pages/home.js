@@ -62,6 +62,10 @@ function update(state) {
   paint(state);
 }
 
+function currentPageUi(page) {
+  return page ? effectUi(page) : 20;
+}
+
 function syncDrafts(state) {
   const page = state.device.page;
   if (draftBrightness !== null && (!page || page.brightness === draftBrightness)) draftBrightness = null;
@@ -71,8 +75,7 @@ function syncDrafts(state) {
 function render(state) {
   rendered = true;
   const page = state.device.page;
-  if (page && page.effect !== 0) lastNonZeroUi = page.custom ? 19 : page.effect;
-  else if (page && page.custom) lastNonZeroUi = 19;
+  if (page && currentPageUi(page) !== 20) lastNonZeroUi = currentPageUi(page);
 
   root.innerHTML = `
     <div class="page-head">
@@ -363,10 +366,11 @@ function paint(state) {
   const light = page ? clamp(draftBrightness ?? page.brightness ?? 0, 0, 4) : 0;
   const speed = page ? clamp(draftSpeed ?? page.speed ?? 0, 0, 4) : 0;
   const custom = !!page?.custom;
-  const off = !page || (page.effect === 0 && !custom);
-  if (page && !off) lastNonZeroUi = custom ? 19 : page.effect;
+  const ui = currentPageUi(page);
+  const off = !page || ui === 20;
+  if (page && !off) lastNonZeroUi = ui;
 
-  const formattedEffect = off ? t('home.effectOff') : effectDisplay(state, custom ? 19 : page.effect);
+  const formattedEffect = off ? t('home.effectOff') : effectDisplay(state, ui);
   els.effectName.textContent = formattedEffect;
   els.effectNameQuick.textContent = formattedEffect;
   els.effectTag.textContent = off ? t('common.off') : linkLabel(state);
@@ -444,8 +448,14 @@ function paint(state) {
   els.truthDotConfig.className = `dot ${d.isDemo ? 'dot--warning' : (configReady && d.pageFresh ? 'dot--success' : (configReady || d.isReading ? 'dot--warning' : ''))}`;
 
   // Keyboard + wash
-  const showColors = custom && Array.isArray(d.rgb);
-  kb.setColors(showColors ? d.rgb : null, showColors);
+  kb.setLightingEffect({
+    effect: page ? ui : 20,
+    brightness: light,
+    speed,
+    color: page ? page.color : 7,
+    rgb: d.rgb,
+    palette: state.profile.colors,
+  });
   const previewState = page ? {
     ...state,
     device: { ...d, page: { ...page, brightness: light, speed } },
@@ -462,7 +472,8 @@ async function setLightingOn(on) {
   try {
     let ui;
     if (on) {
-      if (page.effect !== 0) ui = page.custom ? 19 : page.effect;
+      const currentUi = currentPageUi(page);
+      if (currentUi !== 20) ui = currentUi;
       else {
         ui = lastNonZeroUi;
         if (ui === 19 && !Array.isArray(current.device.rgb)) {

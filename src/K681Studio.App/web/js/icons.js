@@ -49,11 +49,7 @@ export function icon(name, cls = 'icon') {
 }
 
 export function brandMark() {
-  return `<svg viewBox="0 0 32 32" aria-hidden="true">
-    <rect x="2" y="2" width="28" height="28" rx="8" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 2.4"/>
-    <path d="M10.5 7.5v17M10.5 16l9-8.5M10.5 16l9 8.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M6 10.5c2 1.2 4.5 1.2 6.5 0M19.5 21.5c2-1.2 4.2-1.2 6 0" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>
-  </svg>`;
+  return `<img class="brand-dragon" src="assets/dragon-mark.png" alt="" draggable="false" />`;
 }
 
 export function iconNameForPage(page) {

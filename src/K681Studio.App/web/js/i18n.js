@@ -158,6 +158,7 @@ const STRINGS = {
   ],
   'lighting.effects': ['Effects', 'التأثيرات'],
   'lighting.preview': ['Live preview', 'معاينة مباشرة'],
+  'lighting.effectCustom': ['Self-define', 'مخصص'],
   'lighting.effectCustomDesc': ['Per-key custom colors', 'ألوان مخصصة لكل مفتاح'],
   'lighting.effectOffDesc': ['Lighting off', 'إيقاف الإضاءة'],
   'lighting.effectFirmware': ['Firmware effect {n}', 'تأثير الجهاز {n}'],

@@ -916,8 +916,9 @@ public sealed class WebBridge
         if (page is not null)
         {
             bool custom = page.CustomFlag || page.Effect == 19;
+            bool supported = custom || page.Effect == 0 || IsOemEffect(page.Effect);
             var (light, speed, color) = page.CurrentLighting();
-            int ui = custom ? 19 : page.Effect == 0 ? 20 : page.Effect;
+            int ui = custom ? 19 : supported && page.Effect != 0 ? page.Effect : 20;
             int sleepIndex = Array.IndexOf(p.SleepHwValues, page.SleepHw);
             pageDto = new
             {
@@ -926,7 +927,7 @@ public sealed class WebBridge
                 effectUi = ui,
                 effectName = custom
                     ? "Self-define"
-                    : page.Effect == 0
+                    : ui == 20
                         ? "Off"
                         : p.EffectByUi(page.Effect)?.Name.Replace('_', ' ') ?? $"Effect {page.Effect}",
                 brightness = light,
@@ -991,7 +992,7 @@ public sealed class WebBridge
                     w = k.W,
                     h = k.H,
                 }).ToArray(),
-                effects = p.Effects.OrderBy(e => e.Ui).Select(e => new
+                effects = p.Effects.Where(e => IsOemEffect(e.Ui)).OrderBy(e => e.Ui).Select(e => new
                 {
                     ui = e.Ui,
                     name = e.Name.Replace('_', ' '),
@@ -1070,6 +1071,15 @@ public sealed class WebBridge
         };
     }
 
+    /// <summary>
+    /// Effects exposed by the original Redragon K681MG-RGB-PRO light-effect list.
+    /// Rainbow_wheel (6), Retinue scanning (14) and Rotating storm (18) exist only
+    /// in the shared KB.ini table and are not selectable in the OEM software; the
+    /// firmware leaves the lighting off when those codes are written.
+    /// </summary>
+    private static bool IsOemEffect(int ui) => ui is
+        1 or 2 or 3 or 4 or 5 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 15 or 16 or 17 or 19 or 20;
+
     private static string EffectAccent(int ui) => ui switch
     {
         1 => "#FF3B30",
@@ -1090,7 +1100,7 @@ public sealed class WebBridge
         16 => "#5E5CE6",
         17 => "#FF375F",
         18 => "#FF9F0A",
-        19 => "#E86A33",
+        19 => "#F05252",
         _ => "#5B6472",
     };
 

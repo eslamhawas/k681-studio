@@ -4,14 +4,17 @@
 
 ### Added
 
-- New "Woven Desk" interface, rebuilt as a WebView2 web UI (HTML/CSS/JS) inside the existing WinUI 3 host and C# device backend:
-  - Device home with a live keyboard stage on a stitched woven mat; a single soft light wash follows the keyboard's real lighting color and brightness.
+- New "Dragon's Desk" interface, rebuilt as a WebView2 web UI (HTML/CSS/JS) inside the existing WinUI 3 host and C# device backend:
+  - Device home with a live keyboard on a clean dark graphite stage; a single soft light wash follows the keyboard's real lighting color and brightness.
   - Quick controls for lighting on/off, next effect, brightness 0–4, speed 0–4, media mode, sleep timer and profile save.
   - Redesigned Lighting, Per-key painting, Keymap, Macros, Knob, Music reactive, Profiles and Settings pages with the same device behavior and capability truth.
   - Profile and configuration values are now shown with real units, link capability and live/cached status beside the controls.
 - New WebView2 tray flyout that keeps its card height in sync with the UI, with profile switching, lighting on/off/next, brightness and speed steppers, media mode, Open, Settings and Exit.
-- New woven K brand mark and matching multi-size app/tray icon; the old dragon mark is replaced.
-- Restyled media-mode OSD: olive-charcoal woven card with a stitched rule; active media mode shows the thread-orange music badge, inactive shows pause bars.
+- Restored and refreshed dragon crest: the user-supplied dragon emblem is keyed to a white transparent mark and composed into a multi-size app/tray icon on a dragon-red tile.
+- Restyled media-mode OSD: neutral graphite card; active media mode shows a Dragon Crest Red badge with a white double note, inactive shows pause bars.
+- Accurate white/mint K681 75% keyboard renderer on the stage: expanded keycaps with printed main/shifted legends, recessed deck, status dots and metallic knob. Lighting is drawn as an under-key LED layer behind the caps (never by filling the keycaps) and animates representative frames for every supported effect, the per-key RGB table and live music frames.
+- Effect list now matches the original Redragon software exactly (17 entries): the three table-only entries not defined by the OEM UI — Rainbow_wheel (6), Retinue scanning (14) and Rotating storm (18) — are no longer offered; existing profiles that captured them fall back to a supported effect.
+- Neutral obsidian/graphite palette with dragon-red accents (`#f05252` dark / `#c92a2a` light) and a restored dragon identity; the earlier woven-desk experiment, olive/linen colors, stitched rules and textile textures were removed based on user review.
 - Bundled Archivo variable and Noto Sans Arabic variable fonts (SIL Open Font License, license files included in `web/fonts`).
 - First-class English and Arabic RTL layouts and light/dark themes across all nine pages, the flyout and empty/loading/error states.
 

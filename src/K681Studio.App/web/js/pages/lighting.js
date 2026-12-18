@@ -256,12 +256,12 @@ function paint(state) {
   const d = state.device;
   const page = d.page;
   const canEdit = ready(state);
-  const custom = !!page?.custom;
-  const off = !page || (page.effect === 0 && !custom);
   const light = page ? clamp(draftBrightness ?? page.brightness ?? 0, 0, 4) : 0;
   const speed = page ? clamp(draftSpeed ?? page.speed ?? 0, 0, 4) : 0;
   const color = page ? clamp(draftColor ?? page.color ?? 0, 0, 7) : 0;
   const ui = page ? effectUi({ ...page, color }) : 20;
+  const custom = ui === 19;
+  const off = !page || ui === 20;
 
   // Effects
   $$('.effect-row', els.effects).forEach((row) => {
@@ -276,7 +276,7 @@ function paint(state) {
   const effectName = !page ? t('lighting.notReady')
     : ui === 19 ? t('lighting.effectCustom')
       : ui === 20 ? t('home.effectOff')
-        : (state.profile.effects.find((e) => e.ui === page.effect)?.name || `Effect ${page.effect}`);
+        : (state.profile.effects.find((e) => e.ui === ui)?.name || `Effect ${ui}`);
   els.previewTag.textContent = !page ? '—' : linkLabel(state);
   els.previewTag.classList.toggle('tag--accent', !!page && !off);
   els.metaBrightness.textContent = page ? `${light} / 4` : '—';
@@ -326,8 +326,14 @@ function paint(state) {
   els.colorHint.classList.toggle('ltr', !!page && !custom);
 
   // Keyboard
-  const showColors = custom && Array.isArray(d.rgb);
-  kb.setColors(showColors ? d.rgb : null, showColors);
+  kb.setLightingEffect({
+    effect: ui,
+    brightness: light,
+    speed,
+    color,
+    rgb: d.rgb,
+    palette: state.profile.colors,
+  });
   const previewState = page ? {
     ...state,
     device: { ...d, page: { ...page, brightness: light, speed, color, custom } },

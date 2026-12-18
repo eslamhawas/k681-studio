@@ -1,41 +1,54 @@
 ---
 name: K681 Studio
-description: Woven Desk — a warm woven desk surface that catches the keyboard's real light.
+description: Dragon's Desk — an obsidian-and-silver desktop with dragon-red accents, a restored dragon crest and a realistic white/mint keyboard lit from beneath the keycaps.
 colors:
-  olive-charcoal: "#11140f"
-  olive-charcoal-raised: "#151a13"
-  rail-olive: "#141811"
-  panel-olive: "#1a2018"
-  panel-olive-raised: "#222a20"
-  panel-olive-active: "#2b3529"
-  hairline-olive: "#313d31"
-  hairline-olive-soft: "#253024"
-  linen: "#eee8d8"
-  linen-secondary: "#bdb9a5"
-  linen-muted: "#928f7c"
-  thread-orange: "#e86a33"
-  thread-orange-hover: "#f47e48"
-  thread-orange-soft: "rgba(232, 106, 51, 0.14)"
-  espresso-ink: "#1b0e06"
-  moss-green: "#a7c957"
-  loom-yellow: "#e3b23c"
-  brick-red: "#ee7668"
-  sky-thread: "#8fb2bf"
-  linen-field-light: "#ede7d9"
-  panel-linen-light: "#f7f2e8"
-  panel-linen-raised-light: "#efe8da"
-  panel-linen-active-light: "#e4dbc9"
-  hairline-linen-light: "#d0c5b1"
-  ink: "#1b2018"
-  ink-secondary: "#565b4c"
-  ink-muted: "#666a5a"
-  thread-orange-light: "#ad4113"
-  thread-orange-hover-light: "#973710"
-  espresso-ink-light: "#fff8f0"
-  mat-olive: "#1a2017"
-  mat-olive-deep: "#12170f"
-  key-olive: "#283126"
-  key-olive-deep: "#1e261c"
+  obsidian: "#0d0e11"
+  slate-deep: "#111317"
+  rail-graphite: "#101216"
+  panel-graphite: "#16181d"
+  raised-graphite: "#1e2128"
+  active-graphite: "#282c35"
+  hairline-steel: "#343945"
+  hairline-soft: "#252933"
+  silver-white: "#eef0f4"
+  silver: "#b9bfcc"
+  steel-silver: "#8a92a3"
+  dragon-red: "#f05252"
+  ember-hover: "#ff6b6b"
+  crimson-soft: "rgba(240, 82, 82, 0.14)"
+  deep-ember-ink: "#1a0707"
+  dragon-crest-red: "#e10600"
+  ember-green: "#7bd88f"
+  brass-amber: "#e3b341"
+  warning-coral: "#ff7b72"
+  warning-coral-soft: "rgba(255, 123, 114, 0.12)"
+  signal-blue: "#79c0ff"
+  focus-coral: "#ff9a9a"
+  scroll-steel: "#3f4552"
+  cloud-field: "#f1f2f4"
+  cloud-deep: "#e9ebef"
+  cloud-rail: "#eceef2"
+  pure-panel: "#ffffff"
+  cloud-raised: "#f3f4f6"
+  cloud-active: "#e7e9ee"
+  hairline-cloud: "#d3d7df"
+  hairline-cloud-soft: "#e4e7ed"
+  ink: "#171a1f"
+  ink-secondary: "#4d535e"
+  ink-muted: "#636a76"
+  dragon-red-light: "#c92a2a"
+  dragon-red-light-hover: "#a81f1f"
+  stage-graphite: "#15171c"
+  stage-deep: "#0e1014"
+  keycap-white: "#ffffff"
+  keycap-mint: "#eef3ef"
+  keycap-mint-deep: "#dfe9e2"
+  keycap-wall: "#b6c5ba"
+  keycap-legend: "#26372c"
+  keycap-shift: "#5f7468"
+  case-white: "#fcfefc"
+  case-mint: "#dae4dc"
+  deck-mint: "#d5e0d7"
 typography:
   display:
     fontFamily: "Archivo, Noto Sans Arabic, Segoe UI, system-ui, sans-serif"
@@ -87,99 +100,103 @@ spacing:
   "8": "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.thread-orange}"
-    textColor: "{colors.espresso-ink}"
+    backgroundColor: "{colors.dragon-red}"
+    textColor: "{colors.deep-ember-ink}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "34px"
     typography: "{typography.label}"
   button-primary-hover:
-    backgroundColor: "{colors.thread-orange-hover}"
+    backgroundColor: "{colors.ember-hover}"
   button-secondary:
-    backgroundColor: "{colors.panel-olive-raised}"
-    textColor: "{colors.linen}"
+    backgroundColor: "{colors.raised-graphite}"
+    textColor: "{colors.silver-white}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "34px"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.linen-secondary}"
+    textColor: "{colors.silver}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "34px"
   input:
-    backgroundColor: "{colors.panel-olive-raised}"
-    textColor: "{colors.linen}"
+    backgroundColor: "{colors.raised-graphite}"
+    textColor: "{colors.silver-white}"
     rounded: "{rounded.md}"
     padding: "6px 10px"
     height: "34px"
   panel:
-    backgroundColor: "{colors.panel-olive}"
-    textColor: "{colors.linen}"
+    backgroundColor: "{colors.panel-graphite}"
+    textColor: "{colors.silver-white}"
     rounded: "{rounded.lg}"
     padding: "18px"
   nav-item-active:
-    backgroundColor: "{colors.thread-orange-soft}"
-    textColor: "{colors.linen}"
+    backgroundColor: "{colors.crimson-soft}"
+    textColor: "{colors.silver-white}"
     rounded: "{rounded.md}"
     padding: "0 9px"
     height: "36px"
   tag-accent:
-    backgroundColor: "{colors.thread-orange-soft}"
-    textColor: "{colors.thread-orange}"
+    backgroundColor: "{colors.crimson-soft}"
+    textColor: "{colors.dragon-red}"
     rounded: "{rounded.sm}"
     padding: "3px 8px"
-  woven-mat:
-    backgroundColor: "{colors.mat-olive}"
-    textColor: "{colors.linen}"
+  stage:
+    backgroundColor: "{colors.stage-graphite}"
+    textColor: "{colors.silver-white}"
     rounded: "{rounded.xl}"
-  key-switch:
-    backgroundColor: "{colors.key-olive}"
-    textColor: "{colors.linen}"
-    rounded: "5px"
+  keycap:
+    backgroundColor: "{colors.keycap-white}"
+    textColor: "{colors.keycap-legend}"
+    rounded: "0.7cqw"
 ---
 
 # Design System: K681 Studio
 
 ## Overview
 
-**Creative North Star: "Woven Desk"**
+**Creative North Star: "Dragon's Desk"**
 
-K681 Studio is a warm woven desk surface that catches the keyboard's real light. The interface refuses both neon gamer utility and the generic SaaS dashboard: no glass cards, no glowing outlines, no hero metrics. Instead it commits to an olive-charcoal and linen material world with a single thread-orange accent, Archivo lettering, flat panels, hairline thread rules, and one dark stitched mat on which the user's actual keyboard sits.
+K681 Studio is an obsidian-and-silver desktop with dragon-red accents and a restored dragon crest. The 1.5 review direction replaced the earlier woven-desk experiment with a cleaner, more focused dark tool: neutral graphite panels, crisp hairline rules, Archivo lettering, one dragon-red accent, and no textile textures, stitches or decorative hatch. The product's dragon identity is carried by the crest mark, multi-size app/tray icon and a compact red music badge on the OSD.
 
-The signature move is the live keyboard stage. The mat is a dark woven textile with a dashed stitch inset; one soft, blurred light wash travels across it, sampled from the keyboard's real effect accent and palette color. In per-key/custom mode the wash samples the actual RGB table, and in Music mode it follows the incoming audio frames. The wash fades out when lighting is off or brightness is zero, so the interface never lights up for a keyboard that is dark.
+The signature move is the live keyboard stage: an accurate white/mint 75% K681 render on a clean dark graphite stage. The keyboard uses the real profile geometry expanded into proper keycaps with printed main and shifted legends, a white/mint case, recessed deck and physical knob. Lighting is rendered **under the keycaps**, never by filling the caps: an LED layer behind the keys paints the firmware effects, per-key RGB table or live music frames as colored halos around the keycap edges and gaps, while the keycaps stay white. A soft stage wash samples the same real light. Both wash and under-key light fade out when lighting is off or brightness is zero. The effect list mirrors the 17 effects exposed by the original Redragon software.
 
-The rest of the app stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth is visual material too — linked capability, cached/live configuration state, and the battery limitation ("Fn+Alt on keyboard") sit beside the controls they govern. English and Arabic RTL are both first-class, and the light theme turns the desk surface into linen while keeping the mat dark.
+Everything else stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth sits beside the controls it governs — linked capability, cached/live configuration state, and the battery limitation ("Fn+Alt on keyboard"). English and Arabic RTL are both first-class, and the light theme turns the desk into cool cloud-white surfaces while keeping the stage dark around the white keyboard.
 
 **Key Characteristics:**
-- Olive-charcoal ground (`#11140f`) with linen text (`#eee8d8`) and one thread-orange accent (`#e86a33`).
+- Obsidian-charcoal ground (`#0d0e11`) with silver-white text (`#eef0f4`) and one dragon-red accent (`#f05252`).
+- Dragon crest red (`#e10600`) brand tile carrying the white dragon emblem, with a matching multi-size app/tray icon.
 - Self-hosted Archivo variable for Latin text; Noto Sans Arabic for Arabic RTL.
-- Flat tonal panels with hairline rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as inset shadow on the recessed mat.
-- A single dark stitched woven mat per key-bearing surface; the light wash is the only ambient glow in the product.
-- Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, mask/consumer labels, link-specific capability notes.
-- Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout, and a compact icon-only OSD share the same tokens.
+- Flat tonal panels with hairline steel rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as a restrained inset stage surface.
+- One clean dark graphite stage per key-bearing surface; the real keyboard render stays white/mint and receives its lighting from an LED layer beneath the keycaps.
+- The supported effect list matches the original software exactly (17 entries); the three undefined table-only effects are not offered.
+- Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, device labels, link-specific capability notes.
+- Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout and a compact icon-only OSD share the same tokens.
 
 ## Colors
 
-A committed olive-charcoal and linen palette, warmed by thread orange and cooled only by the small semantic set.
+A neutral obsidian, graphite and silver palette activated by dragon red; no olive, linen or warm textile cast.
 
 ### Primary
-- **Thread Orange** (`#e86a33`, hover `#f47e48`): primary buttons, active navigation labels/icons, selected key borders, focus accents, the stitched-card highlight and the active OSD badge.
-- **Thread Soft** (`rgba(232, 106, 51, 0.14)`): active navigation fill, selected rows, media mark backgrounds and accent tags.
-- **Espresso Ink** (`#1b0e06`): text and icons placed on Thread Orange, including the brand mark and primary buttons.
+- **Dragon Red** (`#f05252`, hover `#ff6b6b`): primary buttons, active navigation labels/icons, selected key borders, focus accents, selected swatches and status highlights.
+- **Crimson Soft** (`rgba(240, 82, 82, 0.14)`): active navigation fill, selected rows, media mark backgrounds and accent tags.
+- **Deep Ember Ink** (`#1a0707`): text and icons placed on Dragon Red, including primary buttons.
+- **Dragon Crest Red** (`#e10600`): the brand tile behind the white dragon mark (brand mark, boot mark and flyout mark); matches the app icon's red field.
 
 ### Neutral
-- **Olive Charcoal** (`#11140f`): application ground; **Raised** (`#151a13`) for the flyout and boot ground; **Rail Olive** (`#141811`) for the navigation rail.
-- **Panel Olive** (`#1a2018`), **Raised** (`#222a20`), **Active** (`#2b3529`): flat panel, control and hover surfaces. Hairlines use **Hairline Olive** (`#313d31`) and **Soft** (`#253024`).
-- **Linen** (`#eee8d8`), **Linen Secondary** (`#bdb9a5`), **Linen Muted** (`#928f7c`): primary, supporting and hint text on dark surfaces.
-- **Mat Olive** (`#1a2017` / `#12170f`) and **Key Olive** (`#283126` / `#1e261c`): the stitched desk mat and keycaps. These stay dark in both themes.
+- **Obsidian** (`#0d0e11`): application ground; **Slate Deep** (`#111317`) for the flyout and boot ground; **Rail Graphite** (`#101216`) for the navigation rail.
+- **Panel Graphite** (`#16181d`), **Raised Graphite** (`#1e2128`), **Active Graphite** (`#282c35`): flat panel, control and hover surfaces. Hairlines use **Hairline Steel** (`#343945`) and **Hairline Soft** (`#252933`).
+- **Silver White** (`#eef0f4`), **Silver** (`#b9bfcc`), **Steel Silver** (`#8a92a3`): primary, supporting and hint text on dark surfaces.
+- **Stage Graphite** (`#15171c` / `#0e1014`): the clean stage surface behind the keyboard; stays dark in both themes.
+- **Keycap White** (`#ffffff`) → **Keycap Mint** (`#eef3ef`) → **Keycap Mint Deep** (`#dfe9e2`) with **Keycap Wall** (`#b6c5ba`), **Keycap Legend** (`#26372c`) and **Keycap Shift** (`#5f7468`): the realistic white/mint keycaps matching the owner's K681. **Case White** (`#fcfefc`) → **Case Mint** (`#dae4dc`) builds the rounded case and **Deck Mint** (`#d5e0d7`) the recessed plate.
 
 ### Semantic & Light Theme
-- **Moss Green** (`#a7c957`), **Loom Yellow** (`#e3b23c`), **Brick Red** (`#ee7668`), **Sky Thread** (`#8fb2bf`): connected/available, cached/warning, error/danger and informational cues.
-- Light theme uses **Linen Field** (`#ede7d9`) as the ground, **Panel Linen** (`#f7f2e8`) / **Raised** (`#efe8da`) / **Active** (`#e4dbc9`) for surfaces, **Hairline Linen** (`#d0c5b1`) for rules, and **Ink** (`#1b2018`) / **Ink Secondary** (`#565b4c`) / **Ink Muted** (`#666a5a`) for text. **Thread Orange Light** is darkened to `#ad4113` (hover `#973710`) and **Espresso Ink Light** becomes `#fff8f0` so small text stays above 4.5:1 on linen panels.
+- **Ember Green** (`#7bd88f`), **Brass Amber** (`#e3b341`), **Warning Coral** (`#ff7b72`), **Signal Blue** (`#79c0ff`): connected/available, cached/warning, error/danger and informational cues.
+- Light theme uses **Cloud Field** (`#f1f2f4`) as the ground, **Pure Panel** (`#ffffff`) / **Cloud Raised** (`#f3f4f6`) / **Cloud Active** (`#e7e9ee`) for surfaces, **Hairline Cloud** (`#d3d7df`) for rules, and **Ink** (`#171a1f`) / **Ink Secondary** (`#4d535e`) / **Ink Muted** (`#636a76`) for text. **Dragon Red Light** is `#c92a2a` (hover `#a81f1f`) with white button text, keeping small text and buttons above 4.5:1 on white and cloud surfaces.
 
 ### Named Rules
-**The Real Light Rule.** The mat wash and keyboard colors must be derived from the keyboard's actual effect accent, palette color, per-key RGB table or live music frame, scaled by brightness `0–4`; never invent decorative glow when the keyboard is off or brightness is zero.
+**The Under-Key Light Rule.** Lighting is shown beneath the keycaps — colored LEDs glow around keycap edges and gaps while the white/mint caps stay unlit; never fill the caps with solid color. All preview light must be derived from the keyboard's actual effect, palette, per-key RGB table or live music frame and follow brightness `0–4`; it stays off when lighting is off or brightness is zero.
 
 **The Link Truth Rule.** Every capability value carries its honest unit and link limit beside the control: lighting/sleep work over all links; per-key, keymap, macros and music frames say "USB only" off USB; battery says "Fn+Alt on keyboard".
 
@@ -193,71 +210,78 @@ A committed olive-charcoal and linen palette, warmed by thread orange and cooled
 - **Title** (700, 18px, line-height 1.2, tracking −0.015em): boot title and larger emphasis.
 - **Body** (400, 13px, line-height 1.45): controls, list rows, descriptions; body measure capped around 65–75 characters with `.hint` at 68ch.
 - **Label** (600, 12px): field labels, buttons, tabs, chips.
-- **Micro** (600, 11px, tabular numerals where numeric, LTR isolated): hints, steps, status pills, mat meta and labels; Arabic micro labels drop uppercase tracking.
+- **Micro** (600, 11px, tabular numerals where numeric, LTR isolated): hints, steps, status pills, stage meta and labels; Arabic micro labels drop uppercase tracking.
 - **Boot / Version** (10–11px): rail footer and version tag.
 
 ## Layout
 
 The app is a two-column shell: a 236px left rail (collapsed to 64px at ≤1180px) and a fluid main column with a 56px top context bar. Page content scrolls inside `.content` with 16px top, 28px side and 18px bottom padding; `.page` stacks sections with a 14px gap and caps at 1440px. Page heads pair an `h1` and subtitle on the start side with actions on the end side.
 
-The Device home uses a 1fr / 340px grid: the stage panel takes the flexible column and the quick-controls panel sits beside it. Secondary pages use page-specific grids (`320px | 1fr` for Lighting, `1fr | 340px` for Per-key, Music and Keymap, `340px | 1fr` for Macros, `360px | 1fr` for Profiles, two equal columns for Settings) and collapse to single-column layouts with paired side panels at ≤1180px / ≤960px. At ≤960px the rail is already icon-only, page heads stack, and keyboard panels keep their own horizontal scroll. At ≤520px the topbar compacts (device name and profile name hidden, status pill retained), page padding drops to 12px, and the stage mat shortens.
+The Device home uses a 1fr / 340px grid: the stage panel takes the flexible column and the quick-controls panel sits beside it. Secondary pages use page-specific grids (`320px | 1fr` for Lighting, `1fr | 340px` for Per-key, Music and Keymap, `340px | 1fr` for Macros, `360px | 1fr` for Profiles, two equal columns for Settings) and collapse to single-column layouts with paired side panels at ≤1180px / ≤960px. At ≤960px the rail is already icon-only, page heads stack, and keyboard panels keep their own horizontal scroll. At ≤520px the topbar compacts (device name and profile name hidden, status pill retained), page padding drops to 12px, and the stage shortens.
 
 The tray flyout is a fixed 404px web card whose measured height (180–640px) is sent to the host window; the host clips the window to an 18px rounded region and positions it near the notification area. Spacing follows a 4px-based scale: 4, 8, 12, 16, 20, 24, 32, 40px.
 
 ## Elevation & Depth
 
-The world is flat by default: hierarchy comes from tonal steps (charcoal → panel olive → raised olive), 1px hairline rules, and inset/ambient shadow only where a physical layer exists.
+The world is flat by default: hierarchy comes from neutral tonal steps (obsidian → panel graphite → raised graphite), 1px hairline rules, and ambient shadow only where a floating layer exists.
 
 **Shadow Vocabulary**
-- **Panel ambient** (`0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset`): flat panels in dark theme; light theme uses a warm low-opacity equivalent.
+- **Panel ambient** (`0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset`): flat panels in dark theme; light theme uses a cool low-opacity equivalent.
 - **Popover / Toast** (`0 24px 58px -20px rgba(0, 0, 0, 0.7)`): dialogs, toasts and floating surfaces.
-- **Mat recess** (`inset 0 1px 0 rgba(238,232,216,.08), inset 0 -34px 64px rgba(0,0,0,.34), 0 12px 28px -24px rgba(0,0,0,.9)`): the dark woven mat inset into the stage panel.
-- **Keycap lift** (`0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)`): keys sit on the mat like physical caps; colored keys add a subtle top highlight.
-- **Swatch / brand** (`inset 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.25)`): color chips and the woven K tile.
+- **Stage inset** (`inset 0 1px 0 rgba(238,240,244,.05), 0 14px 30px -26px rgba(0,0,0,.9)`): the dark stage surface inset into the panel.
+- **Keycap lift** (`0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)`): keys sit on the stage like physical caps; colored keys add a subtle top highlight.
+- **Swatch / brand** (`inset 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.25)`): color chips and brand tile.
 
-Motion is sparse and functional: 160ms standard transitions on colors/surfaces, 240ms slow transitions, and one authored ambient moment — the mat light wash drifting slowly (`washDrift`, 7–22s alternate, faster with higher speed). The wash is removed for custom/off states and under `prefers-reduced-motion`, and all other animation collapses to 0.001ms there.
+Motion is sparse and functional: 160ms standard transitions on colors/surfaces, 240ms slow transitions, and one authored ambient moment — the stage light wash drifting slowly (`washDrift`, 7–22s alternate, faster with higher speed). The wash is removed for custom/off states and under `prefers-reduced-motion`, and all other animation collapses to 0.001ms there.
 
 ## Shapes
 
-Radii step 4 / 6 / 8 / 12 / 16px (`xs/sm/md/lg/xl`). Panels use 12px radii; primary buttons and inputs 8px; small buttons 6px; swatches 9px; modals and toasts 8px; the flyout card and OSD card 18px / 14px. The mat uses a 16px radius with a 1.5px dashed stitch line inset 9px (6px on narrow screens); the same stitch language appears on the OSD card and flyout header tile.
+Radii step 4 / 6 / 8 / 12 / 16px (`xs/sm/md/lg/xl`). Panels use 12px radii; primary buttons and inputs 8px; small buttons 6px; swatches 9px; modals and toasts 8px; the flyout card and brand tiles use 10px / 18px radii; the OSD card is 14px. The stage uses a 16px radius and a clean 1px solid hairline border — no dashed stitching or textile hatch anywhere.
 
-Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concentric dial with a dashed stitched ring; media mode adds a 1px Thread Orange ring. The 730×300 keyboard geometry is drawn from the real K681 profile (`x/y/w/h` percentages) with a 5.2% / 13.5% rounded case, a circular knob at 88.22% / 12.67%, and 5px keycap radii.
+Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concentric dial with solid ring outlines; media mode adds a 1px Dragon Red ring. The 730×300 white/mint keyboard is drawn from the real K681 profile: the KB.ini LED rects are expanded by 5px horizontally and 3.5px vertically into keycaps with 5px radii (`.7cqw`), a 3.6% / 10% rounded case with a recessed mint deck, a metallic knob at 88.22% / 12.67%, and three small status dots in the gap before the navigation column. A clipped, blurred canvas sits between the deck and keycaps for the under-key LED layer.
 
 ## Components
 
-**Buttons.** Thread-orange primary, raised-olive secondary, transparent ghost, and outlined danger variants share 34px height, 12px horizontal padding, 8px radius and 600-weight 13px labels; small variants drop to 28px height and 6px radius. Hover shifts surface one tonal step or lightens orange; active nudges 1px down; disabled is 45% opacity; focus-visible uses a 2px `--focus` ring offset 2px. Icon-only buttons are 32px with 16px stroke icons.
+**Dragon crest & brand tile.** The white dragon head emblem sits on a `#e10600` rounded tile for the rail, boot and flyout. The app/tray icon uses the same crest on a rounded red gradient tile, legible from 16px to 256px. The emblem comes from the refreshed dragon mark; the old generic icon is replaced.
 
-**Inputs, selects and number fields.** Raised-olive fill, hairline border, 8px radius, 34px min height; hover brightens the border, focus uses Thread Orange border plus 1px ring. Selects use an authored chevron overlay and 30px end padding; numeric inputs are LTR and tabular.
+**Buttons.** Dragon-red primary, raised-graphite secondary, transparent ghost, and outlined danger variants share 34px height, 12px horizontal padding, 8px radius and 600-weight 13px labels; small variants drop to 28px height and 6px radius. Hover shifts surface one tonal step or brightens red; active nudges 1px down; disabled is 45% opacity; focus-visible uses a 2px `--focus` ring offset 2px. Icon-only buttons are 32px with 16px stroke icons.
 
-**Switches and sliders.** Switches are pill-shaped orange when checked with an espresso thumb; RTL flips thumb travel. Range inputs are LTR-isolated with an orange filled track (`--fill`) and a linen thumb ringed in orange; step buttons are 26px rounded squares beside tabular readouts.
+**Inputs, selects and number fields.** Raised-graphite fill, hairline border, 8px radius, 34px min height; hover brightens the border, focus uses Dragon Red border plus 1px ring. Selects use an authored chevron overlay and 30px end padding; numeric inputs are LTR and tabular.
 
-**Panels and hairlines.** Flat olive panels (`1px solid var(--line)`, 18px padding, 12px radius) group content. Sections inside a panel are divided by 1px soft hairlines, never nested cards. Panel headers pair a 600-weight title with optional subtle sub-label and small actions.
+**Switches and sliders.** Switches are pill-shaped Dragon Red when checked with deep-ember thumb; RTL flips thumb travel. Range inputs are LTR-isolated with a Dragon Red filled track (`--fill`) and a silver thumb ringed in red; step buttons are 26px rounded squares beside tabular readouts.
 
-**Navigation rail and topbar.** The rail carries the woven K tile, nine icon+label items, and a footer with link dot, device model/identity and version. The active item receives a thread-soft fill, 600 weight and orange icon. The topbar shows device name, link status pill, profile chip, language button, theme button, refresh and reconnect; all are present in English/Arabic and light/dark.
+**Panels and hairlines.** Flat graphite panels (`1px solid var(--line)`, 18px padding, 12px radius) group content. Sections inside a panel are divided by 1px soft hairlines, never nested cards. Panel headers pair a 600-weight title with optional subtle sub-label and small actions.
 
-**Woven mat and live keyboard (signature).** The dark mat combines diagonal weave gradients, a dashed stitch inset, top-left model/link meta and a bottom-end capability label (battery `Fn+Alt` or active effect). The keyboard is rendered from real profile geometry with 81 keycaps plus the knob; per-key colors and keymap overrides are painted directly on caps. The wash uses three CSS color slots (`--wash-a/b/c`) and one opacity from brightness `0–4` (`0, .15, .25, .35, .46`).
+**Navigation rail and topbar.** The rail carries the dragon crest tile, nine icon+label items, and a footer with link dot, device model/identity and version. The active item receives a crimson-soft fill, 600 weight and red icon. The topbar shows device name, link status pill, profile chip, language button, theme button, refresh and reconnect; all are present in English/Arabic and light/dark.
 
-**Tags, list rows and empty states.** Tags are 11px uppercase-ish chips with 6px radius; accent tags use thread-soft fill and orange text. List rows are buttons with 8px radius, hover raised fill, selected thread-soft fill, title + muted sub-line and optional "ACTIVE" badge. Empty states use a 38px rounded icon tile, title and short explanatory copy.
+**Stage and live keyboard (signature).** The dark graphite stage combines a subtle vertical gradient, a clean solid hairline border, top-left model/link meta and a bottom-end capability label (battery `Fn+Alt` or active effect). The keyboard is an accurate white/mint 75% K681 render with 81 expanded keycaps, printed legends/sublegends, a recessed deck, indicator dots and a metallic knob. A clipped LED canvas under the keycaps renders colored halos around each cap for the selected firmware effect (all 17 OEM-listed effects have representative motion patterns), the per-key RGB table, or live music frames; keycaps stay white. The wash uses three CSS color slots (`--wash-a/b/c`) and one opacity from brightness `0–4` (`0, .15, .25, .35, .46`).
 
-**Dialogs, notices and toasts.** Native `<dialog>` modals with dimmed backdrop, 20px card padding and end-aligned actions. Status notices are full-border strips with a leading icon and optional inline action; toasts stack bottom-end with a colored left icon and soft popover shadow. Both announce via `role=status`/`alert` and never use a one-sided accent bar.
+**Tags, list rows and empty states.** Tags are 11px chips with 6px radius; accent tags use crimson-soft fill and Dragon Red text. List rows are buttons with 8px radius, hover raised fill, selected crimson-soft fill, title + muted sub-line and optional "ACTIVE" badge. Empty states use a 38px rounded icon tile, title and short explanatory copy.
 
-**Flyout and OSD.** The flyout repeats the mat's woven background at 404px width in four flat panels: profiles (select + Manage, or empty-state copy), lighting (switch, effect + Next, brightness/speed steppers), media mode, and Open/Settings/Exit actions. The OSD is a 168×92 DIP olive card with stitched inner rule; active media mode shows a 44px Thread Orange badge with a double eighth note, inactive shows a dark badge with pause bars.
+**Dialogs, notices and toasts.** Native `<dialog>` modals with dimmed backdrop, 20px card padding and end-aligned actions. Status notices are full-border strips with a leading icon and optional inline action; toasts stack bottom-end with a colored leading icon and soft popover shadow. Both announce via `role=status`/`alert` and never use a one-sided accent bar.
+
+**Flyout and OSD.** The flyout repeats the obsidian slate background at 404px width in four flat panels: profiles (select + Manage, or empty-state copy), lighting (switch, effect + Next, brightness/speed steppers), media mode, and Open/Settings/Exit actions. The OSD is a 168×92 DIP neutral graphite card; active media mode shows a 44px Dragon Crest Red badge with a white double eighth note, inactive shows a dark badge with pause bars.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** derive the mat wash and keyboard preview from the device's real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.
-- **Do** keep the olive-charcoal / linen / thread-orange palette committed in dark and light themes; keep the mat and keycaps dark in both.
-- **Do** keep the mat's stitched dashed rule, hairline panel borders, and flat tonal layering as the primary depth language.
+- **Do** derive the stage wash and keyboard preview from the device's real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.
+- **Do** keep the obsidian / graphite / silver palette with dragon-red accents committed in dark and light themes; keep the stage dark while the keyboard case and keycaps stay white/mint like the owner's K681.
+- **Do** render lighting under the keycaps with the LED canvas, driven by the real effect/RGB/music frame and brightness; keep keycap tops unlit.
+- **Do** show exactly the 17 effects defined by the original software; never expose effects 6/14/18 that leave the firmware dark.
+- **Do** use the white dragon crest on its red tile for brand, flyout, boot and app/tray icon.
+- **Do** keep the UI flat and clean with hairline borders and neutral tonal steps; no textile metaphors or decorative textures.
 - **Do** pair numeric quick controls with their real units (`0 / 4`, `min`, `ms`, `s`) and capability/link truth beside them.
 - **Do** use self-hosted Archivo and Noto Sans Arabic; isolate numbers and LTR technical labels with `dir="ltr"` inside Arabic RTL.
 - **Do** render device limits honestly: cached/not-loaded notices, USB-only labels, Fn+Alt battery instruction, and elevated-app media-mode warning.
 - **Do** keep focus-visible rings, 4.5:1 small-text contrast and reduced-motion handling across both themes.
 
 ### Don't:
-- **Don't** turn the app into a neon gamer utility or a generic SaaS dashboard: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.
+- **Don't** reintroduce woven, linen, stitched or olive textile styling; the user rejected the woven look.
+- **Don't** turn the interface into neon gamer clutter: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.
 - **Don't** add kickers/eyebrows, gradient text, hard offset shadows, or one-sided accent stripes inside rounded boxes.
 - **Don't** replace authored 24px stroke icons with emoji, Unicode glyphs, or mixed icon sets.
-- **Don't** introduce decorative glow or animation unrelated to real keyboard light; the mat wash is the only ambient effect.
+- **Don't** fill keycaps with solid LED color or turn the white/mint keyboard dark; light comes from under the buttons.
+- **Don't** introduce decorative glow or animation unrelated to real keyboard light; the stage wash is the only ambient effect.
 - **Don't** invent battery percentages, firmware-update paths, or background polling; preserve verified writes, snapshots/restore and the stale-page guard.
 - **Don't** fake device geometry, link status, profile activation, or Arabic mirroring with hard-coded English-only layouts.

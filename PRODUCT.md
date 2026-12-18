@@ -36,7 +36,7 @@ The product name K681 Studio, the unofficial/open-source status, and the "not af
 
 ## Evidence on Hand
 
-Repository: `README.md`, `CHANGELOG.md`, `DESIGN.md`, `docs/PROTOCOL-K681.md`, `docs/screenshots/` (dashboard, lighting, keymap, perkey, macros, music, knob, profiles, settings, flyout, Arabic home); source under `src/K681Studio.App` (WinUI host + WebView2 UI in `web/`) and `src/K681Studio.Core`; protocol probe under `src/K681Studio.Probe`; 16 passing tests; brand assets `Assets/woven-mark.png`, `Assets/app-icon.png`, `Assets/app.ico` (procedurally drawn Woven Desk mark; the old dragon mark is replaced). Real hardware: K681MG-RGB-PRO firmware 24 on Windows 11 x64, wired 258A:010C, 2.4G 3554:FA09, Bluetooth 3554:FA07. No battery percentage and no firmware update are available; do not fabricate them.
+Repository: `README.md`, `CHANGELOG.md`, `DESIGN.md`, `docs/PROTOCOL-K681.md`, `docs/screenshots/` (dashboard, lighting, keymap, perkey, macros, music, knob, profiles, settings, flyout, Arabic home); source under `src/K681Studio.App` (WinUI host + WebView2 UI in `web/`) and `src/K681Studio.Core`; protocol probe under `src/K681Studio.Probe`; 16 passing tests; brand assets `Assets/dragon-mark.png`, `Assets/app-icon.png`, `Assets/app.ico` and `web/assets/dragon-mark.png` (user-supplied dragon emblem generated with Google Gemini, keyed to a white transparent mark and composed onto a dragon-red tile; replaces the earlier woven mark). Real hardware: K681MG-RGB-PRO firmware 24 on Windows 11 x64, wired 258A:010C, 2.4G 3554:FA09, Bluetooth 3554:FA07. No battery percentage and no firmware update are available; do not fabricate them.
 
 ## Product Principles
 

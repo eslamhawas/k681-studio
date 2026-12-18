@@ -10,9 +10,9 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 
 **Current release: v1.5.0 (Windows).** Linux support is planned via the Avalonia port.
 
-The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a Windows desktop replacement with a **Woven Desk** interface rendered in WebView2 (HTML/CSS/JS) inside a small WinUI 3 host, backed by a C#/.NET device layer. It talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
+The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a Windows desktop replacement with a **Dragon's Desk** interface rendered in WebView2 (HTML/CSS/JS) inside a small WinUI 3 host, backed by a C#/.NET device layer. It talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
-The interface puts the real keyboard on a stitched woven mat: one soft light wash follows the keyboard's actual lighting color and brightness, while quick controls, link capability and live/cached state sit beside it. The same web UI powers all nine pages, the tray flyout and the media-mode OSD. English/Arabic RTL and light/dark are first-class, and every device feature and safety rule from 1.4.x is preserved. Screenshots below were captured from the running app (v1.5.0).
+The interface is a clean obsidian-and-graphite desktop with silver text, dragon-red accents and the dragon crest back on the brand tile and app/tray icon. The real white/mint K681 sits on a dark graphite stage as an accurate 75% keyboard render; its lighting glows from an LED layer beneath the keycaps — never by painting the caps — with animated previews for the 17 effects defined by the original software, custom per-key colors and live music frames. One soft stage wash follows the same real lighting color and brightness, while quick controls, link capability and live/cached state sit beside it. The same web UI powers all nine pages, the tray flyout and the media-mode OSD. English/Arabic RTL and light/dark are first-class, and every device feature and safety rule from 1.4.x is preserved. Screenshots below were captured from the running app (v1.5.0).
 
 ![K681 Studio device home](docs/screenshots/dashboard.png)
 
@@ -188,7 +188,7 @@ The protocol work stands on the shoulders of these projects:
 - [HidSharp](https://github.com/IntergatedCircuits/HidSharp), [NAudio](https://github.com/naudio/NAudio), [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet).
 - [Archivo](https://fonts.google.com/specimen/Archivo) and [Noto Sans Arabic](https://fonts.google.com/noto/specimen/Noto+Sans+Arabic) variable fonts, licensed under the SIL Open Font License (license texts in `src/K681Studio.App/web/fonts`).
 
-No Redragon/OEM binaries, skins or text assets are redistributed. The generated device profile contains only functional geometry, matrix indices and effect identifiers needed for interoperability. The woven brand mark and app/tray icon are procedurally drawn for this project from the Woven Desk mark geometry; no third-party artwork is included.
+No Redragon/OEM binaries, skins or text assets are redistributed. The generated device profile contains only functional geometry, matrix indices and effect identifiers needed for interoperability. The dragon crest emblem was supplied by the project owner from an image generated with Google Gemini, keyed to a white transparent mark and composed into the app/tray icon; UI icons, layout and other artwork are original to this project.
 
 ## License
 

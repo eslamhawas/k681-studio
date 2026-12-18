@@ -325,7 +325,7 @@ function paintKey(index) {
   if (!colors || index < 0 || index >= colors.length) return;
   colors[index] = [...selectedRgb];
   dirty = true;
-  kb.setColors(colors, true);
+  kb.setLedColors(colors, 1);
   updateSelectedLine();
   updateHistoryButtons();
 }
@@ -363,7 +363,7 @@ function undo() {
   redoStack.push(colors.map((c) => [...c]));
   colors = undoStack.pop();
   dirty = true;
-  kb.setColors(colors, true);
+  kb.setLedColors(colors, 1);
   updateHistoryButtons();
 }
 
@@ -372,7 +372,7 @@ function redo() {
   undoStack.push(colors.map((c) => [...c]));
   colors = redoStack.pop();
   dirty = true;
-  kb.setColors(colors, true);
+  kb.setLedColors(colors, 1);
   updateHistoryButtons();
 }
 
@@ -397,7 +397,7 @@ async function clearAll() {
   pushUndo();
   colors = coloursZero();
   dirty = true;
-  kb.setColors(colors, true);
+  kb.setLedColors(colors, 1);
   updateHistoryButtons();
   if (current.device.canWrite) {
     try {
@@ -432,7 +432,7 @@ function paint(state) {
     els.notice.innerHTML = '';
   }
 
-  kb.setColors(colors, true);
+  kb.setLedColors(colors, 1);
   if (selectedKey >= 0) kb.setSelected(selectedKey);
   updateSelectedLine();
   updateHistoryButtons();

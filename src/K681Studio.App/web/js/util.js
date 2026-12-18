@@ -203,7 +203,12 @@ export function activeProfile(state) {
 export function effectUi(page) {
   if (!page) return 20;
   if (page.custom || page.effectUi === 19) return 19;
-  return page.effect === 0 ? 20 : page.effect;
+  if (page.effectUi === 20 || page.effect === 0) return 20;
+  return page.effectUi ?? page.effect;
+}
+
+export function isSupportedEffect(ui) {
+  return ui === 19 || ui === 20 || [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17].includes(ui);
 }
 
 export function effectDisplay(state, ui) {
@@ -216,13 +221,13 @@ export function effectDisplay(state, ui) {
 
 export function effectAccent(state, ui) {
   const found = (state?.profile?.effects || []).find((e) => e.ui === ui);
-  return found?.accent || '#E86A33';
+  return found?.accent || '#F05252';
 }
 
 export function paletteColor(state, index) {
   if (index === 7 || index == null) return effectAccent(state, 19);
   const found = (state?.profile?.colors || []).find((c) => c.index === index);
-  return found?.hex || '#E86A33';
+  return found?.hex || '#F05252';
 }
 
 export function profileName(state) {
@@ -304,9 +309,10 @@ export function applyWash(root, state, overrideColors) {
     wash.classList.remove('is-animated');
     return;
   }
-  const custom = !!page.custom;
+  const ui = effectUi(page);
+  const custom = ui === 19;
   const light = clamp(Number(page.brightness) || 0, 0, 4);
-  if (light === 0 || (!custom && page.effect === 0)) {
+  if (light === 0 || ui === 20) {
     wash.style.setProperty('--wash-opacity', '0');
     wash.classList.remove('is-animated');
     return;
@@ -319,13 +325,13 @@ export function applyWash(root, state, overrideColors) {
     colors = pickWashColors(state.device.rgb);
     if (!colors.length) colors = [effectAccent(state, 19)];
   } else {
-    const accent = effectAccent(state, page.effect);
+    const accent = effectAccent(state, ui);
     const palette = paletteColor(state, page.color);
     colors = [accent, mixHex(accent, palette, 0.55), palette];
   }
-  wash.style.setProperty('--wash-a', colors[0] || '#E86A33');
-  wash.style.setProperty('--wash-b', colors[1] || colors[0] || '#E86A33');
-  wash.style.setProperty('--wash-c', colors[2] || colors[1] || colors[0] || '#E86A33');
+  wash.style.setProperty('--wash-a', colors[0] || '#F05252');
+  wash.style.setProperty('--wash-b', colors[1] || colors[0] || '#F05252');
+  wash.style.setProperty('--wash-c', colors[2] || colors[1] || colors[0] || '#F05252');
   const opacity = [0, 0.15, 0.25, 0.35, 0.46][light];
   wash.style.setProperty('--wash-opacity', String(opacity));
   const speed = custom ? 2 : clamp(Number(page.speed) || 0, 0, 4);

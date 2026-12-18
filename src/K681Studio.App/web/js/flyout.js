@@ -210,8 +210,8 @@ function bindEvents() {
     try {
       if (els.lightToggle.checked) {
         let ui = lastEffectUi && lastEffectUi !== 20 ? lastEffectUi : 0;
-        if (!ui) {
-          const first = (state.profile.effects || []).find((e) => !e.off);
+        if (!ui || (ui === 19 && !Array.isArray(state.device.rgb))) {
+          const first = (state.profile.effects || []).find((e) => !e.off && !e.custom);
           ui = first?.ui ?? 1;
         }
         await call('device.setEffectFast', { ui });
@@ -228,8 +228,7 @@ function bindEvents() {
   els.next.addEventListener('click', async () => {
     if (!state?.device.page) return;
     const page = state.device.page;
-    let currentUi = page.custom ? 19 : page.effect;
-    if (currentUi === 0) currentUi = 20;
+    let currentUi = effectUi(page);
     const effects = [...(state.profile.effects || [])].sort((a, b) => a.ui - b.ui);
     if (!effects.length) return;
     const idx = effects.findIndex((e) => e.ui === currentUi);
@@ -287,11 +286,11 @@ function effectTextFor(state) {
   const d = state.device;
   const page = d.page;
   if (page) {
-    const custom = page.custom;
+    const ui = effectUi(page);
     let name;
-    if (custom) name = t('flyout.effectCustom');
-    else if (page.effect === 0) name = t('flyout.effectOff');
-    else name = (state.profile.effects || []).find((e) => e.ui === page.effect)?.name || '—';
+    if (ui === 19) name = t('flyout.effectCustom');
+    else if (ui === 20) name = t('flyout.effectOff');
+    else name = (state.profile.effects || []).find((e) => e.ui === ui)?.name || '—';
     return d.idle ? `${name} · ${t('status.sleeping')}` : name;
   }
   if (d.isReading) return t('status.reading');
@@ -354,13 +353,11 @@ function paint() {
   }
 
   // Lighting
-  const lightingOn = !!page && (page.effect !== 0 || !!page.custom);
-  const custom = !!page?.custom;
+  const pageUi = page ? effectUi(page) : 20;
+  const lightingOn = !!page && pageUi !== 20;
+  const custom = pageUi === 19;
   const hasSpeed = lightingOn && !custom;
-  if (page) {
-    const cur = custom ? 19 : page.effect;
-    if (cur !== 0 && cur !== 20) lastEffectUi = cur;
-  }
+  if (page && pageUi !== 20) lastEffectUi = pageUi;
   suppressLighting = true;
   els.lightToggle.checked = lightingOn;
   suppressLighting = false;
