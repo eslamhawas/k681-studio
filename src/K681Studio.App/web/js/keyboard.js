@@ -3,9 +3,15 @@ import { sampleEffect } from './lighting-preview.js';
 const CANVAS_W = 657;
 const CANVAS_H = 276;
 
+// Keyboard colorways. "mg" is the mint/white K681MG-RGB-PRO (owner's board,
+// default). "cgc" is the cream/forest-green/plum variant, kept ready for
+// future automatic selection based on the connected keyboard.
+export const KEYBOARD_VARIANTS = ['mg', 'cgc'];
+export const DEFAULT_KEYBOARD_VARIANT = 'mg';
+
 // Expand the KB.ini LED rects into MDA-style keycaps that nearly touch, as on
-// the physical K681MG-RGB-PRO (Matcha: cream alphas, forest-green modifiers,
-// dark plum accents).
+// the physical K681MG-RGB-PRO (MG: pale-mint alphas, medium-mint modifiers,
+// deep-mint accents; CGC: cream alphas, forest-green modifiers, plum accents).
 const CAP_GROW_X = 5.2;
 const CAP_GROW_Y = 4;
 
@@ -25,9 +31,12 @@ const LEGEND_LABELS = {
 
 const ARROWS = { Left: 'left', Right: 'right', Up: 'up', Down: 'down' };
 
-// Colorway from the real K681MG-RGB-PRO Matcha keycap set.
-const PLUM_KEYS = new Set(['Esc', 'Enter', 'Space', 'Left', 'Right', 'Up', 'Down']);
-const GREEN_KEYS = new Set([
+// Tone assignment shared by both colorways (MG and CGC):
+// - accent: Esc, Enter, Space, arrows (deep mint on MG; dark plum on CGC)
+// - mod: Tab, Caps, Shift, Ctrl, Win, Alt, Fn, Backspace, F5-F8, right column
+// - alpha: letters, numbers/symbols, F1-F4, F9-F12
+const ACCENT_KEYS = new Set(['Esc', 'Enter', 'Space', 'Left', 'Right', 'Up', 'Down']);
+const MOD_KEYS = new Set([
   'Tab', 'CapsLock', 'LShift', 'RShift', 'LCtrl', 'RCtrl', 'LWin', 'LAlt', 'RAlt', 'FN',
   'Backspace', 'Insert', 'Delete', 'PgUp', 'PgDn',
   'F5', 'F6', 'F7', 'F8',
@@ -51,6 +60,7 @@ export class Keyboard {
     this.options = options;
     this.interactive = !!options.interactive;
     this.profile = options.profile;
+    this.variant = KEYBOARD_VARIANTS.includes(options.variant) ? options.variant : DEFAULT_KEYBOARD_VARIANT;
     this.bindings = {};
     this.selected = -1;
     this.mode = 'none';
@@ -74,6 +84,7 @@ export class Keyboard {
     const profile = this.profile;
     const root = document.createElement('div');
     root.className = 'kb';
+    root.dataset.variant = this.variant;
     root.setAttribute('role', 'group');
     root.setAttribute('aria-label', this.options.label || 'K681 keyboard');
 
@@ -119,7 +130,7 @@ export class Keyboard {
 
       const el = document.createElement(this.interactive ? 'button' : 'div');
       if (this.interactive) el.type = 'button';
-      const tone = PLUM_KEYS.has(key.label) ? 'plum' : GREEN_KEYS.has(key.label) ? 'green' : 'alpha';
+      const tone = ACCENT_KEYS.has(key.label) ? 'accent' : MOD_KEYS.has(key.label) ? 'mod' : 'alpha';
       el.className = `kb-key kb-key--${tone}`;
       el.dataset.index = String(key.index);
       el.dataset.tone = tone;
@@ -232,6 +243,13 @@ export class Keyboard {
 
   _keyByIndex(index) {
     return (this.profile?.keys || []).find((k) => k.index === index) || { index, label: `Key ${index}` };
+  }
+
+  /** Switch colorway (e.g. future detection from the connected keyboard). */
+  setVariant(variant) {
+    if (!KEYBOARD_VARIANTS.includes(variant)) return;
+    this.variant = variant;
+    if (this.root) this.root.dataset.variant = variant;
   }
 
   /* ------------------------------------------------------------------ */

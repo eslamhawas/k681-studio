@@ -36,6 +36,10 @@ function chosenColor(opts, key, t, nx = 0, ny = 0) {
 }
 
 const BRIGHTNESS = [0, 0.36, 0.62, 0.84, 1];
+// Preview time scale per speed step 0..4. The firmware animations are much
+// slower than real-time loops: even at speed 4 a sweep takes a couple of
+// seconds, so the preview runs on this reduced, non-linear speed ramp.
+export const SPEED_FACTORS = [0.14, 0.24, 0.36, 0.52, 0.72];
 
 /**
  * Synthesizes a representative frame of LED colors for the supported OEM
@@ -58,8 +62,8 @@ export function sampleEffect(opts, keys, timeMs) {
     return frame;
   }
 
-  const speed = Math.max(0, Math.min(4, Number(opts.speed) || 0));
-  const sf = 0.32 + speed * 0.42;
+  const speed = Math.max(0, Math.min(4, Math.round(Number(opts.speed) || 0)));
+  const sf = SPEED_FACTORS[speed] ?? SPEED_FACTORS[2];
   const t = (timeMs / 1000) * sf;
   const base = paletteRgb(opts) || DEFAULT_COLOR;
 
