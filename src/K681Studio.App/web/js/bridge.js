@@ -115,6 +115,7 @@ const MOCK_CATALOG = {
   ],
 };
 
+const OEM_EFFECT_UIS = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20];
 const MOCK_URL = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
 const MOCK_SCENARIO = MOCK_URL.get('state') || 'demo';
 const MOCK_PROFILES = MOCK_URL.get('profiles') !== '0';
@@ -216,7 +217,7 @@ function buildInitialMockState() {
       connected: true, isDemo: false, linkKind: 'bluetooth', bluetooth: true, hasDevice: true,
       identity: 'BA', powerSource: 'bluetooth', batteryPercent: -1,
       canWrite: false, supportsWrites: false, canWriteLighting: true,
-      page: { ...basePage(), effect: 6, effectUi: 6, effectName: 'Rainbow wheel', brightness: 2, speed: 1, color: 7, sleepHw: 20, sleepIndex: 6 },
+      page: { ...basePage(), effect: 8, effectUi: 8, effectName: 'Stars twinkle', brightness: 2, speed: 1, color: 7, sleepHw: 20, sleepIndex: 6 },
       rgb: null,
     });
   } else if (MOCK_SCENARIO === 'cached') {
@@ -254,7 +255,7 @@ function buildInitialMockState() {
   const now = Date.now();
   const profiles = MOCK_PROFILES ? [
     {
-      id: 'p-linen', name: 'Evening Linen', active: true, createdAt: new Date(now - 86400000 * 12).toISOString(),
+      id: 'p-ember', name: 'Evening Ember', active: true, createdAt: new Date(now - 86400000 * 12).toISOString(),
       modifiedAt: new Date(now - 86400000 * 2).toISOString(), matricesCaptured: true, rgbCaptured: true, macrosCaptured: false,
     },
     {
@@ -293,7 +294,7 @@ function buildInitialMockState() {
       layoutHeight: null,
       sleep: PROFILE_DATA.sleep,
       keys: PROFILE_DATA.keys,
-      effects: PROFILE_DATA.effects,
+      effects: PROFILE_DATA.effects.filter((e) => OEM_EFFECT_UIS.includes(e.ui)),
       colors: PROFILE_DATA.colors,
     },
     device,
@@ -675,8 +676,8 @@ async function mockCall(method, args = {}) {
 
     case 'music.start': {
       if (!s.music.canRun) throw new Error('Music-reactive lighting requires the USB cable.');
-      s.music.running = true;
       mockStartFrames();
+      s.music.running = true;
       broadcast();
       return null;
     }
@@ -702,7 +703,7 @@ function mockStartFrames() {
   mock.musicTimer = setInterval(() => {
     if (!mock.state.music.running) return;
     mock.frameTick++;
-    const colors = PROFILE_DATA.keys.map(() => [0, 0, 0]);
+    const colors = Array.from({ length: 126 }, () => [0, 0, 0]);
     PROFILE_DATA.keys.forEach((key, order) => {
       if (key.index >= colors.length) return;
       const tphase = mock.frameTick * 0.16 - order * 0.09;

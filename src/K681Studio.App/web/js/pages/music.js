@@ -4,7 +4,7 @@ import { icon } from '../icons.js';
 import { Keyboard } from '../keyboard.js';
 import {
   $, $$, esc, toast, errorMessage, setRangeFill, applyWash, linkLabel, linkKind, clamp,
-  rgbToHex, mixHex,
+  rgbToHex, mixHex, effectUi,
 } from '../util.js';
 
 const STYLE_NAMES = [
@@ -57,7 +57,7 @@ export function mount(outlet, ctx) {
     if (!data || !Array.isArray(data.colors)) return;
     frameColors = data.colors;
     if (!kb) return;
-    kb.setColors(frameColors, true);
+    kb.setLedColors(frameColors, 1);
     if (current) paintWashFromFrame();
   });
   return { update, destroy };
@@ -298,7 +298,7 @@ async function stopMusic() {
   try {
     await call('music.stop', { restore: true });
     frameColors = null;
-    if (kb) kb.setColors(null, false);
+    if (kb) kb.clearLighting();
   } catch (err) {
     toast(errorMessage(err), 'error');
   } finally {
@@ -341,7 +341,7 @@ function paint(state) {
   els.matDot.className = `dot ${d.isDemo ? 'dot--warning' : d.connected ? (d.hasDevice ? 'dot--success' : 'dot--warning') : 'dot--danger'}`;
   els.matLink.textContent = `${state.profile.model} · ${linkLabel(state)}`;
 
-  els.toggle.checked = running;
+  if (!busyToggle) els.toggle.checked = running;
   els.toggle.disabled = !canRun || busyToggle;
   els.status.textContent = running ? t('music.running') : t('music.stopped');
   els.style.disabled = busyToggle;
@@ -359,14 +359,24 @@ function paint(state) {
   // Keyboard preview
   if (running) {
     if (frameColors) {
-      kb.setColors(frameColors, true);
+      kb.setLedColors(frameColors, 1);
     } else {
-      kb.setColors(null, false);
+      kb.clearLighting();
     }
   } else {
     const page = d.page;
-    const showColors = !!page?.custom && Array.isArray(d.rgb);
-    kb.setColors(showColors ? d.rgb : null, showColors);
+    if (page) {
+      kb.setLightingEffect({
+        effect: effectUi(page),
+        brightness: clamp(page.brightness ?? 0, 0, 4),
+        speed: clamp(page.speed ?? 0, 0, 4),
+        color: page.color ?? 7,
+        rgb: d.rgb,
+        palette: state.profile.colors,
+      });
+    } else {
+      kb.clearLighting();
+    }
   }
 
   // Wash

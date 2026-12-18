@@ -160,40 +160,20 @@ public static class OsdOverlay
             g.FillPath(shadow, shadowPath);
         }
 
-        // Woven Desk card: olive charcoal with a subtle top-to-bottom falloff.
+        // Dragon's Desk card: neutral graphite with a subtle top-to-bottom falloff.
         using var card = RoundedRect(CardLeft, CardTop, CardWidth, CardHeight, CardRadius);
         using (var fill = new LinearGradientBrush(
             new PointF(0, CardTop),
             new PointF(0, CardTop + CardHeight),
-            Color.FromArgb(242, 30, 37, 26),
-            Color.FromArgb(236, 15, 19, 13)))
+            Color.FromArgb(244, 28, 31, 38),
+            Color.FromArgb(238, 15, 17, 22)))
         {
             g.FillPath(fill, card);
         }
 
-        // Woven diagonal thread lines, clipped to the card.
-        g.SetClip(card);
-        using (var thread = new Pen(Color.FromArgb(11, 238, 232, 216), 1f))
-        {
-            for (float x = -CardHeight; x < CardWidth + CardHeight; x += 7f)
-            {
-                g.DrawLine(thread, CardLeft + x, CardTop + CardHeight, CardLeft + x + CardHeight, CardTop);
-            }
-        }
-        g.ResetClip();
-
-        using (var border = new Pen(Color.FromArgb(46, 238, 232, 216), 1f))
+        using (var border = new Pen(Color.FromArgb(42, 255, 255, 255), 1f))
         {
             g.DrawPath(border, card);
-        }
-
-        // Stitched inner rule.
-        using (var stitchPath = RoundedRect(CardLeft + 7, CardTop + 7, CardWidth - 14, CardHeight - 14, 9f))
-        using (var stitch = new Pen(Color.FromArgb(70, 238, 232, 216), 1f))
-        {
-            stitch.DashStyle = DashStyle.Custom;
-            stitch.DashPattern = new[] { 2.2f, 2.6f };
-            g.DrawPath(stitch, stitchPath);
         }
 
         float cx = CardLeft + CardWidth / 2f;
@@ -201,14 +181,14 @@ public static class OsdOverlay
         const float R = 22f;
         if (active)
         {
-            using var badge = new SolidBrush(Color.FromArgb(255, 232, 106, 51));
+            using var badge = new SolidBrush(Color.FromArgb(255, 225, 6, 0));
             g.FillEllipse(badge, cx - R, cy - R, R * 2, R * 2);
-            using var highlight = new Pen(Color.FromArgb(80, 255, 255, 255), 1f);
+            using var highlight = new Pen(Color.FromArgb(64, 255, 255, 255), 1f);
             g.DrawArc(highlight, cx - R + 3, cy - R + 3, (R - 3) * 2, (R - 3) * 2, 200, 70);
 
-            // Double eighth note in deep ink.
-            using var ink = new SolidBrush(Color.FromArgb(255, 27, 14, 6));
-            using var stem = new Pen(Color.FromArgb(255, 27, 14, 6), 2.2f)
+            // Double eighth note in white.
+            using var ink = new SolidBrush(Color.FromArgb(255, 255, 255, 255));
+            using var stem = new Pen(Color.FromArgb(255, 255, 255, 255), 2.2f)
             {
                 StartCap = LineCap.Round,
                 EndCap = LineCap.Round,
@@ -217,7 +197,7 @@ public static class OsdOverlay
             g.FillEllipse(ink, cx + 0.5f, cy + 0.5f, 10.5f, 7.5f);
             g.DrawLine(stem, cx - 3.2f, cy + 7.5f, cx - 3.2f, cy - 9.5f);
             g.DrawLine(stem, cx + 9.8f, cy + 4.5f, cx + 9.8f, cy - 12.5f);
-            using var beam = new SolidBrush(Color.FromArgb(255, 27, 14, 6));
+            using var beam = new SolidBrush(Color.FromArgb(255, 255, 255, 255));
             g.FillPolygon(beam, new[]
             {
                 new PointF(cx - 4.2f, cy - 10.5f),
@@ -228,11 +208,11 @@ public static class OsdOverlay
         }
         else
         {
-            using var badge = new SolidBrush(Color.FromArgb(255, 32, 40, 30));
+            using var badge = new SolidBrush(Color.FromArgb(255, 38, 42, 52));
             g.FillEllipse(badge, cx - R, cy - R, R * 2, R * 2);
-            using var ring = new Pen(Color.FromArgb(58, 238, 232, 216), 1f);
+            using var ring = new Pen(Color.FromArgb(54, 255, 255, 255), 1f);
             g.DrawEllipse(ring, cx - R, cy - R, R * 2, R * 2);
-            using var bar = new SolidBrush(Color.FromArgb(214, 238, 232, 216));
+            using var bar = new SolidBrush(Color.FromArgb(214, 213, 218, 229));
             using var barPath1 = RoundedRect(cx - 8.5f, cy - 9f, 6f, 18f, 2f);
             using var barPath2 = RoundedRect(cx + 2.5f, cy - 9f, 6f, 18f, 2f);
             g.FillPath(bar, barPath1);
