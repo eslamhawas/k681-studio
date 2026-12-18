@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.5.0 — 2026-12-18
+
+### Added
+
+- New "Woven Desk" interface, rebuilt as a WebView2 web UI (HTML/CSS/JS) inside the existing WinUI 3 host and C# device backend:
+  - Device home with a live keyboard stage on a stitched woven mat; a single soft light wash follows the keyboard's real lighting color and brightness.
+  - Quick controls for lighting on/off, next effect, brightness 0–4, speed 0–4, media mode, sleep timer and profile save.
+  - Redesigned Lighting, Per-key painting, Keymap, Macros, Knob, Music reactive, Profiles and Settings pages with the same device behavior and capability truth.
+  - Profile and configuration values are now shown with real units, link capability and live/cached status beside the controls.
+- New WebView2 tray flyout that keeps its card height in sync with the UI, with profile switching, lighting on/off/next, brightness and speed steppers, media mode, Open, Settings and Exit.
+- New woven K brand mark and matching multi-size app/tray icon; the old dragon mark is replaced.
+- Restyled media-mode OSD: olive-charcoal woven card with a stitched rule; active media mode shows the thread-orange music badge, inactive shows pause bars.
+- Bundled Archivo variable and Noto Sans Arabic variable fonts (SIL Open Font License, license files included in `web/fonts`).
+- First-class English and Arabic RTL layouts and light/dark themes across all nine pages, the flyout and empty/loading/error states.
+
+### Changed
+
+- The UI layer is now `src/K681Studio.App/web/**`; a JSON-RPC style `WebBridge` connects it to the existing `DeviceService`, `ProfileService`, `KnobRouter`, `MusicService` and `StartupService`.
+- All device reads and writes still go through the existing verified/snapshotted paths, stale-page guard, startup/reopen sync and no-background-polling behavior.
+- Desktop screenshots in `docs/screenshots` now show the redesigned app.
+
+### Fixed
+
+- Keymap no longer shows duplicate secondary labels for every default key binding; default key/modifier names are compared against the profile geometry labels.
+- Tray flyout pre-warming is kept hidden off-screen and can no longer be mistaken for the main window by the single-instance activation path.
+- Main window appearance and close-to-tray checks now reload `settings.json`, so changes made in Settings take effect immediately.
+
+### Notes
+
+- Same device and link limitations as 1.4.2: keymap, per-key colors, macros and music frames require USB; the K681 PRO does not expose a battery percentage to the host (use Fn+Alt on the keyboard); media mode cannot hook over elevated foreground apps.
+- Windows-only in this release; the Avalonia/Linux port is still planned.
+
 ## 1.4.2 — 2026-12-10
 
 ### Fixed

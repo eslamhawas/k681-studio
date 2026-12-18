@@ -1,9 +1,10 @@
 using System.Runtime.InteropServices;
-using K681Studio.App.Controls;
+using K681Studio.App;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.Graphics;
 using WinRT.Interop;
@@ -11,8 +12,9 @@ using WinRT.Interop;
 namespace K681Studio.App.Services;
 
 /// <summary>
-/// Borderless topmost window that hosts the tray flyout. It hides on
-/// deactivation so clicking elsewhere dismisses it.
+/// Borderless topmost window that hosts the WebView2 tray flyout. It hides on
+/// deactivation so clicking elsewhere dismisses it, and follows the height
+/// reported by the web UI for its rounded card.
 /// </summary>
 public sealed class TrayFlyoutWindow : Window
 {
@@ -34,27 +36,43 @@ public sealed class TrayFlyoutWindow : Window
     private const int MDT_EFFECTIVE_DPI = 0;
     private const uint MONITOR_DEFAULTTONEAREST = 2;
     private const double ClientWidth = 404;
+    private const double MinHeight = 180;
+    private const double MaxHeight = 640;
 
-    private readonly TrayFlyout _flyout;
+    private readonly WebBridge _bridge = WebBridge.Current;
     private readonly AppWindow _appWindow;
     private readonly IntPtr _hwnd;
+    private readonly Grid _rootGrid;
+    private readonly WebView2 _browser;
     private DispatcherQueueTimer? _hideTimer;
     private DispatcherQueueTimer? _activateTimer;
     private int _activateTries;
     private bool _initializing;
     private long _openedAt;
     private int _frameHeight;
+    private double _heightDip = 430;
+    private double _scale = 1.0;
+    private bool _hasAnchor;
+    private int _anchorX;
+    private int _anchorY;
+    private bool _attachStarted;
 
     public bool IsOpen { get; private set; }
     public event EventHandler? Opened;
     public event EventHandler? Dismissed;
 
-    public TrayFlyoutWindow(TrayFlyout flyout)
+    public TrayFlyoutWindow()
     {
-        _flyout = flyout;
-        Title = "K681 Studio";
-        Content = flyout;
-        try { SystemBackdrop = new DesktopAcrylicBackdrop(); } catch { }
+        Title = "K681 Studio Flyout";
+        _rootGrid = new Grid { Background = new SolidColorBrush(Colors.Transparent) };
+        _browser = new WebView2
+        {
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Stretch,
+        };
+        try { _browser.DefaultBackgroundColor = Colors.Transparent; } catch { }
+        _rootGrid.Children.Add(_browser);
+        Content = _rootGrid;
 
         _hwnd = WindowNative.GetWindowHandle(this);
         _appWindow = AppWindow.GetFromWindowId(Win32Interop.GetWindowIdFromWindow(_hwnd));
@@ -83,25 +101,85 @@ public sealed class TrayFlyoutWindow : Window
         // Load the content once while completely off-screen. The window is never
         // activated here, so startup focus stays on the main window.
         _initializing = true;
-        _appWindow.MoveAndResize(new RectInt32(-32000, -32000, 410, 430));
+        _appWindow.MoveAndResize(new RectInt32(-32000, -32000, 410, (int)Math.Ceiling(_heightDip)));
         try { _appWindow.Show(false); } catch { Activate(); }
-        _appWindow.Hide();
         _initializing = false;
 
+        // Fallback: make sure the pre-warmed window is hidden even if the
+        // WebView2 attach takes longer than expected.
+        var hidePrewarm = DispatcherQueue.CreateTimer();
+        hidePrewarm.Interval = TimeSpan.FromMilliseconds(1400);
+        hidePrewarm.IsRepeating = false;
+        hidePrewarm.Tick += (_, _) =>
+        {
+            if (IsOpen) return;
+            try { _appWindow.Hide(); } catch { }
+        };
+        hidePrewarm.Start();
+
+        _rootGrid.Loaded += async (_, _) =>
+        {
+            if (_attachStarted) return;
+            _attachStarted = true;
+            try
+            {
+                await _bridge.AttachFlyoutAsync(_browser, "flyout");
+            }
+            catch (Exception ex)
+            {
+                App.LogCrash("Flyout WebView", ex);
+            }
+            if (!IsOpen)
+            {
+                try { _appWindow.Hide(); } catch { }
+            }
+        };
+
+        _bridge.FlyoutHeightChanged += OnFlyoutHeightChanged;
         Activated += OnActivated;
+        Closed += (_, _) => _bridge.FlyoutHeightChanged -= OnFlyoutHeightChanged;
+    }
+
+    private void OnFlyoutHeightChanged(double height)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            double clamped = Math.Clamp(height, MinHeight, MaxHeight);
+            if (Math.Abs(clamped - _heightDip) < 0.5) return;
+            _heightDip = clamped;
+            if (IsOpen)
+                ApplyGeometry();
+        });
     }
 
     public void ShowAt(System.Drawing.Point cursor)
     {
         _hideTimer?.Stop();
-        _flyout.Refresh();
-        _flyout.Measure(new Windows.Foundation.Size(ClientWidth, double.PositiveInfinity));
+        _anchorX = cursor.X;
+        _anchorY = cursor.Y;
+        _scale = GetScaleAt(cursor);
+        _hasAnchor = true;
+        _heightDip = Math.Clamp(_heightDip, MinHeight, MaxHeight);
 
-        double scale = GetScaleAt(cursor);
-        double heightDip = _flyout.DesiredSize.Height;
-        if (heightDip <= 0)
-            heightDip = 360;
-        heightDip = Math.Clamp(heightDip + 4, 220, 560);
+        ApplyGeometry();
+        IsOpen = true;
+        _openedAt = Environment.TickCount64;
+        _appWindow.Show();
+        Activate();
+        EnsureForeground();
+        _browser.Focus(FocusState.Programmatic);
+        _bridge.BroadcastState();
+        StartForegroundRetries();
+        Opened?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void ApplyGeometry()
+    {
+        if (!_hasAnchor) return;
+        var cursor = new System.Drawing.Point(_anchorX, _anchorY);
+        double scale = _scale;
+        int widthDip = (int)Math.Ceiling(ClientWidth);
+        int heightDip = (int)Math.Ceiling(_heightDip);
 
         // Move to the target monitor first so the Win32 frame is measured at its DPI.
         _appWindow.Move(new PointInt32(cursor.X, cursor.Y));
@@ -110,7 +188,7 @@ public sealed class TrayFlyoutWindow : Window
         int frameWidth = Math.Max(0, (windowRect.Right - windowRect.Left) - (clientRect.Right - clientRect.Left));
         _frameHeight = Math.Max(0, (windowRect.Bottom - windowRect.Top) - (clientRect.Bottom - clientRect.Top));
 
-        int width = (int)Math.Ceiling(ClientWidth * scale) + frameWidth;
+        int width = (int)Math.Ceiling(widthDip * scale) + frameWidth;
         int height = (int)Math.Ceiling(heightDip * scale) + _frameHeight;
         int gap = (int)Math.Round(10 * scale);
 
@@ -131,14 +209,6 @@ public sealed class TrayFlyoutWindow : Window
 
         _appWindow.MoveAndResize(new RectInt32(x, y, width, height));
         ApplyRoundedRegion(width, height, scale);
-        IsOpen = true;
-        _openedAt = Environment.TickCount64;
-        _appWindow.Show();
-        Activate();
-        EnsureForeground();
-        _flyout.Focus(FocusState.Programmatic);
-        StartForegroundRetries();
-        Opened?.Invoke(this, EventArgs.Empty);
     }
 
     private void StartForegroundRetries()
@@ -214,6 +284,7 @@ public sealed class TrayFlyoutWindow : Window
         if (_initializing) return;
         if (args.WindowActivationState == WindowActivationState.Deactivated)
         {
+            if (!IsOpen) return;
             if (Environment.TickCount64 - _openedAt < 400) return;
             _hideTimer ??= DispatcherQueue.CreateTimer();
             _hideTimer.Interval = TimeSpan.FromMilliseconds(220);
@@ -271,7 +342,7 @@ public sealed class TrayFlyoutWindow : Window
             }
         }
         catch { }
-        return _flyout.XamlRoot?.RasterizationScale ?? 1.0;
+        return _rootGrid.XamlRoot?.RasterizationScale ?? 1.0;
     }
 
     [StructLayout(LayoutKind.Sequential)]

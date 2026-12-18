@@ -150,49 +150,93 @@ public static class OsdOverlay
         g.Clear(Color.Transparent);
         g.ScaleTransform((float)scale, (float)scale);
 
-        // Soft drop shadow behind the rounded card.
-        using (var shadowPath = RoundedRect(CardLeft, CardTop + 6, CardWidth, CardHeight, CardRadius))
-        using (var shadow = new SolidBrush(Color.FromArgb(58, 0, 0, 0)))
+        // Soft layered drop shadow behind the rounded card.
+        for (int i = 0; i < 4; i++)
         {
+            float spread = i * 1.5f;
+            using var shadowPath = RoundedRect(
+                CardLeft - spread * 0.4f, CardTop + 4 + spread, CardWidth + spread * 0.8f, CardHeight + spread * 0.4f, CardRadius + spread);
+            using var shadow = new SolidBrush(Color.FromArgb(20 - i * 4, 0, 0, 0));
             g.FillPath(shadow, shadowPath);
         }
 
-        // Translucent graphite card with a subtle top-to-bottom falloff.
+        // Woven Desk card: olive charcoal with a subtle top-to-bottom falloff.
         using var card = RoundedRect(CardLeft, CardTop, CardWidth, CardHeight, CardRadius);
         using (var fill = new LinearGradientBrush(
             new PointF(0, CardTop),
             new PointF(0, CardTop + CardHeight),
-            Color.FromArgb(224, 54, 58, 68),
-            Color.FromArgb(208, 26, 29, 36)))
+            Color.FromArgb(242, 30, 37, 26),
+            Color.FromArgb(236, 15, 19, 13)))
         {
             g.FillPath(fill, card);
         }
-        using (var border = new Pen(Color.FromArgb(52, 255, 255, 255), 1f))
+
+        // Woven diagonal thread lines, clipped to the card.
+        g.SetClip(card);
+        using (var thread = new Pen(Color.FromArgb(11, 238, 232, 216), 1f))
+        {
+            for (float x = -CardHeight; x < CardWidth + CardHeight; x += 7f)
+            {
+                g.DrawLine(thread, CardLeft + x, CardTop + CardHeight, CardLeft + x + CardHeight, CardTop);
+            }
+        }
+        g.ResetClip();
+
+        using (var border = new Pen(Color.FromArgb(46, 238, 232, 216), 1f))
         {
             g.DrawPath(border, card);
         }
 
-        string glyph = active ? "\uE8D6" : "\uE74F";
-        using var iconFont = new Font("Segoe Fluent Icons", 48, FontStyle.Regular, GraphicsUnit.Pixel);
-        using var format = new StringFormat
+        // Stitched inner rule.
+        using (var stitchPath = RoundedRect(CardLeft + 7, CardTop + 7, CardWidth - 14, CardHeight - 14, 9f))
+        using (var stitch = new Pen(Color.FromArgb(70, 238, 232, 216), 1f))
         {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-        };
-        var iconRect = new RectangleF(CardLeft, CardTop, CardWidth, CardHeight);
-
-        // A soft black shadow keeps the white glyph readable on light content.
-        for (int i = 4; i >= 1; i--)
-        {
-            byte alpha = (byte)Math.Max(8, 30 - i * 5);
-            using var glyphShadow = new SolidBrush(Color.FromArgb(alpha, 0, 0, 0));
-            g.DrawString(glyph, iconFont, glyphShadow,
-                new RectangleF(iconRect.X + i, iconRect.Y + i + 1, iconRect.Width, iconRect.Height), format);
+            stitch.DashStyle = DashStyle.Custom;
+            stitch.DashPattern = new[] { 2.2f, 2.6f };
+            g.DrawPath(stitch, stitchPath);
         }
 
-        using (var white = new SolidBrush(Color.FromArgb(250, 255, 255, 255)))
+        float cx = CardLeft + CardWidth / 2f;
+        float cy = CardTop + CardHeight / 2f;
+        const float R = 22f;
+        if (active)
         {
-            g.DrawString(glyph, iconFont, white, iconRect, format);
+            using var badge = new SolidBrush(Color.FromArgb(255, 232, 106, 51));
+            g.FillEllipse(badge, cx - R, cy - R, R * 2, R * 2);
+            using var highlight = new Pen(Color.FromArgb(80, 255, 255, 255), 1f);
+            g.DrawArc(highlight, cx - R + 3, cy - R + 3, (R - 3) * 2, (R - 3) * 2, 200, 70);
+
+            // Double eighth note in deep ink.
+            using var ink = new SolidBrush(Color.FromArgb(255, 27, 14, 6));
+            using var stem = new Pen(Color.FromArgb(255, 27, 14, 6), 2.2f)
+            {
+                StartCap = LineCap.Round,
+                EndCap = LineCap.Round,
+            };
+            g.FillEllipse(ink, cx - 12.5f, cy + 3.5f, 10.5f, 7.5f);
+            g.FillEllipse(ink, cx + 0.5f, cy + 0.5f, 10.5f, 7.5f);
+            g.DrawLine(stem, cx - 3.2f, cy + 7.5f, cx - 3.2f, cy - 9.5f);
+            g.DrawLine(stem, cx + 9.8f, cy + 4.5f, cx + 9.8f, cy - 12.5f);
+            using var beam = new SolidBrush(Color.FromArgb(255, 27, 14, 6));
+            g.FillPolygon(beam, new[]
+            {
+                new PointF(cx - 4.2f, cy - 10.5f),
+                new PointF(cx + 10.8f, cy - 13.5f),
+                new PointF(cx + 10.8f, cy - 8.2f),
+                new PointF(cx - 4.2f, cy - 5.2f),
+            });
+        }
+        else
+        {
+            using var badge = new SolidBrush(Color.FromArgb(255, 32, 40, 30));
+            g.FillEllipse(badge, cx - R, cy - R, R * 2, R * 2);
+            using var ring = new Pen(Color.FromArgb(58, 238, 232, 216), 1f);
+            g.DrawEllipse(ring, cx - R, cy - R, R * 2, R * 2);
+            using var bar = new SolidBrush(Color.FromArgb(214, 238, 232, 216));
+            using var barPath1 = RoundedRect(cx - 8.5f, cy - 9f, 6f, 18f, 2f);
+            using var barPath2 = RoundedRect(cx + 2.5f, cy - 9f, 6f, 18f, 2f);
+            g.FillPath(bar, barPath1);
+            g.FillPath(bar, barPath2);
         }
 
         return bmp;
