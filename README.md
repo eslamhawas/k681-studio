@@ -12,9 +12,9 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 
 The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a Windows desktop replacement with a **Dragon's Desk** interface rendered in WebView2 (HTML/CSS/JS) inside a small WinUI 3 host, backed by a C#/.NET device layer. It talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
-The interface is a clean obsidian-and-graphite desktop with silver text, dragon-red accents and the dragon crest back on the brand tile and app/tray icon. The owner's real K681MG-RGB-PRO MG (mint/white) sits on a dark graphite stage as a 1:1 75% keyboard replica — pale-mint alphas with dark legends, medium-mint modifiers with white legends, deep-mint Esc/Enter/Space/arrows, white housing with a mint lower shell, colored A/M/battery status LEDs and a knurled mint knob; the CGC cream/forest-green/plum colorway is kept in the code for future automatic selection based on the connected keyboard. Its lighting glows from an LED layer beneath the keycaps — never by painting the caps — with animated previews for the 17 effects defined by the original software, custom per-key colors and live music frames, and preview speed follows the selected speed 0–4 on a calibrated slow ramp. One soft stage wash follows the same real lighting color and brightness, while quick controls, link capability and live/cached state sit beside it. The same web UI powers all nine pages, the tray flyout and the media-mode OSD. English/Arabic RTL and light/dark are first-class, and every device feature and safety rule from 1.4.x is preserved. Screenshots below were captured from the running app (v1.5.0).
+The interface is a clean obsidian-and-graphite desktop with silver text, dragon-red accents and the dragon crest back on the brand tile and app/tray icon. The owner's real K681MG-RGB-PRO MG (mint/white) sits on a dark graphite stage as a 1:1 75% keyboard replica — pale-mint alphas with dark legends, medium-mint modifiers with white legends, deep-mint Esc/Enter/Space/arrows, white housing with a mint lower shell, colored A/M/battery status LEDs and a knurled mint knob; the CGC cream/forest-green/plum colorway is kept in the code for future automatic selection based on the connected keyboard. Its lighting glows from an LED layer beneath the keycaps — never by painting the caps — with animated previews for the 17 effects defined by the original software, custom per-key colors and live music frames, and preview speed follows the selected speed 0–4 on a calibrated slow ramp. One soft stage wash follows the same real lighting color and brightness, while quick controls, link capability and live/cached state sit beside it. The same web UI powers all nine pages, the tray flyout and the media-mode OSD. English/Arabic RTL and light/dark are first-class, and every device feature and safety rule from 1.4.x is preserved. Screenshots below show K681 Studio v1.5.0.
 
-![K681 Studio device home](docs/screenshots/dashboard.png)
+![K681 Studio device home](docs/screenshots/dashboard.png?v=2)
 
 ## What it does
 
@@ -58,23 +58,23 @@ Wired and 2.4G detection, battery state when the firmware exposes it, automatic 
 
 | Lighting | Keymap |
 | --- | --- |
-| ![](docs/screenshots/lighting.png) | ![](docs/screenshots/keymap.png) |
+| ![](docs/screenshots/lighting.png?v=2) | ![](docs/screenshots/keymap.png?v=2) |
 
 | Per-key painting | Macros |
 | --- | --- |
-| ![](docs/screenshots/perkey.png) | ![](docs/screenshots/macros.png) |
+| ![](docs/screenshots/perkey.png?v=2) | ![](docs/screenshots/macros.png?v=2) |
 
 | Music reactive | Knob |
 | --- | --- |
-| ![](docs/screenshots/music.png) | ![](docs/screenshots/knob.png) |
+| ![](docs/screenshots/music.png?v=2) | ![](docs/screenshots/knob.png?v=2) |
 
 | Profiles | Settings |
 | --- | --- |
-| ![](docs/screenshots/profiles.png) | ![](docs/screenshots/settings.png) |
+| ![](docs/screenshots/profiles.png?v=2) | ![](docs/screenshots/settings.png?v=2) |
 
 | Tray flyout | Device home (العربية) |
 | --- | --- |
-| ![](docs/screenshots/flyout.png) | ![](docs/screenshots/dashboard-ar.png) |
+| ![](docs/screenshots/flyout.png?v=2) | ![](docs/screenshots/dashboard-ar.png?v=2) |
 
 ## Install
 
