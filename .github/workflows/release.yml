@@ -82,7 +82,22 @@ jobs:
             "Themes\Theme.xbf",
             "Views\DashboardPage.xbf",
             "Controls\TrayFlyout.xbf",
-            "K681Studio.App.pri"
+            "K681Studio.App.pri",
+            "Assets\app.ico",
+            "Assets\woven-mark.png",
+            "web\index.html",
+            "web\flyout.html",
+            "web\css\tokens.css",
+            "web\css\app.css",
+            "web\css\flyout.css",
+            "web\js\app.js",
+            "web\js\bridge.js",
+            "web\js\flyout.js",
+            "web\js\profile-data.js",
+            "web\fonts\archivo-latin-var.woff2",
+            "web\fonts\noto-sans-arabic-var.woff2",
+            "web\fonts\OFL-Archivo.txt",
+            "web\fonts\OFL-NotoSansArabic.txt"
           )
           $missing = $required | Where-Object { -not (Test-Path (Join-Path "dist\app" $_)) }
           if ($missing) {

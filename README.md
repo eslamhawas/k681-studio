@@ -8,11 +8,13 @@ Unofficial Windows software for the **Redragon K681MG-RGB-PRO** (sold as the **C
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
 
-**Current release: v1.4.2 (Windows).** Linux support is planned via the Avalonia port.
+**Current release: v1.5.0 (Windows).** Linux support is planned via the Avalonia port.
 
-The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a small WinUI 3 replacement that talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
+The OEM tool is a fixed-size MFC application from the Windows 7 era. K681 Studio is a Windows desktop replacement with a **Woven Desk** interface rendered in WebView2 (HTML/CSS/JS) inside a small WinUI 3 host, backed by a C#/.NET device layer. It talks to the keyboard's HID protocol directly: lighting, per-key colors, four keymap layers, the on-board macro bank, music-reactive frames, and a media mode for the rotary knob. Profile, keymap, RGB and macro writes are snapshotted and verified; the tray flyout's quick lighting actions use a fast optimistic path. Nothing is flashed.
 
-![K681 Studio dashboard](docs/screenshots/dashboard.png)
+The interface puts the real keyboard on a stitched woven mat: one soft light wash follows the keyboard's actual lighting color and brightness, while quick controls, link capability and live/cached state sit beside it. The same web UI powers all nine pages, the tray flyout and the media-mode OSD. English/Arabic RTL and light/dark are first-class, and every device feature and safety rule from 1.4.x is preserved. Screenshots below were captured from the running app (v1.5.0).
+
+![K681 Studio device home](docs/screenshots/dashboard.png)
 
 ## What it does
 
@@ -66,6 +68,14 @@ Wired and 2.4G detection, battery state when the firmware exposes it, automatic 
 | --- | --- |
 | ![](docs/screenshots/music.png) | ![](docs/screenshots/knob.png) |
 
+| Profiles | Settings |
+| --- | --- |
+| ![](docs/screenshots/profiles.png) | ![](docs/screenshots/settings.png) |
+
+| Tray flyout | Device home (العربية) |
+| --- | --- |
+| ![](docs/screenshots/flyout.png) | ![](docs/screenshots/dashboard-ar.png) |
+
 ## Install
 
 Requirements: **Windows 10 1809+ or Windows 11, x64**.
@@ -108,8 +118,10 @@ Publish a portable, self-contained folder:
 dotnet publish src\K681Studio.App\K681Studio.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   --self-contained true `
-  -o dist\K681Studio-1.4.2-win-x64
+  -o dist\K681Studio-1.5.0-win-x64
 ```
+
+The UI lives in `src/K681Studio.App/web` and is copied into the build output automatically. `Services/WebBridge.cs` exposes device/service calls to the web layer; `MainWindow` hosts the main WebView2 and `Services/TrayFlyoutWindow` hosts the WebView2 flyout. Opening `web/index.html` directly in a browser uses a local mock bridge for layout preview only; the installed app always talks to the real C# backend.
 
 The protocol probe is a separate diagnostic tool:
 
@@ -124,8 +136,8 @@ dotnet run --project src\K681Studio.Probe -c Release -- --macro
 Releases are produced by the [Release workflow](.github/workflows/release.yml). Push a semantic version tag and GitHub Actions will run the tests, publish the self-contained Windows build, create the portable zip and SHA-256, upload the workflow artifact, and create the GitHub release:
 
 ```powershell
-git tag -a v1.4.2 -m "K681 Studio 1.4.2"
-git push origin v1.4.2
+git tag -a v1.5.0 -m "K681 Studio 1.5.0"
+git push origin v1.5.0
 ```
 
 The tag value is used as the executable version, so `v1.0.1` produces `K681-Studio-1.0.1-win-x64.zip`. Update `CHANGELOG.md` before tagging if you want it in the release body.
@@ -133,6 +145,8 @@ The tag value is used as the executable version, so `v1.0.1` produces `K681-Stud
 A dry run is available from **Actions → Release → Run workflow** with `create_release` disabled.
 
 ## How it works
+
+K681 Studio has two layers: the WinUI 3 host (window, tray icon, WebView2 cabling, wake watcher, knob hook, OSD) and the device backend in `K681Studio.Core` / `Services`. The web UI sends JSON-RPC style messages through `WebBridge`; every device read or write still goes through `DeviceService`, `ProfileService` and the existing verified/snapshotted write paths.
 
 The keyboard uses the BYCOMBO / "3632" HID protocol family:
 
@@ -156,7 +170,7 @@ If you have another K681 revision, open an issue with the identity response and 
 
 ## Known limitations
 
-- Windows only in 1.4.2. A Linux port is planned around Avalonia and the existing protocol core.
+- Windows only in 1.5.0 (WebView2 Runtime is required for the interface; Windows 11 and current Windows 10 include it). A Linux port is planned around Avalonia and the existing protocol core.
 - Keymap, per-key RGB, macros and music frames need the USB cable.
 - Bluetooth reads its config page once at startup when no profile is active; a failed read leaves cached values until Refresh. If the page is missing, press Refresh once.
 - Media mode cannot run over apps that run as administrator because Windows UIPI blocks hooks and injected media keys from a non-elevated app.
@@ -172,8 +186,9 @@ The protocol work stands on the shoulders of these projects:
 - [AULA Hub](https://github.com/xx12ek/aula-f99-pro-hub) (MIT) — BYCOMBO/3632 protocol notes and device profile data for a sibling keyboard.
 - [omarchy-peripheral-battery](https://github.com/YassineSawahi/omarchy-peripheral-battery) (MIT) — K681 2.4G receiver notes.
 - [HidSharp](https://github.com/IntergatedCircuits/HidSharp), [NAudio](https://github.com/naudio/NAudio), [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet).
+- [Archivo](https://fonts.google.com/specimen/Archivo) and [Noto Sans Arabic](https://fonts.google.com/noto/specimen/Noto+Sans+Arabic) variable fonts, licensed under the SIL Open Font License (license texts in `src/K681Studio.App/web/fonts`).
 
-No Redragon/OEM binaries, skins or text assets are redistributed. The generated device profile contains only functional geometry, matrix indices and effect identifiers needed for interoperability.
+No Redragon/OEM binaries, skins or text assets are redistributed. The generated device profile contains only functional geometry, matrix indices and effect identifiers needed for interoperability. The woven brand mark and app/tray icon are procedurally drawn for this project from the Woven Desk mark geometry; no third-party artwork is included.
 
 ## License
 

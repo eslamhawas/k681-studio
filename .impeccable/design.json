@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T07:50:00+02:00",
+  "title": "Design System: K681 Studio",
+  "extensions": {
+    "colorMeta": {
+      "thread-orange": {
+        "role": "primary",
+        "displayName": "Thread Orange",
+        "canonical": "#e86a33",
+        "tonalRamp": ["#2b1509", "#4d2410", "#743516", "#9c451b", "#c5521f", "#e86a33", "#f08f63", "#f6b698"]
+      },
+      "thread-orange-light": {
+        "role": "primary",
+        "displayName": "Thread Orange Light",
+        "canonical": "#ad4113",
+        "tonalRamp": ["#2b1509", "#4d2410", "#6f3112", "#8d3a13", "#ad4113", "#c95a29", "#dd8357", "#ecb08f"]
+      },
+      "olive-charcoal": {
+        "role": "neutral",
+        "displayName": "Olive Charcoal",
+        "canonical": "#11140f",
+        "tonalRamp": ["#0b0d0a", "#11140f", "#1a2018", "#222a20", "#2b3529", "#3b473a", "#6f7466", "#eee8d8"]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "canonical": "#eee8d8",
+        "tonalRamp": ["#1b2018", "#3b3d32", "#666a5a", "#928f7c", "#bdb9a5", "#d8d1bf", "#eee8d8", "#faf6ec"]
+      },
+      "linen-field-light": {
+        "role": "neutral",
+        "displayName": "Linen Field",
+        "canonical": "#ede7d9",
+        "tonalRamp": ["#1b2018", "#3f4237", "#666a5a", "#928f7c", "#bcb5a2", "#d6cdba", "#ede7d9", "#f7f2e8"]
+      },
+      "moss-green": {
+        "role": "tertiary",
+        "displayName": "Moss Green",
+        "canonical": "#a7c957",
+        "tonalRamp": ["#1c2410", "#303d1b", "#495c29", "#647c38", "#86a347", "#a7c957", "#bdd77b", "#d8e8ae"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Page Title", "purpose": "Single page h1 on all nine pages." },
+      "title": { "displayName": "Title", "purpose": "Boot title and larger supporting emphasis." },
+      "body": { "displayName": "Body", "purpose": "Controls, descriptions and list copy." },
+      "label": { "displayName": "Label", "purpose": "Buttons, field labels, tabs and chips." },
+      "micro": { "displayName": "Micro", "purpose": "Hint text, status pills, mat meta and footer version." },
+      "arabic": { "displayName": "Arabic Body", "purpose": "Arabic RTL text using Noto Sans Arabic." }
+    },
+    "shadows": [
+      { "name": "panel-ambient", "value": "0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset", "purpose": "Flat panels in dark theme." },
+      { "name": "panel-ambient-light", "value": "0 20px 44px -34px rgba(54, 42, 22, 0.35), 0 1px 0 rgba(255, 255, 255, 0.55) inset", "purpose": "Flat panels in light theme." },
+      { "name": "popover", "value": "0 24px 58px -20px rgba(0, 0, 0, 0.7)", "purpose": "Dialogs and toasts." },
+      { "name": "mat-recess", "value": "inset 0 1px 0 rgba(238,232,216,.08), inset 0 -34px 64px rgba(0,0,0,.34), 0 12px 28px -24px rgba(0,0,0,.9)", "purpose": "Recessed woven mat stage." },
+      { "name": "keycap-lift", "value": "0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)", "purpose": "Keycaps resting on the mat." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Default hover, focus and surface transitions." },
+      { "name": "duration-fast", "value": "160ms", "purpose": "Buttons, inputs, switches and keycaps." },
+      { "name": "duration-slow", "value": "240ms", "purpose": "Larger surface and color transitions." },
+      { "name": "wash-drift", "value": "washDrift 7s–22s ease-in-out infinite alternate", "purpose": "The single authored ambient light wash on the mat; disabled for custom/off and prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact-rail", "value": "1180px" },
+      { "name": "single-column", "value": "960px" },
+      { "name": "narrow", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main affirmative action on a page or in a modal.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Save to keyboard</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: #e86a33; color: #1b0e06; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.005em; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-primary:hover { background: #f47e48; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #f4b183; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered raised-olive action for supporting controls.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Open folder</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid #313d31; border-radius: 8px; background: #222a20; color: #eee8d8; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-secondary:hover { background: #2b3529; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #f4b183; outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis navigation and toolbar action.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Manage profiles</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #bdb9a5; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-ghost:hover { background: #222a20; color: #eee8d8; } .ds-btn-ghost:focus-visible { outline: 2px solid #f4b183; outline-offset: 2px; } .ds-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line text, hex and numeric input on raised olive.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"Evening Linen\" aria-label=\"Profile name\" />",
+      "css": ".ds-input { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #313d31; border-radius: 8px; background: #222a20; color: #eee8d8; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; transition: border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-input:hover { border-color: #928f7c; } .ds-input:focus { border-color: #e86a33; outline: none; box-shadow: 0 0 0 1px #e86a33; } .ds-input::placeholder { color: #928f7c; } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Toggle Switch",
+      "kind": "input",
+      "description": "Pill switch used across Settings, Knob, flyout and quick controls.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" checked aria-label=\"Lighting\" /><span class=\"ds-switch-ui\"></span></label>",
+      "css": ".ds-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 26px; } .ds-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-switch-ui { position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; background: #2b3529; border: 1px solid #313d31; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch-ui::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #bdb9a5; box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch input:checked + .ds-switch-ui { background: #e86a33; border-color: #e86a33; } .ds-switch input:checked + .ds-switch-ui::after { transform: translateX(16px); background: #1b0e06; } .ds-switch input:focus-visible + .ds-switch-ui { outline: 2px solid #f4b183; outline-offset: 2px; } .ds-switch input:disabled + .ds-switch-ui { opacity: 0.45; }"
+    },
+    {
+      "name": "Flat Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline-bordered olive surface grouping a page section.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-title\">Quick controls</div><p class=\"ds-panel-copy\">Brightness and speed with real units.</p></section>",
+      "css": ".ds-panel { box-sizing: border-box; padding: 18px; border: 1px solid #313d31; border-radius: 12px; background: #1a2018; color: #eee8d8; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; box-shadow: 0 20px 46px -32px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.03) inset; } .ds-panel-title { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; } .ds-panel-copy { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #928f7c; }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Current page indicator in the left rail.",
+      "html": "<button class=\"ds-nav-item ds-nav-item--active\" type=\"button\" aria-current=\"page\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#e86a33\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\"/></svg><span>Device</span></button>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #bdb9a5; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-nav-item:hover { background: #222a20; color: #eee8d8; } .ds-nav-item--active { background: rgba(232,106,51,.14); color: #eee8d8; font-weight: 600; } .ds-nav-item:focus-visible { outline: 2px solid #f4b183; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Tag",
+      "kind": "chip",
+      "refersTo": "tag-accent",
+      "description": "Small state/capability chip such as the active link or profile badge.",
+      "html": "<span class=\"ds-tag\">USB Wired</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #e86a33; border-radius: 6px; background: rgba(232,106,51,.14); color: #e86a33; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.3; white-space: nowrap; }"
+    },
+    {
+      "name": "Woven Mat Stage",
+      "kind": "custom",
+      "refersTo": "woven-mat",
+      "description": "Signature stitched desk mat with a single soft light wash and keyboard host.",
+      "html": "<div class=\"ds-mat\"><div class=\"ds-mat-wash\"></div><div class=\"ds-mat-meta\">K681MG-RGB-PRO · USB Wired</div><div class=\"ds-mat-label\">Fn+Alt · battery</div><div class=\"ds-mat-key\">K</div></div>",
+      "css": ".ds-mat { position: relative; overflow: hidden; min-height: 392px; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background-color: #1a2017; background-image: linear-gradient(180deg, rgba(238,232,216,.045), transparent 26%, rgba(0,0,0,.26)), repeating-linear-gradient(45deg, rgba(238,232,216,.026) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 7px); box-shadow: inset 0 1px 0 rgba(238,232,216,.08), inset 0 -34px 64px rgba(0,0,0,.34), 0 12px 28px -24px rgba(0,0,0,.9); color: #eee8d8; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; isolation: isolate; } .ds-mat::after { content: \"\"; position: absolute; inset: 9px; border: 1.5px dashed rgba(238,232,216,.32); border-radius: 10px; pointer-events: none; z-index: 3; } .ds-mat-wash { position: absolute; inset: -12% -8% -18%; z-index: 1; pointer-events: none; opacity: .35; filter: blur(26px); mix-blend-mode: screen; background: radial-gradient(ellipse 56% 60% at 50% 62%, #e86a33 0%, transparent 68%), radial-gradient(ellipse 44% 48% at 36% 68%, #f47e48 0%, transparent 72%), radial-gradient(ellipse 44% 48% at 64% 66%, #e86a33 0%, transparent 72%); } .ds-mat-meta { position: absolute; z-index: 4; left: 20px; top: 18px; display: flex; align-items: center; gap: 8px; color: rgba(238,232,216,.72); font-size: 11px; font-weight: 600; } .ds-mat-label { position: absolute; z-index: 4; right: 18px; bottom: 16px; padding: 4px 8px; border: 1px dashed rgba(238,232,216,.32); border-radius: 4px; background: rgba(17,20,15,.5); color: rgba(238,232,216,.78); font-size: 10px; font-weight: 600; } .ds-mat-key { position: relative; z-index: 2; width: 72px; height: 72px; border-radius: 12px; background: #283126; border: 1px solid rgba(238,232,216,.14); color: #eee8d8; display: grid; place-items: center; font-weight: 700; }"
+    },
+    {
+      "name": "Keycap Switch",
+      "kind": "custom",
+      "refersTo": "key-switch",
+      "description": "Single keycap from the live keyboard matrix; supports colored and selected states.",
+      "html": "<button class=\"ds-key\" type=\"button\"><span>Esc</span><small>Esc</small></button>",
+      "css": ".ds-key { position: relative; width: 48px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 2px; border: 1px solid rgba(238,232,216,.14); border-radius: 5px; background: linear-gradient(180deg, #283126 0%, #1e261c 100%); color: #eee8d8; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 10px; font-weight: 600; box-shadow: 0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08); cursor: pointer; } .ds-key small { position: absolute; left: 2px; right: 2px; bottom: 2px; font-size: 7px; color: #f0ad7d; overflow: hidden; white-space: nowrap; } .ds-key:hover { border-color: rgba(238,232,216,.4); } .ds-key:focus-visible { outline: 2px solid #f4b183; outline-offset: 1px; } .ds-key.is-colored { background: #e86a33; color: #10140e; border-color: rgba(0,0,0,.38); } .ds-key.is-selected { border-color: #e86a33; box-shadow: 0 0 0 1px #e86a33, 0 1px 0 rgba(0,0,0,.42); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Woven Desk",
+    "overview": "K681 Studio is a warm woven desk surface that catches the keyboard's real light. The interface refuses both neon gamer utility and the generic SaaS dashboard: no glass cards, no glowing outlines, no hero metrics. Instead it commits to an olive-charcoal and linen material world with a single thread-orange accent, Archivo lettering, flat panels and hairline thread rules, and one dark stitched mat on which the user's actual keyboard sits.\n\nThe signature move is the live keyboard stage. The mat is a dark woven textile with a dashed stitch inset; one soft, blurred light wash travels across it, sampled from the keyboard's real effect accent and palette color. In per-key/custom mode the wash samples the actual RGB table, and in Music mode it follows the incoming audio frames. The wash fades out when lighting is off or brightness is zero, so the interface never lights up for a keyboard that is dark.\n\nThe rest of the app stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth is visual material too — linked capability, cached/live configuration state, and the battery limitation (\"Fn+Alt on keyboard\") sit beside the controls they govern. English and Arabic RTL are both first-class, and the light theme turns the desk surface into linen while keeping the mat dark.",
+    "keyCharacteristics": [
+      "Olive-charcoal ground (`#11140f`) with linen text (`#eee8d8`) and one thread-orange accent (`#e86a33`).",
+      "Self-hosted Archivo variable for Latin text; Noto Sans Arabic for Arabic RTL.",
+      "Flat tonal panels with hairline rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as inset shadow on the recessed mat.",
+      "A single dark stitched woven mat per key-bearing surface; the light wash is the only ambient glow in the product.",
+      "Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, mask/consumer labels, link-specific capability notes.",
+      "Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout, and a compact icon-only OSD share the same tokens."
+    ],
+    "rules": [
+      { "name": "The Real Light Rule", "body": "The mat wash and keyboard colors must be derived from the keyboard's actual effect accent, palette color, per-key RGB table or live music frame, scaled by brightness `0–4`; never invent decorative glow when the keyboard is off or brightness is zero.", "section": "colors" },
+      { "name": "The Link Truth Rule", "body": "Every capability value carries its honest unit and link limit beside the control: lighting/sleep work over all links; per-key, keymap, macros and music frames say \"USB only\" off USB; battery says \"Fn+Alt on keyboard\".", "section": "colors" }
+    ],
+    "dos": [
+      "Do derive the mat wash and keyboard preview from the device's real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.",
+      "Do keep the olive-charcoal / linen / thread-orange palette committed in dark and light themes; keep the mat and keycaps dark in both.",
+      "Do keep the mat's stitched dashed rule, hairline panel borders, and flat tonal layering as the primary depth language.",
+      "Do pair numeric quick controls with their real units (`0 / 4`, `min`, `ms`, `s`) and capability/link truth beside them.",
+      "Do use self-hosted Archivo and Noto Sans Arabic; isolate numbers and LTR technical labels with `dir=\"ltr\"` inside Arabic RTL.",
+      "Do render device limits honestly: cached/not-loaded notices, USB-only labels, Fn+Alt battery instruction, and elevated-app media-mode warning.",
+      "Do keep focus-visible rings, 4.5:1 small-text contrast and reduced-motion handling across both themes."
+    ],
+    "donts": [
+      "Don't turn the app into a neon gamer utility or a generic SaaS dashboard: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.",
+      "Don't add kickers/eyebrows, gradient text, hard offset shadows, or one-sided accent stripes inside rounded boxes.",
+      "Don't replace authored 24px stroke icons with emoji, Unicode glyphs, or mixed icon sets.",
+      "Don't introduce decorative glow or animation unrelated to real keyboard light; the mat wash is the only ambient effect.",
+      "Don't invent battery percentages, firmware-update paths, or background polling; preserve verified writes, snapshots/restore and the stale-page guard.",
+      "Don't fake device geometry, link status, profile activation, or Arabic mirroring with hard-coded English-only layouts."
+    ]
+  }
+}

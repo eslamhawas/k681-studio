@@ -1,0 +1,123 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("../fonts/noto-sans-arabic-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --font-ui: "Archivo", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-ar: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-22: 22px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  --rail: 236px;
+  --topbar: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+  --dur-slow: 240ms;
+
+  --bg: #11140f;
+  --bg-2: #151a13;
+  --rail-bg: #141811;
+  --surface: #1a2018;
+  --surface-2: #222a20;
+  --surface-3: #2b3529;
+  --line: #313d31;
+  --line-soft: #253024;
+  --text: #eee8d8;
+  --text-2: #bdb9a5;
+  --text-3: #928f7c;
+  --accent: #e86a33;
+  --accent-hover: #f47e48;
+  --accent-soft: rgba(232, 106, 51, 0.14);
+  --accent-contrast: #1b0e06;
+  --success: #a7c957;
+  --warning: #e3b23c;
+  --danger: #ee7668;
+  --danger-soft: rgba(238, 118, 104, 0.12);
+  --info: #8fb2bf;
+  --focus: #f4b183;
+  --scroll: #3b473a;
+  --shadow-panel: 0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-pop: 0 24px 58px -20px rgba(0, 0, 0, 0.7);
+
+  /* The mat and keyboard stay dark in both themes: a woven desk mat under a keyboard. */
+  --mat: #1a2017;
+  --mat-2: #12170f;
+  --stitch: rgba(238, 232, 216, 0.32);
+  --key: #283126;
+  --key-2: #1e261c;
+  --key-border: rgba(238, 232, 216, 0.14);
+  --key-text: #eee8d8;
+  --key-sub: #f0ad7d;
+  --wash-a: #e86a33;
+  --wash-b: #e86a33;
+  --wash-c: #e86a33;
+  --wash-opacity: 0;
+  --wash-duration: 18s;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ede7d9;
+  --bg-2: #e6dfcf;
+  --rail-bg: #e4dccb;
+  --surface: #f7f2e8;
+  --surface-2: #efe8da;
+  --surface-3: #e4dbc9;
+  --line: #d0c5b1;
+  --line-soft: #dfd5c2;
+  --text: #1b2018;
+  --text-2: #565b4c;
+  --text-3: #666a5a;
+  --accent: #ad4113;
+  --accent-hover: #973710;
+  --accent-soft: rgba(173, 65, 19, 0.12);
+  --accent-contrast: #fff8f0;
+  --success: #4f7a2e;
+  --warning: #82590c;
+  --danger: #b33a34;
+  --danger-soft: rgba(179, 58, 52, 0.1);
+  --info: #3f6e80;
+  --focus: #8a3410;
+  --scroll: #c6bba6;
+  --shadow-panel: 0 20px 44px -34px rgba(54, 42, 22, 0.35), 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  --shadow-pop: 0 24px 58px -22px rgba(54, 42, 22, 0.35);
+}
