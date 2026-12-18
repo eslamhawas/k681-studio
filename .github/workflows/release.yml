@@ -94,6 +94,8 @@ jobs:
             "web\js\app.js",
             "web\js\bridge.js",
             "web\js\flyout.js",
+            "web\js\keyboard.js",
+            "web\js\lighting-preview.js",
             "web\js\profile-data.js",
             "web\fonts\archivo-latin-var.woff2",
             "web\fonts\noto-sans-arabic-var.woff2",
