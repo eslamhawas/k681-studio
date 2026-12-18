@@ -1,331 +1,331 @@
 {
-    "schemaVersion":  2,
-    "generatedAt":  "2026-12-18T08:20:00+02:00",
-    "title":  "Design System: K681 Studio",
-    "extensions":  {
-                       "colorMeta":  {
-                                         "dragon-red":  {
-                                                            "role":  "primary",
-                                                            "displayName":  "Dragon Red",
-                                                            "canonical":  "#f05252",
-                                                            "tonalRamp":  [
-                                                                              "#2b0c0c",
-                                                                              "#4f1414",
-                                                                              "#771d1d",
-                                                                              "#a12929",
-                                                                              "#cb3737",
-                                                                              "#f05252",
-                                                                              "#f67d7d",
-                                                                              "#fbb3b3"
-                                                                          ]
-                                                        },
-                                         "dragon-red-light":  {
-                                                                  "role":  "primary",
-                                                                  "displayName":  "Dragon Red Light",
-                                                                  "canonical":  "#c92a2a",
-                                                                  "tonalRamp":  [
-                                                                                    "#2a0b0b",
-                                                                                    "#4c1212",
-                                                                                    "#6f1a1a",
-                                                                                    "#922222",
-                                                                                    "#c92a2a",
-                                                                                    "#dc5050",
-                                                                                    "#e98383",
-                                                                                    "#f4bcbc"
-                                                                                ]
-                                                              },
-                                         "dragon-crest-red":  {
-                                                                  "role":  "primary",
-                                                                  "displayName":  "Dragon Crest Red",
-                                                                  "canonical":  "#e10600",
-                                                                  "tonalRamp":  [
-                                                                                    "#2b0200",
-                                                                                    "#4d0400",
-                                                                                    "#730600",
-                                                                                    "#990800",
-                                                                                    "#c00a00",
-                                                                                    "#e10600",
-                                                                                    "#f04b45",
-                                                                                    "#f7a39f"
-                                                                                ]
-                                                              },
-                                         "obsidian":  {
-                                                          "role":  "neutral",
-                                                          "displayName":  "Obsidian",
-                                                          "canonical":  "#0d0e11",
-                                                          "tonalRamp":  [
-                                                                            "#08090b",
-                                                                            "#0d0e11",
-                                                                            "#16181d",
-                                                                            "#1e2128",
-                                                                            "#282c35",
-                                                                            "#3a404d",
-                                                                            "#737b8c",
-                                                                            "#eef0f4"
-                                                                        ]
-                                                      },
-                                         "silver-white":  {
-                                                              "role":  "neutral",
-                                                              "displayName":  "Silver White",
-                                                              "canonical":  "#eef0f4",
-                                                              "tonalRamp":  [
-                                                                                "#171a1f",
-                                                                                "#383c45",
-                                                                                "#5d636f",
-                                                                                "#858c99",
-                                                                                "#b9bfcc",
-                                                                                "#d5d9e1",
-                                                                                "#eef0f4",
-                                                                                "#fafbfc"
-                                                                            ]
-                                                          },
-                                         "cloud-field":  {
-                                                             "role":  "neutral",
-                                                             "displayName":  "Cloud Field",
-                                                             "canonical":  "#f1f2f4",
-                                                             "tonalRamp":  [
-                                                                               "#171a1f",
-                                                                               "#3b3f47",
-                                                                               "#5d636e",
-                                                                               "#838995",
-                                                                               "#b8bdc8",
-                                                                               "#d5d8de",
-                                                                               "#f1f2f4",
-                                                                               "#ffffff"
-                                                                           ]
-                                                         },
-                                         "ember-green":  {
-                                                             "role":  "tertiary",
-                                                             "displayName":  "Ember Green",
-                                                             "canonical":  "#7bd88f",
-                                                             "tonalRamp":  [
-                                                                               "#122417",
-                                                                               "#203f29",
-                                                                               "#305f3e",
-                                                                               "#438255",
-                                                                               "#5aab6d",
-                                                                               "#7bd88f",
-                                                                               "#a1e4af",
-                                                                               "#cef2d5"
-                                                                           ]
-                                                         }
-                                     },
-                       "typographyMeta":  {
-                                              "display":  {
-                                                              "displayName":  "Page Title",
-                                                              "purpose":  "Single page h1 on all nine pages."
-                                                          },
-                                              "title":  {
-                                                            "displayName":  "Title",
-                                                            "purpose":  "Boot title and larger supporting emphasis."
-                                                        },
-                                              "body":  {
-                                                           "displayName":  "Body",
-                                                           "purpose":  "Controls, descriptions and list copy."
-                                                       },
-                                              "label":  {
-                                                            "displayName":  "Label",
-                                                            "purpose":  "Buttons, field labels, tabs and chips."
-                                                        },
-                                              "micro":  {
-                                                            "displayName":  "Micro",
-                                                            "purpose":  "Hint text, status pills, stage meta and footer version."
-                                                        },
-                                              "arabic":  {
-                                                             "displayName":  "Arabic Body",
-                                                             "purpose":  "Arabic RTL text using Noto Sans Arabic."
-                                                         }
-                                          },
-                       "shadows":  [
-                                       {
-                                           "name":  "panel-ambient",
-                                           "value":  "0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset",
-                                           "purpose":  "Flat panels in dark theme."
-                                       },
-                                       {
-                                           "name":  "panel-ambient-light",
-                                           "value":  "0 20px 44px -34px rgba(23, 26, 31, 0.3), 0 1px 0 rgba(255, 255, 255, 0.7) inset",
-                                           "purpose":  "Flat panels in light theme."
-                                       },
-                                       {
-                                           "name":  "popover",
-                                           "value":  "0 24px 58px -20px rgba(0, 0, 0, 0.7)",
-                                           "purpose":  "Dialogs and toasts."
-                                       },
-                                       {
-                                           "name":  "stage-inset",
-                                           "value":  "inset 0 1px 0 rgba(238,240,244,.05), 0 14px 30px -26px rgba(0,0,0,.9)",
-                                           "purpose":  "Clean dark stage surface."
-                                       },
-                                       {
-                                           "name":  "keycap-lift",
-                                           "value":  "0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)",
-                                           "purpose":  "Keycaps resting on the stage."
-                                       }
-                                   ],
-                       "motion":  [
-                                      {
-                                          "name":  "ease-standard",
-                                          "value":  "cubic-bezier(0.2, 0.7, 0.2, 1)",
-                                          "purpose":  "Default hover, focus and surface transitions."
-                                      },
-                                      {
-                                          "name":  "duration-fast",
-                                          "value":  "160ms",
-                                          "purpose":  "Buttons, inputs, switches and keycaps."
-                                      },
-                                      {
-                                          "name":  "duration-slow",
-                                          "value":  "240ms",
-                                          "purpose":  "Larger surface and color transitions."
-                                      },
-                                      {
-                                          "name":  "wash-drift",
-                                          "value":  "washDrift 7sâ€“22s ease-in-out infinite alternate",
-                                          "purpose":  "The single ambient light wash on the stage; disabled for custom/off and prefers-reduced-motion."
-                                      }
-                                  ],
-                       "breakpoints":  [
-                                           {
-                                               "name":  "compact-rail",
-                                               "value":  "1180px"
-                                           },
-                                           {
-                                               "name":  "single-column",
-                                               "value":  "960px"
-                                           },
-                                           {
-                                               "name":  "narrow",
-                                               "value":  "520px"
-                                           }
-                                       ]
-                   },
-    "components":  [
-                       {
-                           "name":  "Primary Button",
-                           "kind":  "button",
-                           "refersTo":  "button-primary",
-                           "description":  "Main affirmative action on a page or in a modal.",
-                           "html":  "\u003cbutton class=\"ds-btn-primary\" type=\"button\"\u003eSave to keyboard\u003c/button\u003e",
-                           "css":  ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: #f05252; color: #1a0707; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.005em; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-primary:hover { background: #ff6b6b; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }"
-                       },
-                       {
-                           "name":  "Secondary Button",
-                           "kind":  "button",
-                           "refersTo":  "button-secondary",
-                           "description":  "Bordered raised-graphite action for supporting controls.",
-                           "html":  "\u003cbutton class=\"ds-btn-secondary\" type=\"button\"\u003eOpen folder\u003c/button\u003e",
-                           "css":  ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid #343945; border-radius: 8px; background: #1e2128; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-secondary:hover { background: #282c35; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }"
-                       },
-                       {
-                           "name":  "Ghost Button",
-                           "kind":  "button",
-                           "refersTo":  "button-ghost",
-                           "description":  "Low-emphasis navigation and toolbar action.",
-                           "html":  "\u003cbutton class=\"ds-btn-ghost\" type=\"button\"\u003eManage profiles\u003c/button\u003e",
-                           "css":  ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #b9bfcc; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-ghost:hover { background: #1e2128; color: #eef0f4; } .ds-btn-ghost:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }"
-                       },
-                       {
-                           "name":  "Text Input",
-                           "kind":  "input",
-                           "refersTo":  "input",
-                           "description":  "Single-line text, hex and numeric input on raised graphite.",
-                           "html":  "\u003cinput class=\"ds-input\" type=\"text\" value=\"Evening Ember\" aria-label=\"Profile name\" /\u003e",
-                           "css":  ".ds-input { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #343945; border-radius: 8px; background: #1e2128; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; transition: border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-input:hover { border-color: #8a92a3; } .ds-input:focus { border-color: #f05252; outline: none; box-shadow: 0 0 0 1px #f05252; } .ds-input::placeholder { color: #8a92a3; } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
-                       },
-                       {
-                           "name":  "Toggle Switch",
-                           "kind":  "input",
-                           "description":  "Pill switch used across Settings, Knob, flyout and quick controls.",
-                           "html":  "\u003clabel class=\"ds-switch\"\u003e\u003cinput type=\"checkbox\" checked aria-label=\"Lighting\" /\u003e\u003cspan class=\"ds-switch-ui\"\u003e\u003c/span\u003e\u003c/label\u003e",
-                           "css":  ".ds-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 26px; } .ds-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-switch-ui { position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; background: #282c35; border: 1px solid #343945; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch-ui::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #b9bfcc; box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch input:checked + .ds-switch-ui { background: #f05252; border-color: #f05252; } .ds-switch input:checked + .ds-switch-ui::after { transform: translateX(16px); background: #1a0707; } .ds-switch input:focus-visible + .ds-switch-ui { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-switch input:disabled + .ds-switch-ui { opacity: 0.45; }"
-                       },
-                       {
-                           "name":  "Flat Panel",
-                           "kind":  "card",
-                           "refersTo":  "panel",
-                           "description":  "Hairline-bordered graphite surface grouping a page section.",
-                           "html":  "\u003csection class=\"ds-panel\"\u003e\u003cdiv class=\"ds-panel-title\"\u003eQuick controls\u003c/div\u003e\u003cp class=\"ds-panel-copy\"\u003eBrightness and speed with real units.\u003c/p\u003e\u003c/section\u003e",
-                           "css":  ".ds-panel { box-sizing: border-box; padding: 18px; border: 1px solid #343945; border-radius: 12px; background: #16181d; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; box-shadow: 0 20px 46px -32px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.03) inset; } .ds-panel-title { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; } .ds-panel-copy { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #8a92a3; }"
-                       },
-                       {
-                           "name":  "Active Navigation Item",
-                           "kind":  "nav",
-                           "refersTo":  "nav-item-active",
-                           "description":  "Current page indicator in the left rail.",
-                           "html":  "\u003cbutton class=\"ds-nav-item ds-nav-item--active\" type=\"button\" aria-current=\"page\"\u003e\u003csvg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f05252\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\"/\u003e\u003c/svg\u003e\u003cspan\u003eDevice\u003c/span\u003e\u003c/button\u003e",
-                           "css":  ".ds-nav-item { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #b9bfcc; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-nav-item:hover { background: #1e2128; color: #eef0f4; } .ds-nav-item--active { background: rgba(240,82,82,.14); color: #eef0f4; font-weight: 600; } .ds-nav-item:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; }"
-                       },
-                       {
-                           "name":  "Accent Tag",
-                           "kind":  "chip",
-                           "refersTo":  "tag-accent",
-                           "description":  "Small state/capability chip such as the active link or profile badge.",
-                           "html":  "\u003cspan class=\"ds-tag\"\u003eUSB Wired\u003c/span\u003e",
-                           "css":  ".ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #f05252; border-radius: 6px; background: rgba(240,82,82,.14); color: #f05252; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.3; white-space: nowrap; }"
-                       },
-                       {
-                           "name":  "Dragon Crest Tile",
-                           "kind":  "custom",
-                           "description":  "White dragon emblem on the Dragon Crest Red rounded tile used in rail, boot and flyout.",
-                           "html":  "\u003cdiv class=\"ds-crest\"\u003e\u003cimg src=\"assets/dragon-mark.png\" alt=\"K681 Studio dragon crest\" width=\"30\" height=\"30\" /\u003e\u003c/div\u003e",
-                           "css":  ".ds-crest { width: 34px; height: 34px; flex: none; border-radius: 10px; background: #e10600; display: grid; place-items: center; overflow: hidden; box-shadow: 0 8px 18px -10px rgba(225,6,0,.45); } .ds-crest img { display: block; width: 30px; height: 30px; object-fit: contain; }"
-                       },
-                       {
-                           "name":  "Stage Surface",
-                           "kind":  "custom",
-                           "refersTo":  "stage",
-                           "description":  "Clean dark graphite stage framing the white/mint K681 keyboard; light glows under the keycaps and a soft wash is driven by the real lighting.",
-                           "html":  "\u003cdiv class=\"ds-stage\"\u003e\u003cdiv class=\"ds-stage-wash\"\u003e\u003c/div\u003e\u003cdiv class=\"ds-keycap\"\u003e\u003cspan class=\"ds-shift\"\u003e!\u003c/span\u003e\u003cspan\u003e1\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e",
-                           "css":  ".ds-stage { position: relative; overflow: hidden; min-height: 392px; box-sizing: border-box; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 24px; border: 1px solid #343945; background-color: #15171c; background-image: radial-gradient(ellipse at 50% 78%, rgba(240, 82, 82, .05), transparent 62%), linear-gradient(180deg, #191c23, #0f1115); box-shadow: inset 0 1px 0 rgba(238,240,244,.05), 0 14px 30px -26px rgba(0,0,0,.9); color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; isolation: isolate; } .ds-stage-wash { position: absolute; inset: -12% -8% -18%; z-index: 1; pointer-events: none; opacity: .35; filter: blur(26px); mix-blend-mode: screen; background: radial-gradient(ellipse 56% 60% at 50% 62%, #f05252 0%, transparent 68%), radial-gradient(ellipse 44% 48% at 36% 68%, #ff6b6b 0%, transparent 72%), radial-gradient(ellipse 44% 48% at 64% 66%, #f05252 0%, transparent 72%); } .ds-keycap { position: relative; z-index: 2; width: 72px; height: 58px; border-radius: 7px; border: 1px solid rgba(43,65,51,.34); background: linear-gradient(180deg, #ffffff 0%, #f2f7f3 46%, #dfe9e2 100%); color: #26372c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 650; box-shadow: 0 2px 0 #b6c5ba, 0 4px 7px rgba(8,18,12,.34), inset 0 1px 0 rgba(255,255,255,.98), 0 0 14px rgba(240,82,82,.6); } .ds-keycap .ds-shift { font-size: 9px; color: #5f7468; }"
-                       }
-                   ],
-    "narrative":  {
-                      "northStar":  "Dragon\u0027s Desk",
-                      "overview":  "K681 Studio is an obsidian-and-silver desktop with dragon-red accents and a restored dragon crest. The 1.5 review direction replaced the earlier woven-desk experiment with a cleaner, more focused dark tool: neutral graphite panels, crisp hairline rules, Archivo lettering, one dragon-red accent, and no textile textures, stitches or decorative hatch. The product\u0027s dragon identity is carried by the crest mark, multi-size app/tray icon and a compact red music badge on the OSD.\n\nThe signature move is the live keyboard stage: an accurate white/mint 75% K681 render on a clean dark graphite stage. The keyboard uses the real profile geometry expanded into proper keycaps with printed main and shifted legends, a white/mint case, recessed deck and physical knob. Lighting is rendered **under the keycaps**, never by filling the caps: an LED layer behind the keys paints the firmware effects, per-key RGB table or live music frames as colored halos around the keycap edges and gaps, while the keycaps stay white. A soft stage wash samples the same real light. Both wash and under-key light fade out when lighting is off or brightness is zero. The effect list mirrors the 17 effects exposed by the original Redragon software.\n\nEverything else stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth sits beside the controls it governs — linked capability, cached/live configuration state, and the battery limitation (\"Fn+Alt on keyboard\"). English and Arabic RTL are both first-class, and the light theme turns the desk into cool cloud-white surfaces while keeping the stage dark around the white keyboard.",
-                      "keyCharacteristics":  [
-                                                 "Obsidian-charcoal ground (`#0d0e11`) with silver-white text (`#eef0f4`) and one dragon-red accent (`#f05252`).",
-                                                 "Dragon crest red (`#e10600`) brand tile carrying the white dragon emblem, with a matching multi-size app/tray icon.",
-                                                 "Self-hosted Archivo variable for Latin text; Noto Sans Arabic for Arabic RTL.",
-                                                 "Flat tonal panels with hairline steel rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as a restrained inset stage surface.",
-                                                 "One clean dark graphite stage per key-bearing surface; the real keyboard render stays white/mint and receives its lighting from an LED layer beneath the keycaps.",
-                                                 "The supported effect list matches the original software exactly (17 entries); the three undefined table-only effects are not offered.",
-                                                 "Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, device labels, link-specific capability notes.",
-                                                 "Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout and a compact icon-only OSD share the same tokens."
-                                             ],
-                      "rules":  [
-                                    {
-                                        "section":  "colors",
-                                        "body":  "Lighting is shown beneath the keycaps — colored LEDs glow around keycap edges and gaps while the white/mint caps stay unlit; never fill the caps with solid color. All preview light must be derived from the keyboard\u0027s actual effect, palette, per-key RGB table or live music frame and follow brightness `0–4`; it stays off when lighting is off or brightness is zero.",
-                                        "name":  "The Under-Key Light Rule"
-                                    },
-                                    {
-                                        "section":  "colors",
-                                        "body":  "Every capability value carries its honest unit and link limit beside the control: lighting/sleep work over all links; per-key, keymap, macros and music frames say \"USB only\" off USB; battery says \"Fn+Alt on keyboard\".",
-                                        "name":  "The Link Truth Rule"
-                                    }
-                                ],
-                      "dos":  [
-                                  "Do derive the stage wash and keyboard preview from the device\u0027s real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.",
-                                  "Do keep the obsidian / graphite / silver palette with dragon-red accents committed in dark and light themes; keep the stage dark while the keyboard case and keycaps stay white/mint like the owner\u0027s K681.",
-                                  "Do render lighting under the keycaps with the LED canvas, driven by the real effect/RGB/music frame and brightness; keep keycap tops unlit.",
-                                  "Do show exactly the 17 effects defined by the original software; never expose effects 6/14/18 that leave the firmware dark.",
-                                  "Do use the white dragon crest on its red tile for brand, flyout, boot and app/tray icon.",
-                                  "Do keep the UI flat and clean with hairline borders and neutral tonal steps; no textile metaphors or decorative textures.",
-                                  "Do pair numeric quick controls with their real units (`0 / 4`, `min`, `ms`, `s`) and capability/link truth beside them.",
-                                  "Do use self-hosted Archivo and Noto Sans Arabic; isolate numbers and LTR technical labels with `dir=\"ltr\"` inside Arabic RTL.",
-                                  "Do render device limits honestly: cached/not-loaded notices, USB-only labels, Fn+Alt battery instruction, and elevated-app media-mode warning.",
-                                  "Do keep focus-visible rings, 4.5:1 small-text contrast and reduced-motion handling across both themes."
-                              ],
-                      "donts":  [
-                                    "Don\u0027t reintroduce woven, linen, stitched or olive textile styling; the user rejected the woven look.",
-                                    "Don\u0027t fill keycaps with solid LED color or turn the white/mint keyboard dark; light comes from under the buttons.",
-                                    "Don\u0027t turn the interface into neon gamer clutter: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.",
-                                    "Don\u0027t add kickers/eyebrows, gradient text, hard offset shadows, or one-sided accent stripes inside rounded boxes.",
-                                    "Don\u0027t replace authored 24px stroke icons with emoji, Unicode glyphs, or mixed icon sets.",
-                                    "Don\u0027t introduce decorative glow or animation unrelated to real keyboard light; the stage wash is the only ambient effect.",
-                                    "Don\u0027t invent battery percentages, firmware-update paths, or background polling; preserve verified writes, snapshots/restore and the stale-page guard.",
-                                    "Don\u0027t fake device geometry, link status, profile activation, or Arabic mirroring with hard-coded English-only layouts."
-                                ]
-                  }
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T08:20:00+02:00",
+  "title": "Design System: K681 Studio",
+  "extensions": {
+    "colorMeta": {
+      "dragon-red": {
+        "role": "primary",
+        "displayName": "Dragon Red",
+        "canonical": "#f05252",
+        "tonalRamp": [
+          "#2b0c0c",
+          "#4f1414",
+          "#771d1d",
+          "#a12929",
+          "#cb3737",
+          "#f05252",
+          "#f67d7d",
+          "#fbb3b3"
+        ]
+      },
+      "dragon-red-light": {
+        "role": "primary",
+        "displayName": "Dragon Red Light",
+        "canonical": "#c92a2a",
+        "tonalRamp": [
+          "#2a0b0b",
+          "#4c1212",
+          "#6f1a1a",
+          "#922222",
+          "#c92a2a",
+          "#dc5050",
+          "#e98383",
+          "#f4bcbc"
+        ]
+      },
+      "dragon-crest-red": {
+        "role": "primary",
+        "displayName": "Dragon Crest Red",
+        "canonical": "#e10600",
+        "tonalRamp": [
+          "#2b0200",
+          "#4d0400",
+          "#730600",
+          "#990800",
+          "#c00a00",
+          "#e10600",
+          "#f04b45",
+          "#f7a39f"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian",
+        "canonical": "#0d0e11",
+        "tonalRamp": [
+          "#08090b",
+          "#0d0e11",
+          "#16181d",
+          "#1e2128",
+          "#282c35",
+          "#3a404d",
+          "#737b8c",
+          "#eef0f4"
+        ]
+      },
+      "silver-white": {
+        "role": "neutral",
+        "displayName": "Silver White",
+        "canonical": "#eef0f4",
+        "tonalRamp": [
+          "#171a1f",
+          "#383c45",
+          "#5d636f",
+          "#858c99",
+          "#b9bfcc",
+          "#d5d9e1",
+          "#eef0f4",
+          "#fafbfc"
+        ]
+      },
+      "cloud-field": {
+        "role": "neutral",
+        "displayName": "Cloud Field",
+        "canonical": "#f1f2f4",
+        "tonalRamp": [
+          "#171a1f",
+          "#3b3f47",
+          "#5d636e",
+          "#838995",
+          "#b8bdc8",
+          "#d5d8de",
+          "#f1f2f4",
+          "#ffffff"
+        ]
+      },
+      "ember-green": {
+        "role": "tertiary",
+        "displayName": "Ember Green",
+        "canonical": "#7bd88f",
+        "tonalRamp": [
+          "#122417",
+          "#203f29",
+          "#305f3e",
+          "#438255",
+          "#5aab6d",
+          "#7bd88f",
+          "#a1e4af",
+          "#cef2d5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page Title",
+        "purpose": "Single page h1 on all nine pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Boot title and larger supporting emphasis."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls, descriptions and list copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, field labels, tabs and chips."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Hint text, status pills, stage meta and footer version."
+      },
+      "arabic": {
+        "displayName": "Arabic Body",
+        "purpose": "Arabic RTL text using Noto Sans Arabic."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-ambient",
+        "value": "0 20px 46px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03) inset",
+        "purpose": "Flat panels in dark theme."
+      },
+      {
+        "name": "panel-ambient-light",
+        "value": "0 20px 44px -34px rgba(23, 26, 31, 0.3), 0 1px 0 rgba(255, 255, 255, 0.7) inset",
+        "purpose": "Flat panels in light theme."
+      },
+      {
+        "name": "popover",
+        "value": "0 24px 58px -20px rgba(0, 0, 0, 0.7)",
+        "purpose": "Dialogs and toasts."
+      },
+      {
+        "name": "stage-inset",
+        "value": "inset 0 1px 0 rgba(238,240,244,.05), 0 14px 30px -26px rgba(0,0,0,.9)",
+        "purpose": "Clean dark stage surface."
+      },
+      {
+        "name": "keycap-lift",
+        "value": "0 1px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)",
+        "purpose": "Keycaps resting on the stage."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Default hover, focus and surface transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "160ms",
+        "purpose": "Buttons, inputs, switches and keycaps."
+      },
+      {
+        "name": "duration-slow",
+        "value": "240ms",
+        "purpose": "Larger surface and color transitions."
+      },
+      {
+        "name": "wash-drift",
+        "value": "washDrift 7sâ€“22s ease-in-out infinite alternate",
+        "purpose": "The single ambient light wash on the stage; disabled for custom/off and prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-rail",
+        "value": "1180px"
+      },
+      {
+        "name": "single-column",
+        "value": "960px"
+      },
+      {
+        "name": "narrow",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main affirmative action on a page or in a modal.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Save to keyboard</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: #f05252; color: #1a0707; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.005em; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-primary:hover { background: #ff6b6b; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered raised-graphite action for supporting controls.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Open folder</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid #343945; border-radius: 8px; background: #1e2128; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-secondary:hover { background: #282c35; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis navigation and toolbar action.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Manage profiles</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #b9bfcc; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-btn-ghost:hover { background: #1e2128; color: #eef0f4; } .ds-btn-ghost:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line text, hex and numeric input on raised graphite.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"Evening Ember\" aria-label=\"Profile name\" />",
+      "css": ".ds-input { width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #343945; border-radius: 8px; background: #1e2128; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; transition: border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-input:hover { border-color: #8a92a3; } .ds-input:focus { border-color: #f05252; outline: none; box-shadow: 0 0 0 1px #f05252; } .ds-input::placeholder { color: #8a92a3; } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Toggle Switch",
+      "kind": "input",
+      "description": "Pill switch used across Settings, Knob, flyout and quick controls.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" checked aria-label=\"Lighting\" /><span class=\"ds-switch-ui\"></span></label>",
+      "css": ".ds-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 26px; } .ds-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-switch-ui { position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; background: #282c35; border: 1px solid #343945; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch-ui::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #b9bfcc; box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-switch input:checked + .ds-switch-ui { background: #f05252; border-color: #f05252; } .ds-switch input:checked + .ds-switch-ui::after { transform: translateX(16px); background: #1a0707; } .ds-switch input:focus-visible + .ds-switch-ui { outline: 2px solid #ff9a9a; outline-offset: 2px; } .ds-switch input:disabled + .ds-switch-ui { opacity: 0.45; }"
+    },
+    {
+      "name": "Flat Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline-bordered graphite surface grouping a page section.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-title\">Quick controls</div><p class=\"ds-panel-copy\">Brightness and speed with real units.</p></section>",
+      "css": ".ds-panel { box-sizing: border-box; padding: 18px; border: 1px solid #343945; border-radius: 12px; background: #16181d; color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; box-shadow: 0 20px 46px -32px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.03) inset; } .ds-panel-title { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; } .ds-panel-copy { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #8a92a3; }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Current page indicator in the left rail.",
+      "html": "<button class=\"ds-nav-item ds-nav-item--active\" type=\"button\" aria-current=\"page\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f05252\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\"/></svg><span>Device</span></button>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #b9bfcc; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 160ms cubic-bezier(0.2, 0.7, 0.2, 1), color 160ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-nav-item:hover { background: #1e2128; color: #eef0f4; } .ds-nav-item--active { background: rgba(240,82,82,.14); color: #eef0f4; font-weight: 600; } .ds-nav-item:focus-visible { outline: 2px solid #ff9a9a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Tag",
+      "kind": "chip",
+      "refersTo": "tag-accent",
+      "description": "Small state/capability chip such as the active link or profile badge.",
+      "html": "<span class=\"ds-tag\">USB Wired</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #f05252; border-radius: 6px; background: rgba(240,82,82,.14); color: #f05252; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.3; white-space: nowrap; }"
+    },
+    {
+      "name": "Dragon Crest Tile",
+      "kind": "custom",
+      "description": "White dragon emblem on the Dragon Crest Red rounded tile used in rail, boot and flyout.",
+      "html": "<div class=\"ds-crest\"><img src=\"assets/dragon-mark.png\" alt=\"K681 Studio dragon crest\" width=\"30\" height=\"30\" /></div>",
+      "css": ".ds-crest { width: 34px; height: 34px; flex: none; border-radius: 10px; background: #e10600; display: grid; place-items: center; overflow: hidden; box-shadow: 0 8px 18px -10px rgba(225,6,0,.45); } .ds-crest img { display: block; width: 30px; height: 30px; object-fit: contain; }"
+    },
+    {
+      "name": "Stage Surface",
+      "kind": "custom",
+      "refersTo": "stage",
+      "description": "Clean dark graphite stage framing the cream/forest-green/plum Matcha K681 replica keyboard; light glows under the keycaps and a soft wash is driven by the real lighting.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stage-wash\"></div><div class=\"ds-keycap\"><span class=\"ds-shift\">!</span><span>1</span></div></div>",
+      "css": ".ds-stage { position: relative; overflow: hidden; min-height: 392px; box-sizing: border-box; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 24px; border: 1px solid #343945; background-color: #15171c; background-image: radial-gradient(ellipse at 50% 78%, rgba(240, 82, 82, .05), transparent 62%), linear-gradient(180deg, #191c23, #0f1115); box-shadow: inset 0 1px 0 rgba(238,240,244,.05), 0 14px 30px -26px rgba(0,0,0,.9); color: #eef0f4; font-family: Archivo, \"Noto Sans Arabic\", \"Segoe UI\", system-ui, sans-serif; isolation: isolate; } .ds-stage-wash { position: absolute; inset: -12% -8% -18%; z-index: 1; pointer-events: none; opacity: .35; filter: blur(26px); mix-blend-mode: screen; background: radial-gradient(ellipse 56% 60% at 50% 62%, #f05252 0%, transparent 68%), radial-gradient(ellipse 44% 48% at 36% 68%, #ff6b6b 0%, transparent 72%), radial-gradient(ellipse 44% 48% at 64% 66%, #f05252 0%, transparent 72%); } .ds-keycap { position: relative; z-index: 2; width: 72px; height: 58px; border-radius: 9px; border: 1px solid rgba(70,62,46,.45); background: linear-gradient(180deg, #fbf8f1 0%, #f2eee4 52%, #e7e2d5 100%); color: #1d3a27; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 650; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 3px 0 #8b8471, 0 6px 10px rgba(8,10,8,.4), 0 0 16px rgba(240,82,82,.5); } .ds-keycap .ds-shift { font-size: 10px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dragon's Desk",
+    "overview": "K681 Studio is an obsidian-and-silver desktop with dragon-red accents and a restored dragon crest. The 1.5 review direction replaced the earlier woven-desk experiment with a cleaner, more focused dark tool: neutral graphite panels, crisp hairline rules, Archivo lettering, one dragon-red accent, and no textile textures, stitches or decorative hatch. The product's dragon identity is carried by the crest mark, multi-size app/tray icon and a compact red music badge on the OSD.\n\nThe signature move is the live keyboard stage: a 1:1 replica of the K681MG-RGB-PRO (Matcha) on a clean dark graphite stage. The 657?276 OEM layout is expanded into sculpted MDA-style keycaps with distinct top faces, sloped skirts and printed legends: cream alphas with dark forest-green legends, forest-green modifiers with cream legends, dark plum Esc/Enter/Space/arrow accents, cream top housing, recessed deck, forest-green lower shell rim, A/M/battery status dots, knob well and dark plum knurled knob with a brushed top. Lighting is rendered **under the keycaps**, never by filling the caps: an LED layer behind the keys paints the firmware effects, per-key RGB table or live music frames as colored halos around the keycap edges and gaps, while the keycaps keep their Matcha colors. A soft stage wash samples the same real light. Both wash and under-key light fade out when lighting is off or brightness is zero. The effect list mirrors the 17 effects exposed by the original Redragon software.\n\nEverything else stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth sits beside the controls it governs ? linked capability, cached/live configuration state, and the battery limitation (\"Fn+Alt on keyboard\"). English and Arabic RTL are both first-class, and the light theme turns the desk into cool cloud-white surfaces while keeping the stage dark around the Matcha keyboard.",
+    "keyCharacteristics": [
+      "Obsidian-charcoal ground (`#0d0e11`) with silver-white text (`#eef0f4`) and one dragon-red accent (`#f05252`).",
+      "Dragon crest red (`#e10600`) brand tile carrying the white dragon emblem, with a matching multi-size app/tray icon.",
+      "Self-hosted Archivo variable for Latin text; Noto Sans Arabic for Arabic RTL.",
+      "Flat tonal panels with hairline steel rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as a restrained inset stage surface.",
+      "One clean dark graphite stage per key-bearing surface; the real Matcha keyboard render keeps its cream/green/plum colors and receives its lighting from an LED layer beneath the keycaps.",
+      "The supported effect list matches the original software exactly (17 entries); the three undefined table-only effects are not offered.",
+      "Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, device labels, link-specific capability notes.",
+      "Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout and a compact icon-only OSD share the same tokens."
+    ],
+    "rules": [
+      {
+        "section": "colors",
+        "body": "Lighting is shown beneath the keycaps - colored LEDs glow around keycap edges and gaps while the cream, forest-green and plum caps stay unlit; never fill the caps with solid color. All preview light must be derived from the keyboard's actual effect, palette, per-key RGB table or live music frame and follow brightness `0-4`; it stays off when lighting is off or brightness is zero.",
+        "name": "The Under-Key Light Rule"
+      },
+      {
+        "section": "colors",
+        "body": "Every capability value carries its honest unit and link limit beside the control: lighting/sleep work over all links; per-key, keymap, macros and music frames say \"USB only\" off USB; battery says \"Fn+Alt on keyboard\".",
+        "name": "The Link Truth Rule"
+      }
+    ],
+    "dos": [
+      "Do derive the stage wash and keyboard preview from the device's real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.",
+      "Do keep the obsidian / graphite / silver palette with dragon-red accents committed in dark and light themes; keep the stage dark while the keyboard keeps its cream/forest-green/plum Matcha colorway like the real K681.",
+      "Do render lighting under the keycaps with the LED canvas, driven by the real effect/RGB/music frame and brightness; keep keycap tops unlit.",
+      "Do show exactly the 17 effects defined by the original software; never expose effects 6/14/18 that leave the firmware dark.",
+      "Do use the white dragon crest on its red tile for brand, flyout, boot and app/tray icon.",
+      "Do keep the UI flat and clean with hairline borders and neutral tonal steps; no textile metaphors or decorative textures.",
+      "Do pair numeric quick controls with their real units (`0 / 4`, `min`, `ms`, `s`) and capability/link truth beside them.",
+      "Do use self-hosted Archivo and Noto Sans Arabic; isolate numbers and LTR technical labels with `dir=\"ltr\"` inside Arabic RTL.",
+      "Do render device limits honestly: cached/not-loaded notices, USB-only labels, Fn+Alt battery instruction, and elevated-app media-mode warning.",
+      "Do keep focus-visible rings, 4.5:1 small-text contrast and reduced-motion handling across both themes."
+    ],
+    "donts": [
+      "Don't reintroduce woven, linen, stitched or olive textile styling; the user rejected the woven look.",
+      "Don't fill keycaps with solid LED color or recolor the Matcha keyboard dark; light comes from under the buttons.",
+      "Don't turn the interface into neon gamer clutter: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.",
+      "Don't add kickers/eyebrows, gradient text, hard offset shadows, or one-sided accent stripes inside rounded boxes.",
+      "Don't replace authored 24px stroke icons with emoji, Unicode glyphs, or mixed icon sets.",
+      "Don't introduce decorative glow or animation unrelated to real keyboard light; the stage wash is the only ambient effect.",
+      "Don't invent battery percentages, firmware-update paths, or background polling; preserve verified writes, snapshots/restore and the stale-page guard.",
+      "Don't fake device geometry, link status, profile activation, or Arabic mirroring with hard-coded English-only layouts."
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 ---
 name: K681 Studio
-description: Dragon's Desk — an obsidian-and-silver desktop with dragon-red accents, a restored dragon crest and a realistic white/mint keyboard lit from beneath the keycaps.
+description: Dragon's Desk — an obsidian-and-silver desktop with dragon-red accents, a restored dragon crest and a 1:1 cream/forest-green/plum Matcha K681 keyboard lit from beneath the keycaps.
 colors:
   obsidian: "#0d0e11"
   slate-deep: "#111317"
@@ -40,15 +40,25 @@ colors:
   dragon-red-light-hover: "#a81f1f"
   stage-graphite: "#15171c"
   stage-deep: "#0e1014"
-  keycap-white: "#ffffff"
-  keycap-mint: "#eef3ef"
-  keycap-mint-deep: "#dfe9e2"
-  keycap-wall: "#b6c5ba"
-  keycap-legend: "#26372c"
-  keycap-shift: "#5f7468"
-  case-white: "#fcfefc"
-  case-mint: "#dae4dc"
-  deck-mint: "#d5e0d7"
+  keycap-cream-hi: "#fbf8f1"
+  keycap-cream: "#f2eee4"
+  keycap-cream-skirt: "#cdc6b5"
+  keycap-cream-skirt-deep: "#ada694"
+  keycap-legend-dark: "#1d3a27"
+  keycap-green-hi: "#89a48b"
+  keycap-green: "#6f8d73"
+  keycap-green-skirt: "#3a5a3f"
+  keycap-green-skirt-deep: "#243e2c"
+  keycap-plum-hi: "#826b6b"
+  keycap-plum: "#695356"
+  keycap-plum-skirt: "#39292c"
+  keycap-plum-skirt-deep: "#24181a"
+  keycap-legend-light: "#f5f1e4"
+  case-cream: "#ede8dc"
+  case-cream-deep: "#ccc4b1"
+  deck-cream: "#e6e1d3"
+  shell-green: "#3a5942"
+  shell-green-deep: "#243b2c"
 typography:
   display:
     fontFamily: "Archivo, Noto Sans Arabic, Segoe UI, system-ui, sans-serif"
@@ -147,9 +157,9 @@ components:
     textColor: "{colors.silver-white}"
     rounded: "{rounded.xl}"
   keycap:
-    backgroundColor: "{colors.keycap-white}"
-    textColor: "{colors.keycap-legend}"
-    rounded: "0.7cqw"
+    backgroundColor: "{colors.keycap-cream}"
+    textColor: "{colors.keycap-legend-dark}"
+    rounded: "0.66cqw"
 ---
 
 # Design System: K681 Studio
@@ -160,16 +170,16 @@ components:
 
 K681 Studio is an obsidian-and-silver desktop with dragon-red accents and a restored dragon crest. The 1.5 review direction replaced the earlier woven-desk experiment with a cleaner, more focused dark tool: neutral graphite panels, crisp hairline rules, Archivo lettering, one dragon-red accent, and no textile textures, stitches or decorative hatch. The product's dragon identity is carried by the crest mark, multi-size app/tray icon and a compact red music badge on the OSD.
 
-The signature move is the live keyboard stage: an accurate white/mint 75% K681 render on a clean dark graphite stage. The keyboard uses the real profile geometry expanded into proper keycaps with printed main and shifted legends, a white/mint case, recessed deck and physical knob. Lighting is rendered **under the keycaps**, never by filling the caps: an LED layer behind the keys paints the firmware effects, per-key RGB table or live music frames as colored halos around the keycap edges and gaps, while the keycaps stay white. A soft stage wash samples the same real light. Both wash and under-key light fade out when lighting is off or brightness is zero. The effect list mirrors the 17 effects exposed by the original Redragon software.
+The signature move is the live keyboard stage: a 1:1 replica of the K681MG-RGB-PRO (Matcha) on a clean dark graphite stage. The 657×276 OEM layout is expanded into sculpted MDA-style keycaps with distinct top faces, sloped skirts and printed legends: cream alphas with dark forest-green legends, forest-green modifiers with cream legends, dark plum Esc/Enter/Space/arrow accents, cream top housing, recessed deck, forest-green lower shell rim, A/M/battery status dots, knob well and dark plum knurled knob with a brushed top. Lighting is rendered **under the keycaps**, never by filling the caps: an LED layer behind the keys paints the firmware effects, per-key RGB table or live music frames as colored halos around the keycap edges and gaps, while the keycaps keep their Matcha colors. A soft stage wash samples the same real light. Both wash and under-key light fade out when lighting is off or brightness is zero. The effect list mirrors the 17 effects exposed by the original Redragon software.
 
-Everything else stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth sits beside the controls it governs — linked capability, cached/live configuration state, and the battery limitation ("Fn+Alt on keyboard"). English and Arabic RTL are both first-class, and the light theme turns the desk into cool cloud-white surfaces while keeping the stage dark around the white keyboard.
+Everything else stays standard and familiar: a left navigation rail, a top context bar, flat panels with hairline rules, and standard web controls. Device truth sits beside the controls it governs — linked capability, cached/live configuration state, and the battery limitation ("Fn+Alt on keyboard"). English and Arabic RTL are both first-class, and the light theme turns the desk into cool cloud-white surfaces while keeping the stage dark around the Matcha keyboard.
 
 **Key Characteristics:**
 - Obsidian-charcoal ground (`#0d0e11`) with silver-white text (`#eef0f4`) and one dragon-red accent (`#f05252`).
 - Dragon crest red (`#e10600`) brand tile carrying the white dragon emblem, with a matching multi-size app/tray icon.
 - Self-hosted Archivo variable for Latin text; Noto Sans Arabic for Arabic RTL.
 - Flat tonal panels with hairline steel rules; depth appears only as soft ambient shadow on panels, popovers and toasts, and as a restrained inset stage surface.
-- One clean dark graphite stage per key-bearing surface; the real keyboard render stays white/mint and receives its lighting from an LED layer beneath the keycaps.
+- One clean dark graphite stage per key-bearing surface; the real Matcha keyboard render keeps its cream/green/plum colors and receives its lighting from an LED layer beneath the keycaps.
 - The supported effect list matches the original software exactly (17 entries); the three undefined table-only effects are not offered.
 - Honest, unit-bearing controls: brightness `0–4`, speed `0–4`, sleep in minutes, device labels, link-specific capability notes.
 - Nine main pages (Device, Lighting, Per-key, Keymap, Macros, Knob, Music, Profiles, Settings), a WebView2 tray flyout and a compact icon-only OSD share the same tokens.
@@ -189,14 +199,14 @@ A neutral obsidian, graphite and silver palette activated by dragon red; no oliv
 - **Panel Graphite** (`#16181d`), **Raised Graphite** (`#1e2128`), **Active Graphite** (`#282c35`): flat panel, control and hover surfaces. Hairlines use **Hairline Steel** (`#343945`) and **Hairline Soft** (`#252933`).
 - **Silver White** (`#eef0f4`), **Silver** (`#b9bfcc`), **Steel Silver** (`#8a92a3`): primary, supporting and hint text on dark surfaces.
 - **Stage Graphite** (`#15171c` / `#0e1014`): the clean stage surface behind the keyboard; stays dark in both themes.
-- **Keycap White** (`#ffffff`) → **Keycap Mint** (`#eef3ef`) → **Keycap Mint Deep** (`#dfe9e2`) with **Keycap Wall** (`#b6c5ba`), **Keycap Legend** (`#26372c`) and **Keycap Shift** (`#5f7468`): the realistic white/mint keycaps matching the owner's K681. **Case White** (`#fcfefc`) → **Case Mint** (`#dae4dc`) builds the rounded case and **Deck Mint** (`#d5e0d7`) the recessed plate.
+- **Matcha Keycaps & Case** (real K681MG-RGB-PRO colorway): cream alphas (`#fbf8f1` → `#f2eee4` → `#e7e2d5` top face; `#ddd7c9` → `#cdc6b5` → `#ada694` skirt) with dark forest-green legends (`#1d3a27`); forest-green modifiers (`#89a48b` → `#6f8d73` → `#5f7e65` face; `#4e6f52` → `#3a5a3f` → `#243e2c` skirt) with cream legends (`#f5f1e4`); dark plum accents (`#826b6b` → `#695356` → `#594548` face; `#4d393c` → `#39292c` → `#24181a` skirt) for Esc, Enter, Space, arrows and the knob. **Case Cream** (`#f7f4ea` → `#ede8dc` → `#ccc4b1`) builds the top housing, **Deck Cream** (`#e6e1d3`) the recessed plate, and **Shell Green** (`#3a5942` → `#243b2c`) the lower rim.
 
 ### Semantic & Light Theme
 - **Ember Green** (`#7bd88f`), **Brass Amber** (`#e3b341`), **Warning Coral** (`#ff7b72`), **Signal Blue** (`#79c0ff`): connected/available, cached/warning, error/danger and informational cues.
 - Light theme uses **Cloud Field** (`#f1f2f4`) as the ground, **Pure Panel** (`#ffffff`) / **Cloud Raised** (`#f3f4f6`) / **Cloud Active** (`#e7e9ee`) for surfaces, **Hairline Cloud** (`#d3d7df`) for rules, and **Ink** (`#171a1f`) / **Ink Secondary** (`#4d535e`) / **Ink Muted** (`#636a76`) for text. **Dragon Red Light** is `#c92a2a` (hover `#a81f1f`) with white button text, keeping small text and buttons above 4.5:1 on white and cloud surfaces.
 
 ### Named Rules
-**The Under-Key Light Rule.** Lighting is shown beneath the keycaps — colored LEDs glow around keycap edges and gaps while the white/mint caps stay unlit; never fill the caps with solid color. All preview light must be derived from the keyboard's actual effect, palette, per-key RGB table or live music frame and follow brightness `0–4`; it stays off when lighting is off or brightness is zero.
+**The Under-Key Light Rule.** Lighting is shown beneath the keycaps — colored LEDs glow around keycap edges and gaps while the cream, forest-green and plum caps stay unlit; never fill the caps with solid color. All preview light must be derived from the keyboard's actual effect, palette, per-key RGB table or live music frame and follow brightness `0–4`; it stays off when lighting is off or brightness is zero.
 
 **The Link Truth Rule.** Every capability value carries its honest unit and link limit beside the control: lighting/sleep work over all links; per-key, keymap, macros and music frames say "USB only" off USB; battery says "Fn+Alt on keyboard".
 
@@ -238,7 +248,7 @@ Motion is sparse and functional: 160ms standard transitions on colors/surfaces, 
 
 Radii step 4 / 6 / 8 / 12 / 16px (`xs/sm/md/lg/xl`). Panels use 12px radii; primary buttons and inputs 8px; small buttons 6px; swatches 9px; modals and toasts 8px; the flyout card and brand tiles use 10px / 18px radii; the OSD card is 14px. The stage uses a 16px radius and a clean 1px solid hairline border — no dashed stitching or textile hatch anywhere.
 
-Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concentric dial with solid ring outlines; media mode adds a 1px Dragon Red ring. The 730×300 white/mint keyboard is drawn from the real K681 profile: the KB.ini LED rects are expanded by 5px horizontally and 3.5px vertically into keycaps with 5px radii (`.7cqw`), a 3.6% / 10% rounded case with a recessed mint deck, a metallic knob at 88.22% / 12.67%, and three small status dots in the gap before the navigation column. A clipped, blurred canvas sits between the deck and keycaps for the under-key LED layer.
+Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concentric dial with solid ring outlines; media mode adds a 1px Dragon Red ring. The 657×276 Matcha keyboard is drawn from the real K681 profile: the KB.ini key rects are expanded by 5.2px horizontally and 4px vertically into sculpted MDA-style caps (`.66cqw` base radius, inset top-face dish `.68cqw`), inside a 98.2% cream top housing with a recessed deck and a forest-green lower shell peeking out at the bottom and right. The dark plum knob sits at 90.18% / 5.07% (7% width) in a recessed well at 89.25% / 3%, with A/M/battery status dots in the strip at 89.6% / 24.6%. A clipped, blurred canvas sits between the deck and keycaps for the under-key LED layer.
 
 ## Components
 
@@ -254,7 +264,7 @@ Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concen
 
 **Navigation rail and topbar.** The rail carries the dragon crest tile, nine icon+label items, and a footer with link dot, device model/identity and version. The active item receives a crimson-soft fill, 600 weight and red icon. The topbar shows device name, link status pill, profile chip, language button, theme button, refresh and reconnect; all are present in English/Arabic and light/dark.
 
-**Stage and live keyboard (signature).** The dark graphite stage combines a subtle vertical gradient, a clean solid hairline border, top-left model/link meta and a bottom-end capability label (battery `Fn+Alt` or active effect). The keyboard is an accurate white/mint 75% K681 render with 81 expanded keycaps, printed legends/sublegends, a recessed deck, indicator dots and a metallic knob. A clipped LED canvas under the keycaps renders colored halos around each cap for the selected firmware effect (all 17 OEM-listed effects have representative motion patterns), the per-key RGB table, or live music frames; keycaps stay white. The wash uses three CSS color slots (`--wash-a/b/c`) and one opacity from brightness `0–4` (`0, .15, .25, .35, .46`).
+**Stage and live keyboard (signature).** The dark graphite stage combines a subtle vertical gradient, a clean solid hairline border, top-left model/link meta and a bottom-end capability label (battery `Fn+Alt` or active effect). The keyboard is a 1:1 Matcha K681MG-RGB-PRO replica: 81 sculpted keycaps in cream (alphas, F1–F4, F9–F12), forest green (Tab, Caps Lock, Shift, Ctrl, Win, Alt, Fn, Backspace, F5–F8, Ins/Del/PgUp/PgDn) and dark plum (Esc, Enter, Space, arrows), each with a slant-sided skirt and inset top face carrying its printed legend or shifted symbol pair; cream housing with recessed deck, green lower shell, A/M/battery indicator dots and a knurled plum knob with brushed top. A clipped LED canvas under the keycaps renders colored spill around each cap for the selected firmware effect (all 17 OEM-listed effects have representative motion patterns), the per-key RGB table, or live music frames; keycaps keep their physical colors. The wash uses three CSS color slots (`--wash-a/b/c`) and one opacity from brightness `0–4` (`0, .15, .25, .35, .46`).
 
 **Tags, list rows and empty states.** Tags are 11px chips with 6px radius; accent tags use crimson-soft fill and Dragon Red text. List rows are buttons with 8px radius, hover raised fill, selected crimson-soft fill, title + muted sub-line and optional "ACTIVE" badge. Empty states use a 38px rounded icon tile, title and short explanatory copy.
 
@@ -266,7 +276,7 @@ Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concen
 
 ### Do:
 - **Do** derive the stage wash and keyboard preview from the device's real effect colour, palette, RGB table or music frame, and turn it off at lighting off / brightness 0.
-- **Do** keep the obsidian / graphite / silver palette with dragon-red accents committed in dark and light themes; keep the stage dark while the keyboard case and keycaps stay white/mint like the owner's K681.
+- **Do** keep the obsidian / graphite / silver palette with dragon-red accents committed in dark and light themes; keep the stage dark while the keyboard keeps its cream/forest-green/plum Matcha colorway like the real K681.
 - **Do** render lighting under the keycaps with the LED canvas, driven by the real effect/RGB/music frame and brightness; keep keycap tops unlit.
 - **Do** show exactly the 17 effects defined by the original software; never expose effects 6/14/18 that leave the firmware dark.
 - **Do** use the white dragon crest on its red tile for brand, flyout, boot and app/tray icon.
@@ -281,7 +291,7 @@ Switches are 36×20px pills with a 14px thumb; the active knob is a 172px concen
 - **Don't** turn the interface into neon gamer clutter: no glowing outlines, glassmorphism, hero-metric templates, or competing card grids.
 - **Don't** add kickers/eyebrows, gradient text, hard offset shadows, or one-sided accent stripes inside rounded boxes.
 - **Don't** replace authored 24px stroke icons with emoji, Unicode glyphs, or mixed icon sets.
-- **Don't** fill keycaps with solid LED color or turn the white/mint keyboard dark; light comes from under the buttons.
+- **Don't** fill keycaps with solid LED color or recolor the Matcha keyboard dark; light comes from under the buttons.
 - **Don't** introduce decorative glow or animation unrelated to real keyboard light; the stage wash is the only ambient effect.
 - **Don't** invent battery percentages, firmware-update paths, or background polling; preserve verified writes, snapshots/restore and the stale-page guard.
 - **Don't** fake device geometry, link status, profile activation, or Arabic mirroring with hard-coded English-only layouts.

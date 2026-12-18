@@ -1,12 +1,13 @@
 import { sampleEffect } from './lighting-preview.js';
 
-const CANVAS_W = 730;
-const CANVAS_H = 300;
+const CANVAS_W = 657;
+const CANVAS_H = 276;
 
-// Average keycap expansion around the KB.ini LED rects so the caps fill the
-// real K681 75% grid instead of floating as small tiles.
-const CAP_GROW_X = 5;
-const CAP_GROW_Y = 3.5;
+// Expand the KB.ini LED rects into MDA-style keycaps that nearly touch, as on
+// the physical K681MG-RGB-PRO (Matcha: cream alphas, forest-green modifiers,
+// dark plum accents).
+const CAP_GROW_X = 5.2;
+const CAP_GROW_Y = 4;
 
 const SHIFTED = {
   '`': '~', '1': '!', '2': '@', '3': '#', '4': '$', '5': '%', '6': '^',
@@ -15,29 +16,33 @@ const SHIFTED = {
 };
 
 const LEGEND_LABELS = {
-  Backspace: 'Backspace',
-  CapsLock: 'Caps Lock',
-  LShift: 'Shift',
-  RShift: 'Shift',
-  LCtrl: 'Ctrl',
-  RCtrl: 'Ctrl',
-  LWin: 'Win',
-  RWin: 'Win',
-  LAlt: 'Alt',
-  RAlt: 'Alt',
-  Left: '←',
-  Right: '→',
-  Down: '↓',
-  Up: '↑',
-  Delete: 'Del',
-  Insert: 'Ins',
-  PgUp: 'PgUp',
-  PgDn: 'PgDn',
+  Esc: 'ESC', Tab: 'TAB', CapsLock: 'CAPS LOCK', Backspace: 'BACKSPACE', Enter: 'ENTER',
+  LShift: 'SHIFT', RShift: 'SHIFT', LCtrl: 'CTRL', RCtrl: 'CTRL', LWin: 'WIN',
+  LAlt: 'ALT', RAlt: 'ALT', FN: 'FN',
+  Insert: 'INS', Delete: 'DEL', PgUp: 'PGUP', PgDn: 'PGDN',
   Space: '',
 };
 
+const ARROWS = { Left: 'left', Right: 'right', Up: 'up', Down: 'down' };
+
+// Colorway from the real K681MG-RGB-PRO Matcha keycap set.
+const PLUM_KEYS = new Set(['Esc', 'Enter', 'Space', 'Left', 'Right', 'Up', 'Down']);
+const GREEN_KEYS = new Set([
+  'Tab', 'CapsLock', 'LShift', 'RShift', 'LCtrl', 'RCtrl', 'LWin', 'LAlt', 'RAlt', 'FN',
+  'Backspace', 'Insert', 'Delete', 'PgUp', 'PgDn',
+  'F5', 'F6', 'F7', 'F8',
+]);
+
 function displayLabel(label) {
-  return LEGEND_LABELS[label] ?? label;
+  return Object.prototype.hasOwnProperty.call(LEGEND_LABELS, label) ? LEGEND_LABELS[label] : label;
+}
+
+function sizeForLabel(text) {
+  const len = [...text].length;
+  if (len <= 1) return 'xl';
+  if (len <= 3) return 'lg';
+  if (len <= 5) return 'md';
+  return 'sm';
 }
 
 export class Keyboard {
@@ -75,8 +80,15 @@ export class Keyboard {
     const canvas = document.createElement('div');
     canvas.className = 'kb-canvas';
 
+    // Lower forest-green shell peeks out under the cream top housing.
+    const shell = document.createElement('div');
+    shell.className = 'kb-shell';
+    shell.setAttribute('aria-hidden', 'true');
+    canvas.appendChild(shell);
+
     const kbCase = document.createElement('div');
     kbCase.className = 'kb-case';
+    kbCase.setAttribute('aria-hidden', 'true');
     canvas.appendChild(kbCase);
 
     const ledClip = document.createElement('div');
@@ -92,7 +104,7 @@ export class Keyboard {
     const indicators = document.createElement('div');
     indicators.className = 'kb-indicators';
     indicators.setAttribute('aria-hidden', 'true');
-    indicators.innerHTML = '<i></i><i></i><i></i>';
+    indicators.innerHTML = '<span class="kb-ind"><i></i><b>A</b></span><span class="kb-ind"><i></i><b>M</b></span><span class="kb-ind"><i></i><b class="kb-ind-batt"></b></span>';
     canvas.appendChild(indicators);
 
     const keys = (profile?.keys || []).filter((k) => k.w > 0 && k.h > 0);
@@ -107,8 +119,10 @@ export class Keyboard {
 
       const el = document.createElement(this.interactive ? 'button' : 'div');
       if (this.interactive) el.type = 'button';
-      el.className = 'kb-key';
+      const tone = PLUM_KEYS.has(key.label) ? 'plum' : GREEN_KEYS.has(key.label) ? 'green' : 'alpha';
+      el.className = `kb-key kb-key--${tone}`;
       el.dataset.index = String(key.index);
+      el.dataset.tone = tone;
       el.style.left = `${(cx / CANVAS_W) * 100}%`;
       el.style.top = `${(cy / CANVAS_H) * 100}%`;
       el.style.width = `${(cw / CANVAS_W) * 100}%`;
@@ -116,28 +130,38 @@ export class Keyboard {
       el.setAttribute('aria-label', `${key.label} · slot ${key.index}`);
       el.title = `${key.label} · slot ${key.index}`;
 
-      const label = displayLabel(key.label);
-      if (key.label === 'Space') {
+      const face = document.createElement('span');
+      face.className = 'kb-face';
+
+      if (ARROWS[key.label]) {
+        el.classList.add('kb-key--arrow');
+        const tri = document.createElement('span');
+        tri.className = `kb-arrow kb-arrow--${ARROWS[key.label]}`;
+        tri.setAttribute('aria-hidden', 'true');
+        face.appendChild(tri);
+      } else if (key.label === 'Space') {
         el.classList.add('kb-key--space');
-        const mark = document.createElement('span');
-        mark.className = 'kb-space-mark';
-        mark.setAttribute('aria-hidden', 'true');
-        el.appendChild(mark);
       } else {
+        const label = displayLabel(key.label);
         if (SHIFTED[key.label]) {
           el.classList.add('has-shift');
           const shift = document.createElement('span');
           shift.className = 'kb-shift';
           shift.textContent = SHIFTED[key.label];
-          el.appendChild(shift);
+          const legend = document.createElement('span');
+          legend.className = 'kb-legend';
+          legend.textContent = label;
+          face.append(shift, legend);
+        } else {
+          const legend = document.createElement('span');
+          legend.className = 'kb-legend';
+          legend.textContent = label;
+          face.appendChild(legend);
+          el.dataset.size = sizeForLabel(label);
         }
-        const legend = document.createElement('span');
-        legend.className = 'kb-legend';
-        legend.textContent = label;
-        if (label.length === 1) el.dataset.len = 'short';
-        else if (label.length >= 4) el.dataset.len = 'long';
-        el.appendChild(legend);
       }
+      el.appendChild(face);
+
       const sub = document.createElement('span');
       sub.className = 'kb-sub';
       el.appendChild(sub);
@@ -147,6 +171,11 @@ export class Keyboard {
     }
 
     if (this.options.knob !== false) {
+      const well = document.createElement('div');
+      well.className = 'kb-knob-well';
+      well.setAttribute('aria-hidden', 'true');
+      canvas.appendChild(well);
+
       const knobTag = this.interactive ? 'button' : 'div';
       const knob = document.createElement(knobTag);
       if (this.interactive) knob.type = 'button';
@@ -154,7 +183,7 @@ export class Keyboard {
       knob.dataset.index = '90';
       knob.setAttribute('aria-label', 'Knob · slot 90');
       knob.title = 'Knob · slot 90';
-      knob.innerHTML = '<span class="kb-knob-inner"><span class="kb-knob-dot"></span></span>';
+      knob.innerHTML = '<span class="kb-knob-top"><span class="kb-knob-dot"></span></span>';
       this.knobEl = knob;
       canvas.appendChild(knob);
     }
@@ -251,12 +280,16 @@ export class Keyboard {
         const a = Math.min(1, intensity) * Math.min(1, (max / 255) * 1.12);
         if (a <= 0.02) continue;
         const r = Math.round(c[0]), g = Math.round(c[1]), b = Math.round(c[2]);
-        // Bright slot light just outside the cap edges, plus a softer wider halo.
-        ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, a * .95).toFixed(3)})`;
-        this._roundRect(ctx, cap.x - 3.2, cap.y - 2.8, cap.w + 6.4, cap.h + 5.6, 7);
+        // Light comes from beneath the caps: a wide soft spill onto the deck,
+        // a mid bloom, and a bright rim that fills the gaps between keycaps.
+        ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, a * .30).toFixed(3)})`;
+        this._roundRect(ctx, cap.x - 8.2, cap.y - 7.4, cap.w + 16.4, cap.h + 14.8, 12);
         ctx.fill();
-        ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, a * .42).toFixed(3)})`;
-        this._roundRect(ctx, cap.x - 6.4, cap.y - 5.4, cap.w + 12.8, cap.h + 10.8, 8.5);
+        ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, a * .58).toFixed(3)})`;
+        this._roundRect(ctx, cap.x - 4.1, cap.y - 3.8, cap.w + 8.2, cap.h + 7.6, 8.4);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, a * .96).toFixed(3)})`;
+        this._roundRect(ctx, cap.x - 1.7, cap.y - 1.6, cap.w + 3.4, cap.h + 3.2, 6.4);
         ctx.fill();
         sumR += r * a; sumG += g * a; sumB += b * a; sumA += a;
       }
@@ -269,7 +302,7 @@ export class Keyboard {
       if (sumA > 0.08) {
         const r = Math.round(sumR / sumA), g = Math.round(sumG / sumA), b = Math.round(sumB / sumA);
         this.knobEl.style.setProperty('--knob-led', `rgb(${r},${g},${b})`);
-        this.knobEl.style.setProperty('--knob-glow', `rgba(${r},${g},${b},.5)`);
+        this.knobEl.style.setProperty('--knob-glow', `rgba(${r},${g},${b},.55)`);
       } else {
         this.knobEl.style.removeProperty('--knob-led');
         this.knobEl.style.removeProperty('--knob-glow');
